@@ -157,7 +157,8 @@ LEG = ("<b>Notasi</b> (Wazlawick 2024, §13.6; CLAUDE.md bagian 5)<br>"
        "• <code>+</code> publik (<code>action_*</code>, <code>get_*</code>), <code>#</code> internal (<code>_…</code>), @model, "
        "@constrains, «override», {abstract}, {hook}. (O) = lapis Pelengkap. Semua kotak polos hitam-putih.")
 SRC = ("Design class diagram (masuk proposal Bab II 2.3). Diturunkan dari conceptual model CM-1–4, katalog operasi SSD, "
-       "AB-PRK-01–34, kontrak Core 16 Nov 2026. Rincian: rancangan/design-class-praktikum.md · Draf 16 Nov 2026 · Herrens")
+       "AB-PRK-01–36, kontrak Core 16 Nov 2026, rekonsiliasi wawancara KaLab 20 Nov 2026. Rincian: rancangan/design-class-praktikum.md · "
+       "Draf 16 Nov 2026, diperbarui 20 Nov 2026 · Herrens")
 pages = []
 
 APV = (am("labfik.approval.mixin", "Core · rincian: DCD Tata Kelola"),
@@ -255,7 +256,8 @@ S = {
              "# _beri_tahu(pesan) (O, KF-PRK-49)", "+ unlink() «override» (ditolak)"], 400, "mixin"),
     "pml": (cm("labfik.praktikum.pemakaian", "Pemakaian Lab [T]", "pengajuan"),
             ["+ tanggal: Date", "+ jam_mulai, jam_selesai: Float", "+ keperluan: Text", "+ nama_pemohon: Char",
-             "+ unit_pemohon: Char"],
+             "+ unit_pemohon: Char", "+ jumlah_peserta: Integer", "+ kebutuhan_fasilitas: Text [0..1]",
+             "+ melebihi_kapasitas: Boolean {compute} (AB-PRK-03)"],
             ["+ get_ringkasan() «override»", "# _jenis_pengajuan() «override» → pemakaian_lab",
              "# _sebelum_disetujui() «override» (AB-PRK-01)", "# _cek_jam_bentrok() @constrains (AB-PRK-01)"], 380, "c"),
     "pbs": (cm("labfik.praktikum.perubahan", "Perubahan Sesi [T]", "pengajuan"),
@@ -330,10 +332,10 @@ S = {
     "mod": (cm("labfik.praktikum.modul", "Versi Modul [T]", "mail.thread"),
             ["+ nomor_versi: Char", "+ berkas: Binary [0..1]", "+ tautan_leads: Char [0..1]", "+ rubrik: Binary [0..1]",
              "+ tanggal_terbit: Date [0..1] (readonly)", "+ state: Selection {draf, berlaku, diganti} = draf",
-             "+ penerbit_id: hr.employee",
+             "+ catatan_revisi: Text [0..1]", "+ penerbit_id: hr.employee (readonly)",
              "<i>_sql_constraints: unique(mata_kuliah_id,</i>", "<i>&nbsp;&nbsp;&nbsp;periode_id, nomor_versi)</i>"],
             ["+ action_terbitkan() (AB-PRK-07, 08, 09)", "@model + get_berlaku(mata_kuliah, tanggal): modul",
-             "# _cek_pengampu(employee): bool (AB-PRK-09)", "# _cek_isi() @constrains (AB-PRK-08)",
+             "# _cek_koordinator(employee): bool (AB-PRK-09)", "# _cek_isi() @constrains (AB-PRK-08)",
              "+ unlink() «override» (hanya draf)"], 360, "c"),
     "msw": (cm("labfik.praktikum.modul.software", "Kebutuhan Software [T]"),
             ["+ name: Char", "+ versi: Char", "+ berbayar: Boolean = False"], [], 280, "c"),
@@ -385,20 +387,26 @@ S = {
     "kls": (core("labfik.kelas", "Kelas [M] · rincian: DCD-1"), ["<i>dosen_ids, dosen_koordinator_id</i>"], [], 280, "core"),
     "cfg": (odoo("res.config.settings", "Pengaturan Praktikum", "{_inherit} di labfik_praktikum"),
             ["+ prk_ambang_durasi: Float (%)", "+ prk_batas_hari_jurnal: Integer", "+ prk_sesi_daring_sah: Boolean",
-             "+ prk_batas_lulus: Float = 60", "<i>config_parameter → ir.config_parameter</i>"], [], 280, "odoo"),
+             "<i>config_parameter → ir.config_parameter</i>"], [], 280, "odoo"),
     "jur": (cm("labfik.praktikum.jurnal", "Jurnal Sesi [T]", "evidence"),
             ["+ jam_mulai_aktual, jam_selesai_aktual: Float", "+ topik: Text", "+ jumlah_hadir: Integer",
-             "+ tautan_presensi: Char [0..1]", "+ kendala: Text [0..1]", "+ state: Selection {draf, terkirim} = draf",
+             "+ tautan_presensi: Char [0..1]", "+ kendala: Text [0..1]",
+             "+ state: Selection {draf, terkirim,", "&nbsp;&nbsp;&nbsp;diverifikasi} = draf",
              "+ waktu_kirim: Datetime [0..1] (readonly)", "+ pengirim_id: hr.employee [0..1] (readonly)",
+             "+ pemverifikasi_id: hr.employee [0..1] (readonly)", "+ waktu_verifikasi: Datetime [0..1] (readonly)",
              "+ terlambat: Boolean {compute, store} (O)", "+ durasi_memenuhi: Boolean {compute}",
              "<i>bukti_ids (warisan) = foto</i>", "<i>_sql_constraints: unique(sesi_id)</i>"],
-            ["@model + get_konteks(sesi): dict", "+ action_kirim() (AB-PRK-17, 19)", "+ get_kekurangan(): list (AB-PRK-19)",
+            ["@model + get_konteks(sesi): dict", "+ action_kirim() (AB-PRK-17, 19, 35)",
+             "+ action_verifikasi() (AB-PRK-35)", "+ action_kembalikan(alasan) (AB-PRK-35)",
+             "+ get_kekurangan(): list (AB-PRK-19)",
              "# _cek_jam() @constrains (AB-PRK-18)", "# _cek_sesi() @constrains (AB-PRK-17)",
-             "# _boleh_dikoreksi() «override»"], 380, "c"),
+             "# _cek_dosen_kelas(employee): bool (AB-PRK-35)", "# _catat_riwayat(jenis, alasan=None)",
+             "# _beri_tahu_pengirim(alasan) (O)", "# _boleh_dikoreksi() «override»"], 380, "c"),
     "pnl": (cm("labfik.praktikum.penilaian", "Penilaian Kelas [T]", "evidence"),
             ["+ tautan_leads: Char", "+ ada_rubrik: Boolean {compute}", "+ berbukti: Boolean {compute, store}",
-             "+ berkas_nilai_ids: ir.attachment [*] (O, riwayat)", "<i>_sql_constraints: unique(kelas_id)</i>"],
-            ["+ action_impor_nilai(berkas) (O, AB-PRK-24)", "+ get_status_praktikan(): list (O, AB-PRK-25)"], 380, "c"),
+             "+ berkas_rekap: Binary [0..1] (O)", "+ jumlah_lengkap: Integer [0..1] (O)",
+             "+ persen_lengkap: Float {compute} (O)", "<i>_sql_constraints: unique(kelas_id)</i>"],
+            ["# _cek_rekap() @constrains (O, AB-PRK-36)", "# _compute_persen_lengkap() (O)"], 380, "c"),
     "evi": EVI,
     "mod": (cm("labfik.praktikum.modul", "Versi Modul [T] · rincian: DCD-3"), ["<i>rubrik</i>"], [], 300, "c"),
     "ptg": (cm("labfik.praktikum.jurnal.petugas", "Presensi Petugas [T]"),
@@ -406,12 +414,11 @@ S = {
              "+ kehadiran: Selection {penuh, sebagian, tidak}", "+ sesuai_penugasan: Boolean {compute} (O)"], [], 320, "c"),
     "lgb": (cm("labfik.praktikum.jurnal.logbook", "Entri Log Book [T]"),
             ["+ waktu: Float (widget jam)", "+ uraian: Text", "<i>_order = 'waktu'</i>"], [], 300, "c"),
-    "bn": (cm("labfik.praktikum.penilaian.baris", "Baris Nilai [T] (O)"),
-           ["+ nim: Char", "+ jumlah_tugas_individual: Integer", "+ nilai_akhir: Float", "+ ada_umpan_balik: Boolean",
-            "+ remedial: Boolean", "+ lengkap: Boolean {compute}", "<i>_sql_constraints: unique(penilaian_id, nim)</i>"],
-           [], 320, "c"),
+    "rwy": (cm("labfik.praktikum.jurnal.riwayat", "Riwayat Jurnal [T]"),
+            ["+ jenis: Selection {kirim, verifikasi, kembalikan}", "+ waktu: Datetime", "+ employee_id: hr.employee",
+             "+ alasan: Text [0..1]", "<i>_order = 'waktu'</i>"], [], 320, "c"),
 }
-bottom = stack(p, [(40, ["ses", "pgs", "kls", "cfg"]), (440, ["jur", "pnl"]), (920, ["mod", "ptg", "lgb", "bn"])], S)
+bottom = stack(p, [(40, ["ses", "pgs", "kls", "cfg"]), (440, ["jur", "pnl"]), (920, ["mod", "ptg", "lgb", "rwy"])], S)
 p.e("jur-ses", "jur", "ses", NAV, "0..1", "sesi_id 1", exit=(0, 0.06), entry=(1, 0.5))
 p.e("ses-pgs", "ses", "pgs", DER, None, "get_petugas_ditugaskan()", exit=(0.5, 1), entry=(0.5, 0))
 p.e("jur-mod", "jur", "mod", NAV, "*", "modul_id 1 (dipakai)", exit=(1, 0.08), entry=(0, 0.5))
@@ -419,15 +426,22 @@ p.e("jur-ptg", "jur", "ptg", COMP, "1", "petugas_ids 1..*", exit=(1, 0.4), entry
 p.e("jur-lgb", "jur", "lgb", COMP, "1", "logbook_ids 1..*", pts=[(890, p.pt("jur", 1, 0.8)[1]), (890, p.pt("lgb", 0, 0.5)[1])],
     exit=(1, 0.8), entry=(0, 0.5))
 p.e("pnl-kls", "pnl", "kls", NAV, "0..1", "kelas_id 1", exit=(0, 0.3), entry=(1, 0.5))
-p.e("pnl-bn", "pnl", "bn", COMP, "1", "baris_ids *", exit=(1, 0.7), entry=(0, 0.5))
-p.notes.append(("<b>Template Method</b> <code>action_kirim()</code>: 1. Sesi terjadwal, <code>is_terpublikasi</code>, tanggal ≤ hari ini, "
-    "belum ada jurnal terkirim (AB-PRK-17) · 2. <code>get_kekurangan()</code> kosong: presensi dosen dan laboran, asisten bila "
-    "<code>sesi.berasisten</code>, jumlah_hadir, modul_id, ≥ 1 log book (AB-PRK-19) · 3. tulis state = terkirim, waktu_kirim, "
-    "pengirim_id · 4. <code>sesi._tandai_terlaksana()</code> (hanya Praktikum yang mengubah state Sesi).<br>"
+p.e("jur-rwy", "jur", "rwy", COMP, "1", "riwayat_ids *", pts=[(870, p.pt("jur", 1, 0.95)[1]), (870, p.pt("rwy", 0, 0.5)[1])],
+    exit=(1, 0.95), entry=(0, 0.5))
+p.notes.append(("<b>Urutan tetap</b> <code>action_kirim()</code>: 1. state draf; Sesi terjadwal, <code>is_terpublikasi</code>, "
+    "tanggal ≤ hari ini (AB-PRK-17) · 2. <code>get_kekurangan()</code> kosong: presensi dosen dan laboran, asisten bila "
+    "<code>sesi.berasisten</code>, jumlah_hadir, modul_id, ≥ 1 log book (AB-PRK-19) · 3. tulis state = terkirim, pengirim_id, "
+    "waktu_kirim (hanya pengiriman pertama, AB-PRK-21); <code>_catat_riwayat('kirim')</code> · 4. bila "
+    "<code>_cek_dosen_kelas(pengirim)</code>: langsung <code>action_verifikasi()</code> (AB-PRK-35).<br>"
+    "<code>action_verifikasi()</code>: state terkirim · pengguna = dosen kelas Sesi · state = diverifikasi, pemverifikasi_id, "
+    "waktu_verifikasi, riwayat · <code>sesi._tandai_terlaksana()</code> (hanya Praktikum yang mengubah state Sesi). "
+    "<code>action_kembalikan(alasan)</code>: state terkirim · dosen kelas · alasan wajib · state = draf, riwayat dengan alasan, "
+    "<code>_beri_tahu_pengirim()</code> (O). Riwayat Jurnal = PengirimanJurnal + PemeriksaanJurnal CM (kejadian berulang).<br>"
     "• <code>sesuai_penugasan</code> membaca <code>sesi.get_petugas_ditugaskan()</code> (asisten lewat kelas, laboran lewat ruang, "
     "Surat Tugas disahkan dan berlaku pada tanggal sesi). Hanya penanda (AB-PRK-20).<br>"
-    "• <code>terlambat</code>, <code>durasi_memenuhi</code>, <code>lengkap</code> membaca pengaturan dari "
-    "<code>ir.config_parameter</code>. BerkasNilai CM → <code>berkas_nilai_ids</code> (riwayat lampiran).", 170))
+    "• <code>terlambat</code>, <code>durasi_memenuhi</code> membaca pengaturan dari <code>ir.config_parameter</code>. "
+    "Rekap kelengkapan (O): 0 ≤ jumlah_lengkap ≤ kelas.jumlah_mahasiswa, berkas dan jumlah diisi bersama; tanpa NIM, nama, "
+    "atau nilai individu (AB-PRK-36, KNF-PRK-03).", 230))
 pages.append(p)
 
 # ===================================================================== DCD-5
@@ -437,7 +451,7 @@ S = {
             ["+ get_kriteria(tanggal_acuan): dict", "# _cek_k1(tanggal) … _cek_k4(tanggal) {abstract}"], 330, "mixin"),
     "per": (core("labfik.periode", "Periode [M]"), ["<i>rincian: DCD-1</i>"], [], 240, "core"),
     "srv": (odoo("survey.survey", "Survei Kepuasan [T]", "{_inherit: survey.survey, labfik.criteria.mixin} di labfik_praktikum"),
-            ["+ jenis_responden: Selection {praktikan, dosen, asisten}", "+ populasi: Integer", "+ target_response_rate: Float (%)",
+            ["+ jenis_responden: Selection {praktikan, dosen,", "&nbsp;&nbsp;&nbsp;asisten, pengguna_ruang}", "+ populasi: Integer", "+ target_response_rate: Float (%)",
              "+ tanggal_buka, tanggal_tutup: Date", "+ status_lab: Selection {draf, ditetapkan,",
              "&nbsp;&nbsp;&nbsp;dievaluasi, siklus_selesai} {compute, store}", "+ status_buka: Selection {compute}",
              "+ penetap_id: hr.employee [0..1] (readonly)", "+ tanggal_tetap: Date [0..1] (readonly)",
