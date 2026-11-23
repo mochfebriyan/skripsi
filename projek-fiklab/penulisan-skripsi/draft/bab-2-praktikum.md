@@ -1,7 +1,9 @@
 # BAB II RANCANGAN PROYEK (Modul Pelaksanaan Praktikum)
 
 18 November 2026 · Herrens · PKG-15, 16, 17, 18, 19, 20
-**Status: DRAF.** Naskah Bab II proposal, seluruh subbab sudah berisi. Garis besar dan alasan susunannya ada di [kerangka-bab-2-praktikum.md](kerangka-bab-2-praktikum.md).
+**Status: DIGANTI (20 November 2026).** Versi berlaku ada di [naskah-proposal-praktikum.md](naskah-proposal-praktikum.md). Berkas ini disimpan sebagai riwayat dan belum memuat rekonsiliasi wawancara KaLab: impor nilai (UC-PRK-18) sudah dihapus, verifikasi jurnal (UC-PRK-29) ditambahkan, dan subbab SSD tidak dipakai. Jangan disalin ke naskah.
+
+Status sebelumnya: DRAF. Naskah Bab II proposal, seluruh subbab sudah berisi. Garis besar dan alasan susunannya ada di [kerangka-bab-2-praktikum.md](kerangka-bab-2-praktikum.md).
 
 Catatan untuk penulis (hapus sebelum naskah diserahkan):
 - **SSD dan *conceptual model* dimasukkan kembali** (2.3.5 dan 2.3.6) mengikuti misi penulisan 18 Nov 2026, yang menggantikan permintaan sebelumnya "tanpa *sequence*". Bila pembimbing meminta naskah tanpa SSD, hapus 2.3.5 beserta Gambar 2.12–2.16 dan Tabel 2.20, lalu nomori ulang.
