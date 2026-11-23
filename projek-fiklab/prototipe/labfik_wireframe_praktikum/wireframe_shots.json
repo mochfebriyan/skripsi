@@ -1,0 +1,14 @@
+{
+  "_catatan": "Daftar layar yang di-screenshot tools/wireframe/shoot.py. Placeholder: {m} = nama addon, {xid:nama} = id rekaman dari XML id, {xids:a,b} = beberapa id. wait = selector CSS yang ditunggu. height = tinggi layar khusus (piksel).",
+  "shots": [
+    {"name": "01-list-kelas", "url": "/web#action={m}.action_kelas&view_type=list", "wait": ".o_list_renderer"},
+    {"name": "02-kalender-jadwal-terpadu", "url": "/web#action={m}.action_sesi&view_type=calendar", "wait": ".o_calendar_renderer", "height": 1000},
+    {"name": "03-pivot-pelaksanaan", "url": "/web#action={m}.action_sesi_pivot&view_type=pivot", "wait": ".o_pivot"},
+    {"name": "04-kanban-pemakaian-lab", "url": "/web#action={m}.action_pemakaian&view_type=kanban", "wait": ".o_kanban_renderer"},
+    {"name": "05-form-kesiapan", "url": "/web#action={m}.action_kesiapan&model=labfik.praktikum.kesiapan&view_type=form&id={xid:ks_web_a_3}", "wait": ".o_form_view", "height": 1000},
+    {"name": "06-kanban-jurnal", "url": "/web#action={m}.action_jurnal&view_type=kanban", "wait": ".o_kanban_renderer"},
+    {"name": "07-form-jurnal", "url": "/web#action={m}.action_jurnal&model=labfik.praktikum.jurnal&view_type=form&id={xid:j_web_a_3}", "wait": ".o_form_view", "height": 1000},
+    {"name": "08-form-evaluasi-survei", "url": "/web#action={m}.action_evaluasi&model=labfik.praktikum.evaluasi.survei&view_type=form&id={xid:ev_genap}", "wait": ".o_form_view"},
+    {"name": "09-laporan-status-monev", "url": "/report/html/{m}.report_status_monev_doc/{xids:mon_15,mon_16,mon_17,mon_18,mon_19,mon_20}", "wait": "table"}
+  ]
+}

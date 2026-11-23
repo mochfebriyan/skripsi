@@ -1,0 +1,25 @@
+{
+    "name": "LabFIK Wireframe (Pelaksanaan Praktikum)",
+    "summary": "Tiruan tampilan modul Pelaksanaan Praktikum dengan data rekaan, untuk wireframe proposal",
+    "description": "Model tipis bernama sama dengan DCD Praktikum (design-class-praktikum.md), tanpa aturan bisnis. "
+                   "Jangan dipasang bersama labfik_core/labfik_praktikum atau addon wireframe modul lain.",
+    "version": "17.0.1.0.0",
+    "license": "LGPL-3",
+    "depends": ["hr", "mail", "survey"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/views_master.xml",
+        "views/views_pengajuan.xml",
+        "views/views_pelaksanaan.xml",
+        "views/views_survei.xml",
+        "report/report_status_monev.xml",
+        "views/menu.xml",
+        "data/data_master.xml",
+        "data/data_sesi.xml",
+        "data/data_transaksi.xml",
+        "data/data_survei.xml",
+    ],
+    "post_init_hook": "post_init",
+    "application": True,
+    "installable": True,
+}

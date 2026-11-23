@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Data rekaan untuk wireframe. Semua nama orang FIKTIF; kode mata kuliah dan ruang contoh. -->
+<odoo>
+    <record id="base.IDR" model="res.currency"><field name="active" eval="True"/></record>
+    <record id="base.main_company" model="res.company"><field name="currency_id" ref="base.IDR"/><field name="name">Laboratorium FIK (contoh)</field></record>
+    <record id="per_ganjil" model="labfik.periode"><field name="name">2027/2028 Ganjil</field><field name="tanggal_mulai">2027-09-06</field><field name="tanggal_selesai">2028-01-14</field></record>
+    <record id="r301" model="labfik.ruang"><field name="kode">R-301</field><field name="name">Lab Pemrograman</field><field name="kapasitas">40</field></record>
+    <record id="r302" model="labfik.ruang"><field name="kode">R-302</field><field name="name">Lab Jaringan</field><field name="kapasitas">30</field></record>
+    <record id="r303" model="labfik.ruang"><field name="kode">R-303</field><field name="name">Lab Basis Data</field><field name="kapasitas">36</field></record>
+    <record id="job_kalab" model="hr.job"><field name="name">Kepala Laboratorium</field></record>
+    <record id="job_laboran" model="hr.job"><field name="name">Laboran/PLP</field></record>
+    <record id="job_dosen" model="hr.job"><field name="name">Dosen</field></record>
+    <record id="job_asisten" model="hr.job"><field name="name">Asisten Praktikum</field></record>
+    <record id="e_kalab" model="hr.employee"><field name="name">Maya Puspita</field><field name="job_id" ref="job_kalab"/></record>
+    <record id="e_lab1" model="hr.employee"><field name="name">Joko Susilo</field><field name="job_id" ref="job_laboran"/></record>
+    <record id="e_lab2" model="hr.employee"><field name="name">Tono Hartanto</field><field name="job_id" ref="job_laboran"/></record>
+    <record id="e_d1" model="hr.employee"><field name="name">Andi Prasetyo</field><field name="job_id" ref="job_dosen"/></record>
+    <record id="e_d2" model="hr.employee"><field name="name">Sari Wulandari</field><field name="job_id" ref="job_dosen"/></record>
+    <record id="e_d3" model="hr.employee"><field name="name">Bayu Nugroho</field><field name="job_id" ref="job_dosen"/></record>
+    <record id="e_d4" model="hr.employee"><field name="name">Dewi Lestari</field><field name="job_id" ref="job_dosen"/></record>
+    <record id="e_as1" model="hr.employee"><field name="name">Nadia Putri</field><field name="job_id" ref="job_asisten"/></record>
+    <record id="e_as2" model="hr.employee"><field name="name">Raka Aditya</field><field name="job_id" ref="job_asisten"/></record>
+    <record id="e_as3" model="hr.employee"><field name="name">Intan Permata</field><field name="job_id" ref="job_asisten"/></record>
+    <record id="mk_web" model="labfik.mata.kuliah"><field name="kode">IF201</field><field name="name">Pemrograman Web</field><field name="prodi">if</field><field name="semester">3</field></record>
+    <record id="mk_jar" model="labfik.mata.kuliah"><field name="kode">IF305</field><field name="name">Jaringan Komputer</field><field name="prodi">if</field><field name="semester">5</field></record>
+    <record id="mk_bd" model="labfik.mata.kuliah"><field name="kode">SI210</field><field name="name">Basis Data</field><field name="prodi">si</field><field name="semester">3</field></record>
+    <record id="mk_ui" model="labfik.mata.kuliah"><field name="kode">SI320</field><field name="name">Desain UI/UX</field><field name="prodi">si</field><field name="semester">5</field></record>
+    <record id="k_web_a" model="labfik.kelas"><field name="mata_kuliah_id" ref="mk_web"/><field name="periode_id" ref="per_ganjil"/><field name="name">A</field><field name="jumlah_mahasiswa">38</field><field name="dosen_koordinator_id" ref="e_d1"/><field name="dosen_ids" eval="[(6, 0, [ref('e_d1')])]"/></record>
+    <record id="k_web_b" model="labfik.kelas"><field name="mata_kuliah_id" ref="mk_web"/><field name="periode_id" ref="per_ganjil"/><field name="name">B</field><field name="jumlah_mahasiswa">36</field><field name="dosen_koordinator_id" ref="e_d1"/><field name="dosen_ids" eval="[(6, 0, [ref('e_d1'), ref('e_d2')])]"/></record>
+    <record id="k_jar_a" model="labfik.kelas"><field name="mata_kuliah_id" ref="mk_jar"/><field name="periode_id" ref="per_ganjil"/><field name="name">A</field><field name="jumlah_mahasiswa">30</field><field name="dosen_koordinator_id" ref="e_d3"/><field name="dosen_ids" eval="[(6, 0, [ref('e_d3')])]"/></record>
+    <record id="k_bd_a" model="labfik.kelas"><field name="mata_kuliah_id" ref="mk_bd"/><field name="periode_id" ref="per_ganjil"/><field name="name">A</field><field name="jumlah_mahasiswa">34</field><field name="dosen_koordinator_id" ref="e_d4"/><field name="dosen_ids" eval="[(6, 0, [ref('e_d4')])]"/></record>
+    <record id="k_bd_b" model="labfik.kelas"><field name="mata_kuliah_id" ref="mk_bd"/><field name="periode_id" ref="per_ganjil"/><field name="name">B</field><field name="jumlah_mahasiswa">35</field><field name="dosen_koordinator_id" ref="e_d4"/><field name="dosen_ids" eval="[(6, 0, [ref('e_d4')])]"/></record>
+    <record id="k_ui_a" model="labfik.kelas"><field name="mata_kuliah_id" ref="mk_ui"/><field name="periode_id" ref="per_ganjil"/><field name="name">A</field><field name="jumlah_mahasiswa">32</field><field name="dosen_koordinator_id" ref="e_d2"/><field name="dosen_ids" eval="[(6, 0, [ref('e_d2')])]"/></record>
+    <record id="mod_web" model="labfik.praktikum.modul" context="{'mail_create_nolog': True}"><field name="mata_kuliah_id" ref="mk_web"/><field name="periode_id" ref="per_ganjil"/><field name="nomor_versi">2</field><field name="state">berlaku</field><field name="tanggal_terbit">2027-08-30</field><field name="penerbit_id" ref="e_d1"/><field name="catatan_revisi">Pembaruan contoh kasus dan versi perangkat lunak.</field></record>
+    <record id="mod_jar" model="labfik.praktikum.modul" context="{'mail_create_nolog': True}"><field name="mata_kuliah_id" ref="mk_jar"/><field name="periode_id" ref="per_ganjil"/><field name="nomor_versi">2</field><field name="state">berlaku</field><field name="tanggal_terbit">2027-08-30</field><field name="penerbit_id" ref="e_d3"/><field name="catatan_revisi">Pembaruan contoh kasus dan versi perangkat lunak.</field></record>
+    <record id="mod_bd" model="labfik.praktikum.modul" context="{'mail_create_nolog': True}"><field name="mata_kuliah_id" ref="mk_bd"/><field name="periode_id" ref="per_ganjil"/><field name="nomor_versi">2</field><field name="state">berlaku</field><field name="tanggal_terbit">2027-08-30</field><field name="penerbit_id" ref="e_d4"/><field name="catatan_revisi">Pembaruan contoh kasus dan versi perangkat lunak.</field></record>
+    <record id="mod_ui" model="labfik.praktikum.modul" context="{'mail_create_nolog': True}"><field name="mata_kuliah_id" ref="mk_ui"/><field name="periode_id" ref="per_ganjil"/><field name="nomor_versi">2</field><field name="state">berlaku</field><field name="tanggal_terbit">2027-08-30</field><field name="penerbit_id" ref="e_d2"/><field name="catatan_revisi">Pembaruan contoh kasus dan versi perangkat lunak.</field></record>
+</odoo>

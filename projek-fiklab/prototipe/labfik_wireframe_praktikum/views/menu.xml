@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Praktikum Lab" web_icon="hr,static/description/icon.png" sequence="6"/>
+    <menuitem id="menu_jadwal" name="Jadwal" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_sesi" name="Jadwal Terpadu" parent="menu_jadwal" action="action_sesi" sequence="10"/>
+    <menuitem id="menu_pemakaian" name="Pemakaian Lab" parent="menu_jadwal" action="action_pemakaian" sequence="20"/>
+    <menuitem id="menu_perubahan" name="Perubahan Sesi" parent="menu_jadwal" action="action_perubahan" sequence="30"/>
+    <menuitem id="menu_pelaksanaan" name="Pelaksanaan" parent="menu_root" sequence="20"/>
+    <menuitem id="menu_modul" name="Versi Modul" parent="menu_pelaksanaan" action="action_modul" sequence="10"/>
+    <menuitem id="menu_kesiapan" name="Pemeriksaan Kesiapan" parent="menu_pelaksanaan" action="action_kesiapan" sequence="20"/>
+    <menuitem id="menu_jurnal" name="Jurnal Sesi" parent="menu_pelaksanaan" action="action_jurnal" sequence="30"/>
+    <menuitem id="menu_laporan_pelaksanaan" name="Laporan Pelaksanaan" parent="menu_pelaksanaan" action="action_sesi_pivot" sequence="40"/>
+    <menuitem id="menu_survei_root" name="Kepuasan" parent="menu_root" sequence="30"/>
+    <menuitem id="menu_survei" name="Survei Kepuasan" parent="menu_survei_root" action="action_survei" sequence="10"/>
+    <menuitem id="menu_evaluasi" name="Evaluasi Survei" parent="menu_survei_root" action="action_evaluasi" sequence="20"/>
+    <menuitem id="menu_monev" name="Status Monev" parent="menu_root" action="action_monev" sequence="40"/>
+    <menuitem id="menu_master" name="Master" parent="menu_root" sequence="90"/>
+    <menuitem id="menu_mk" name="Mata Kuliah" parent="menu_master" action="action_mata_kuliah" sequence="10"/>
+    <menuitem id="menu_kelas" name="Kelas" parent="menu_master" action="action_kelas" sequence="20"/>
+    <menuitem id="menu_ruang" name="Ruang Lab" parent="menu_master" action="action_ruang" sequence="30"/>
+</odoo>

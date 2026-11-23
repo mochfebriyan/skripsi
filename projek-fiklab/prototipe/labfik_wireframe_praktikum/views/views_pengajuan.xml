@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- V3 Kanban Pemakaian Lab -->
+    <record id="pemakaian_view_kanban" model="ir.ui.view">
+        <field name="name">labfik.praktikum.pemakaian.kanban</field>
+        <field name="model">labfik.praktikum.pemakaian</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" quick_create="0" group_create="0">
+                <field name="state"/><field name="nama_pemohon"/><field name="unit_pemohon"/><field name="ruang_id"/>
+                <field name="tanggal"/><field name="jam_mulai"/><field name="jam_selesai"/><field name="jumlah_peserta"/>
+                <field name="melebihi_kapasitas"/><field name="karena_bentrok"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong class="o_kanban_record_title"><field name="unit_pemohon"/></strong>
+                            <div class="text-muted"><i class="fa fa-user me-1" title="Pemohon"/><field name="nama_pemohon"/></div>
+                            <div><i class="fa fa-building-o me-1" title="Ruang"/><field name="ruang_id"/></div>
+                            <div><i class="fa fa-calendar me-1" title="Tanggal"/><field name="tanggal"/> ·
+                                <field name="jam_mulai" widget="float_time"/>–<field name="jam_selesai" widget="float_time"/></div>
+                            <div><i class="fa fa-users me-1" title="Peserta"/><field name="jumlah_peserta"/> peserta</div>
+                            <span t-if="record.melebihi_kapasitas.raw_value" class="badge text-bg-warning mt-1">Melebihi kapasitas</span>
+                            <span t-if="record.karena_bentrok.raw_value" class="badge text-bg-danger mt-1">Bentrok jadwal</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="pemakaian_view_form" model="ir.ui.view">
+        <field name="name">labfik.praktikum.pemakaian.form</field>
+        <field name="model">labfik.praktikum.pemakaian</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_setujui" string="Setujui" type="object" class="btn-primary" invisible="state != 'diajukan'"/>
+                    <button name="action_tolak" string="Tolak" type="object" invisible="state != 'diajukan'"/>
+                    <button name="action_tarik" string="Tarik" type="object" invisible="state != 'diajukan'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="diajukan,disetujui"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Pemohon"><field name="nama_pemohon"/><field name="unit_pemohon"/><field name="keperluan"/>
+                            <field name="jumlah_peserta"/><field name="kebutuhan_fasilitas"/></group>
+                        <group string="Waktu dan ruang"><field name="ruang_id"/><field name="tanggal"/>
+                            <field name="jam_mulai" widget="float_time"/><field name="jam_selesai" widget="float_time"/>
+                            <field name="melebihi_kapasitas"/></group>
+                    </group>
+                    <group>
+                        <group string="Pengajuan"><field name="pengaju_id"/><field name="tanggal_ajukan"/></group>
+                        <group string="Keputusan"><field name="pemutus_id"/><field name="tanggal_putus"/>
+                            <field name="alasan_tolak"/><field name="karena_bentrok"/></group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter"><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="pemakaian_view_tree" model="ir.ui.view">
+        <field name="name">labfik.praktikum.pemakaian.tree</field>
+        <field name="model">labfik.praktikum.pemakaian</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="tanggal"/><field name="ruang_id"/><field name="unit_pemohon"/><field name="nama_pemohon"/>
+                <field name="jumlah_peserta"/><field name="state" widget="badge" decoration-info="state == 'diajukan'"
+                    decoration-success="state == 'disetujui'" decoration-danger="state == 'ditolak'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="pemakaian_view_calendar" model="ir.ui.view">
+        <field name="name">labfik.praktikum.pemakaian.calendar</field>
+        <field name="model">labfik.praktikum.pemakaian</field>
+        <field name="arch" type="xml">
+            <calendar date_start="tanggal" color="ruang_id" mode="month" quick_create="0">
+                <field name="ruang_id" filters="1"/><field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="pemakaian_view_search" model="ir.ui.view">
+        <field name="name">labfik.praktikum.pemakaian.search</field>
+        <field name="model">labfik.praktikum.pemakaian</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="unit_pemohon"/><field name="ruang_id"/>
+                <filter name="menunggu" string="Menunggu keputusan" domain="[('state', '=', 'diajukan')]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="g_ruang" string="Ruang" context="{'group_by': 'ruang_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pemakaian" model="ir.actions.act_window">
+        <field name="name">Pemakaian Lab</field>
+        <field name="res_model">labfik.praktikum.pemakaian</field>
+        <field name="view_mode">kanban,tree,form,calendar</field>
+        <field name="context">{'initial_date': '2027-09-01 00:00:00'}</field>
+    </record>
+
+    <!-- Perubahan Sesi: pola sama (kanban per status) -->
+    <record id="perubahan_view_kanban" model="ir.ui.view">
+        <field name="name">labfik.praktikum.perubahan.kanban</field>
+        <field name="model">labfik.praktikum.perubahan</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" quick_create="0" group_create="0">
+                <field name="state"/><field name="sesi_id"/><field name="jenis"/><field name="pengaju_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="jenis"/></strong>
+                            <div class="text-muted"><field name="sesi_id"/></div>
+                            <div><i class="fa fa-user me-1" title="Pengaju"/><field name="pengaju_id"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="perubahan_view_form" model="ir.ui.view">
+        <field name="name">labfik.praktikum.perubahan.form</field>
+        <field name="model">labfik.praktikum.perubahan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_setujui" string="Setujui" type="object" class="btn-primary" invisible="state != 'diajukan'"/>
+                    <button name="action_tolak" string="Tolak" type="object" invisible="state != 'diajukan'"/>
+                    <button name="action_tarik" string="Tarik" type="object" invisible="state != 'diajukan'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="diajukan,disetujui"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="sesi_id"/><field name="jenis"/><field name="alasan"/><field name="pengaju_id"/></group>
+                        <group string="Usulan pengganti" invisible="jenis != 'pindah'"><field name="usulan_tanggal"/>
+                            <field name="usulan_jam_mulai" widget="float_time"/><field name="usulan_jam_selesai" widget="float_time"/>
+                            <field name="usulan_ruang_id"/></group>
+                    </group>
+                    <group><group string="Keputusan"><field name="pemutus_id"/><field name="tanggal_putus"/>
+                        <field name="alasan_tolak"/><field name="karena_bentrok"/></group></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="perubahan_view_tree" model="ir.ui.view">
+        <field name="name">labfik.praktikum.perubahan.tree</field>
+        <field name="model">labfik.praktikum.perubahan</field>
+        <field name="arch" type="xml">
+            <tree><field name="sesi_id"/><field name="jenis"/><field name="pengaju_id"/><field name="state" widget="badge"/></tree>
+        </field>
+    </record>
+    <record id="action_perubahan" model="ir.actions.act_window">
+        <field name="name">Perubahan Sesi</field>
+        <field name="res_model">labfik.praktikum.perubahan</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

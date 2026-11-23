@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Perluasan form survei bawaan (UC-PRK-19, 20) -->
+    <record id="survey_view_form_inherit" model="ir.ui.view">
+        <field name="name">survey.survey.form.labfik</field>
+        <field name="model">survey.survey</field>
+        <field name="inherit_id" ref="survey.survey_survey_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Survei kepuasan lab">
+                    <group><field name="jenis_responden"/><field name="populasi"/><field name="response_rate_lab"/></group>
+                    <group><field name="tanggal_buka"/><field name="tanggal_tutup"/><field name="status_lab"/></group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- V6 Form Evaluasi Survei -->
+    <record id="evaluasi_survei_view_form" model="ir.ui.view">
+        <field name="name">labfik.praktikum.evaluasi.survei.form</field>
+        <field name="model">labfik.praktikum.evaluasi.survei</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_nilai_efektivitas" string="Nilai Efektivitas" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="survey_id"/>
+                        <h1><field name="survey_id" readonly="1" options="{'no_open': True}"/></h1>
+                    </div>
+                    <group>
+                        <group><field name="tanggal" string="Tanggal evaluasi"/><field name="pelapor_id" string="Penyusun"/></group>
+                    </group>
+                    <separator string="Kesimpulan per Aspek"/>
+                    <field name="kesimpulan_ids">
+                        <tree editable="bottom"><field name="aspek"/><field name="kesimpulan"/></tree>
+                    </field>
+                    <notebook>
+                        <page string="Tindak Lanjut">
+                            <field name="rtl_ids">
+                                <tree editable="bottom">
+                                    <field name="aspek"/><field name="prioritas"/><field name="tindakan"/>
+                                    <field name="pic_id" widget="many2one_avatar_employee"/><field name="tenggat"/>
+                                    <field name="rerata_sebelum"/><field name="rerata_sesudah" invisible="not efektif"/>
+                                    <field name="efektif"/>
+                                    <field name="status" widget="badge" decoration-success="status == 'dinilai'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Bukti">
+                            <group><field name="bukti_ids" widget="many2many_binary"/><field name="keterangan"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="evaluasi_survei_view_tree" model="ir.ui.view">
+        <field name="name">labfik.praktikum.evaluasi.survei.tree</field>
+        <field name="model">labfik.praktikum.evaluasi.survei</field>
+        <field name="arch" type="xml">
+            <tree><field name="survey_id"/><field name="tanggal"/><field name="pelapor_id"/></tree>
+        </field>
+    </record>
+    <record id="action_evaluasi" model="ir.actions.act_window">
+        <field name="name">Evaluasi Survei</field>
+        <field name="res_model">labfik.praktikum.evaluasi.survei</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_survei" model="ir.actions.act_window">
+        <field name="name">Survei Kepuasan</field>
+        <field name="res_model">survey.survey</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Status monev -->
+    <record id="monev_view_tree" model="ir.ui.view">
+        <field name="name">labfik.praktikum.monev.tree</field>
+        <field name="model">labfik.praktikum.monev</field>
+        <field name="arch" type="xml">
+            <tree create="0"><field name="pkg"/><field name="indikator"/><field name="jenis_skor"/><field name="status"/><field name="sumber"/></tree>
+        </field>
+    </record>
+    <record id="action_monev" model="ir.actions.act_window">
+        <field name="name">Status Monev</field>
+        <field name="res_model">labfik.praktikum.monev</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

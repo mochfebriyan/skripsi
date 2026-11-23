@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Versi Modul (UC-PRK-05, 06) -->
+    <record id="modul_view_tree" model="ir.ui.view">
+        <field name="name">labfik.praktikum.modul.tree</field>
+        <field name="model">labfik.praktikum.modul</field>
+        <field name="arch" type="xml">
+            <tree><field name="mata_kuliah_id"/><field name="nomor_versi"/><field name="periode_id"/>
+                <field name="penerbit_id"/><field name="tanggal_terbit"/><field name="state" widget="badge"/></tree>
+        </field>
+    </record>
+    <record id="action_modul" model="ir.actions.act_window">
+        <field name="name">Versi Modul</field>
+        <field name="res_model">labfik.praktikum.modul</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- V4 Form Pemeriksaan Kesiapan -->
+    <record id="kesiapan_view_form" model="ir.ui.view">
+        <field name="name">labfik.praktikum.kesiapan.form</field>
+        <field name="model">labfik.praktikum.kesiapan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not alat_tidak_tersedia">
+                        <i class="fa fa-exclamation-triangle me-1" title="Peringatan"/>Alat tidak tersedia untuk sesi ini:
+                        <field name="alat_tidak_tersedia" class="d-inline" readonly="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="sesi_id"/>
+                        <h1><field name="sesi_id" readonly="1" options="{'no_open': True}"/></h1>
+                    </div>
+                    <group>
+                        <group><field name="waktu_periksa"/><field name="pelapor_id" string="Pemeriksa"/><field name="tepat_waktu"/></group>
+                        <group><field name="keputusan" widget="radio"/><field name="jumlah_pc_tersedia"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Butir Pemeriksaan">
+                            <field name="butir_ids">
+                                <tree editable="bottom" decoration-danger="hasil == 'bermasalah'" decoration-warning="status_substitusi == 'menunggu'">
+                                    <field name="kategori"/>
+                                    <field name="hasil"/>
+                                    <field name="jumlah_berfungsi" invisible="kategori != 'stasiun_kerja'"/>
+                                    <field name="jumlah_dibutuhkan" invisible="kategori not in ('stasiun_kerja', 'bahan')"/>
+                                    <field name="lisensi_sah" invisible="kategori != 'software'"/>
+                                    <field name="jumlah_tersedia" invisible="kategori != 'bahan'"/>
+                                    <field name="tanggal_kedaluwarsa" invisible="kategori != 'bahan'"/>
+                                    <field name="keterangan"/>
+                                    <field name="alasan_substitusi"/>
+                                    <field name="status_substitusi" widget="badge" invisible="status_substitusi == 'tidak_ada'" decoration-warning="status_substitusi == 'menunggu'"
+                                           decoration-success="status_substitusi == 'disetujui'"/>
+                                    <button name="action_setujui_substitusi" string="Setujui" type="object" icon="fa-check"
+                                            invisible="status_substitusi != 'menunggu'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Bukti">
+                            <group><field name="bukti_ids" widget="many2many_binary"/><field name="keterangan"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="kesiapan_view_tree" model="ir.ui.view">
+        <field name="name">labfik.praktikum.kesiapan.tree</field>
+        <field name="model">labfik.praktikum.kesiapan</field>
+        <field name="arch" type="xml">
+            <tree><field name="sesi_id"/><field name="waktu_periksa"/><field name="pelapor_id" string="Pemeriksa"/>
+                <field name="keputusan"/><field name="tepat_waktu"/></tree>
+        </field>
+    </record>
+    <record id="action_kesiapan" model="ir.actions.act_window">
+        <field name="name">Pemeriksaan Kesiapan</field>
+        <field name="res_model">labfik.praktikum.kesiapan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Kanban Jurnal per status -->
+    <record id="jurnal_view_kanban" model="ir.ui.view">
+        <field name="name">labfik.praktikum.jurnal.kanban</field>
+        <field name="model">labfik.praktikum.jurnal</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" quick_create="0" group_create="0">
+                <field name="state"/><field name="sesi_id"/><field name="pengirim_id"/><field name="waktu_kirim"/>
+                <field name="jumlah_hadir"/><field name="terlambat"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong class="o_kanban_record_title"><field name="sesi_id"/></strong>
+                            <div t-if="record.pengirim_id.raw_value"><i class="fa fa-user me-1" title="Pengirim"/><field name="pengirim_id"/></div>
+                            <div t-if="record.waktu_kirim.raw_value" class="small">Dikirim: <field name="waktu_kirim" widget="date"/></div>
+                            <div class="small"><i class="fa fa-users me-1" title="Hadir"/><field name="jumlah_hadir"/> hadir</div>
+                            <span t-if="record.terlambat.raw_value" class="badge text-bg-warning mt-1">Terlambat</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!-- V5 Form Jurnal Sesi -->
+    <record id="jurnal_view_form" model="ir.ui.view">
+        <field name="name">labfik.praktikum.jurnal.form</field>
+        <field name="model">labfik.praktikum.jurnal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_kirim" string="Kirim" type="object" class="btn-primary" invisible="state != 'draf'"/>
+                    <button name="action_verifikasi" string="Verifikasi" type="object" class="btn-primary" invisible="state != 'terkirim'"/>
+                    <button name="action_kembalikan" string="Kembalikan" type="object" invisible="state != 'terkirim'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="sesi_id"/>
+                        <h1><field name="sesi_id" readonly="state != 'draf'" options="{'no_open': True}"/></h1>
+                        <span class="badge text-bg-warning" invisible="not terlambat">Terlambat dikirim</span>
+                        <field name="terlambat" invisible="1"/>
+                    </div>
+                    <group>
+                        <group string="Pelaksanaan">
+                            <field name="modul_id"/>
+                            <field name="jam_mulai_aktual" widget="float_time"/>
+                            <field name="jam_selesai_aktual" widget="float_time"/>
+                            <field name="jumlah_hadir"/>
+                            <field name="tautan_presensi" widget="url"/>
+                        </group>
+                        <group string="Pengiriman dan verifikasi">
+                            <field name="pengirim_id"/><field name="waktu_kirim"/>
+                            <field name="pemverifikasi_id"/><field name="waktu_verifikasi"/>
+                        </group>
+                    </group>
+                    <group><field name="topik"/><field name="kendala"/></group>
+                    <notebook>
+                        <page string="Petugas">
+                            <field name="petugas_ids">
+                                <tree editable="bottom"><field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="peran"/><field name="kehadiran"/><field name="sesuai_penugasan"/></tree>
+                            </field>
+                        </page>
+                        <page string="Log Book">
+                            <field name="logbook_ids">
+                                <tree editable="bottom"><field name="waktu" widget="float_time"/><field name="uraian"/></tree>
+                            </field>
+                        </page>
+                        <page string="Foto"><field name="bukti_ids" widget="many2many_binary"/></page>
+                        <page string="Riwayat">
+                            <field name="riwayat_ids" readonly="1">
+                                <tree><field name="waktu"/><field name="jenis"/><field name="employee_id"/><field name="alasan"/></tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="jurnal_view_tree" model="ir.ui.view">
+        <field name="name">labfik.praktikum.jurnal.tree</field>
+        <field name="model">labfik.praktikum.jurnal</field>
+        <field name="arch" type="xml">
+            <tree><field name="sesi_id"/><field name="pengirim_id"/><field name="waktu_kirim"/><field name="terlambat"/>
+                <field name="state" widget="badge" decoration-info="state == 'terkirim'" decoration-success="state == 'diverifikasi'"/></tree>
+        </field>
+    </record>
+    <record id="jurnal_view_search" model="ir.ui.view">
+        <field name="name">labfik.praktikum.jurnal.search</field>
+        <field name="model">labfik.praktikum.jurnal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sesi_id"/><field name="kelas_id"/>
+                <filter name="perlu_verifikasi" string="Perlu verifikasi" domain="[('state', '=', 'terkirim')]"/>
+                <filter name="terlambat" string="Terlambat" domain="[('terlambat', '=', True)]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="g_kelas" string="Kelas" context="{'group_by': 'kelas_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_jurnal" model="ir.actions.act_window">
+        <field name="name">Jurnal Sesi</field>
+        <field name="res_model">labfik.praktikum.jurnal</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

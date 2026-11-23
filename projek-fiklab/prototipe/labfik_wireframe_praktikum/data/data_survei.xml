@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Data rekaan untuk wireframe. Semua nama orang FIKTIF; angka survei contoh. -->
+<odoo>
+    <record id="srv_genap" model="survey.survey" context="{'mail_create_nolog': True}">
+        <field name="title">Survei Kepuasan Praktikum 2026/2027 Genap</field>
+        <field name="jenis_responden">praktikan</field>
+        <field name="populasi">410</field>
+        <field name="response_rate_lab">72</field>
+        <field name="tanggal_buka">2027-06-14</field>
+        <field name="tanggal_tutup">2027-06-28</field>
+        <field name="status_lab">dievaluasi</field>
+    </record>
+    <record id="srv_ganjil" model="survey.survey" context="{'mail_create_nolog': True}">
+        <field name="title">Survei Kepuasan Praktikum 2027/2028 Ganjil</field>
+        <field name="jenis_responden">praktikan</field>
+        <field name="populasi">205</field>
+        <field name="tanggal_buka">2027-12-13</field>
+        <field name="tanggal_tutup">2027-12-27</field>
+        <field name="status_lab">ditetapkan</field>
+    </record>
+
+    <record id="ev_genap" model="labfik.praktikum.evaluasi.survei" context="{'mail_create_nolog': True}">
+        <field name="survey_id" ref="srv_genap"/>
+        <field name="tanggal">2027-07-12</field>
+        <field name="pelapor_id" ref="e_kalab"/>
+        <field name="keterangan">Rapat evaluasi survei bersama laboran dan koordinator asisten.</field>
+    </record>
+    <record id="evk_1" model="labfik.praktikum.evaluasi.kesimpulan"><field name="evaluasi_id" ref="ev_genap"/><field name="aspek">alat</field><field name="kesimpulan">Rerata 2,9 dari 4. Keluhan utama: PC lambat saat membuka IDE di R-301.</field></record>
+    <record id="evk_2" model="labfik.praktikum.evaluasi.kesimpulan"><field name="evaluasi_id" ref="ev_genap"/><field name="aspek">layanan</field><field name="kesimpulan">Rerata 3,4. Asisten dinilai membantu; jadwal pengganti diumumkan terlambat.</field></record>
+    <record id="evk_3" model="labfik.praktikum.evaluasi.kesimpulan"><field name="evaluasi_id" ref="ev_genap"/><field name="aspek">pengalaman_belajar</field><field name="kesimpulan">Rerata 3,2. Modul jelas, contoh kasus perlu diperbarui.</field></record>
+    <record id="evk_4" model="labfik.praktikum.evaluasi.kesimpulan"><field name="evaluasi_id" ref="ev_genap"/><field name="aspek">keselamatan</field><field name="kesimpulan">Rerata 3,6. Tidak ada temuan berarti.</field></record>
+    <record id="rtl_1" model="labfik.praktikum.evaluasi.rtl"><field name="evaluasi_id" ref="ev_genap"/><field name="aspek">alat</field><field name="prioritas">tinggi</field><field name="tindakan">Tambah RAM PC R-301 menjadi 16 GB</field><field name="pic_id" ref="e_lab1"/><field name="tenggat">2027-08-31</field><field name="rerata_sebelum">2.9</field></record>
+    <record id="rtl_2" model="labfik.praktikum.evaluasi.rtl"><field name="evaluasi_id" ref="ev_genap"/><field name="aspek">layanan</field><field name="prioritas">sedang</field><field name="tindakan">Umumkan sesi pengganti di jadwal terpadu paling lambat H-2</field><field name="pic_id" ref="e_lab2"/><field name="tenggat">2027-09-06</field><field name="rerata_sebelum">3.4</field></record>
+    <record id="rtl_3" model="labfik.praktikum.evaluasi.rtl"><field name="evaluasi_id" ref="ev_genap"/><field name="aspek">pengalaman_belajar</field><field name="prioritas">rendah</field><field name="tindakan">Perbarui contoh kasus di modul versi berikutnya</field><field name="pic_id" ref="e_d1"/><field name="tenggat">2027-08-30</field><field name="rerata_sebelum">3.2</field></record>
+
+    <!-- Hasil get_status() untuk tanggal acuan 24 September 2027 (cocok dengan data sesi, kesiapan, jurnal, survei) -->
+    <record id="mon_15" model="labfik.praktikum.monev"><field name="urutan">1</field><field name="pkg">PKG-15</field><field name="indikator">Persiapan 15 (jadwal dan modul)</field><field name="jenis_skor">Persentase · sesi rencana</field><field name="status">100% (18/18)</field><field name="rincian">18 sesi rencana sampai tanggal acuan terpublikasi di jadwal terpadu; 4 versi modul berlaku sebelum pertemuan 1.</field><field name="sumber">Sesi, Versi Modul</field></record>
+    <record id="mon_16" model="labfik.praktikum.monev"><field name="urutan">2</field><field name="pkg">PKG-16</field><field name="indikator">Persiapan 16 (kesiapan alat, software, utilitas)</field><field name="jenis_skor">Persentase · sesi dilaksanakan</field><field name="status">89% (16/18)</field><field name="rincian">18 sesi diperiksa; 2 pemeriksaan tidak tepat waktu (Basis Data B P1, Desain UI/UX A P2).</field><field name="sumber">Pemeriksaan Kesiapan</field></record>
+    <record id="mon_17" model="labfik.praktikum.monev"><field name="urutan">3</field><field name="pkg">PKG-17</field><field name="indikator">Persiapan 17 (bahan, bersyarat)</field><field name="jenis_skor">Persentase · sesi berbahan</field><field name="status">0% (0/1)</field><field name="rincian">1 sesi berbahan (Pemrograman Web A P3): substitusi bahan menunggu persetujuan dosen kelas.</field><field name="sumber">Butir Pemeriksaan (bahan)</field></record>
+    <record id="mon_18" model="labfik.praktikum.monev"><field name="urutan">4</field><field name="pkg">PKG-18</field><field name="indikator">Proses 18 (sesi terlaksana)</field><field name="jenis_skor">Persentase · sesi rencana</field><field name="status">67% (12/18)</field><field name="rincian">12 sesi berjurnal terverifikasi dosen kelas (termasuk 1 sesi pengganti Jaringan Komputer A P2); 4 jurnal terkirim menunggu verifikasi; 2 jurnal masih draf.</field><field name="sumber">Sesi, Jurnal Sesi</field></record>
+    <record id="mon_19" model="labfik.praktikum.monev"><field name="urutan">5</field><field name="pkg">PKG-19</field><field name="indikator">Evaluasi 19 (penilaian individual)</field><field name="jenis_skor">Bukti tertaut · per kelas</field><field name="status">0 dari 6 kelas</field><field name="rincian">Penilaian kelas (tautan LeADS dan rubrik) belum dicatat; diisi setelah UTS.</field><field name="sumber">Penilaian Kelas</field></record>
+    <record id="mon_20" model="labfik.praktikum.monev"><field name="urutan">6</field><field name="pkg">PKG-20</field><field name="indikator">Evaluasi 20 (kepuasan pengguna)</field><field name="jenis_skor">Kriteria K1–K4</field><field name="status">K3 lengkap</field><field name="rincian">Survei 2026/2027 Genap: ditetapkan sebelum dibuka, response rate 72%, evaluasi dan 3 RTL tercatat. K4 menunggu penilaian efektivitas setelah survei 2027/2028 Ganjil.</field><field name="sumber">Survei, Evaluasi Survei</field></record>
+</odoo>
