@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-16 Persiapan 16 (kesiapan alat dan *software*) · Modul: Pelaksanaan Praktikum (di sheet: Practicum Management)
 
-**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab atau laboran; wawancara bagian Pelaksanaan Praktikum belum dijawab.
+**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab atau laboran; lembar wawancara KaLab bagian Pelaksanaan Praktikum sudah terisi (20 Nov 2026); dampaknya dirangkum di **bagian 10**, yang mendahului isi bagian lain bila bertentangan.
 
 PIC analisis awal di sheet adalah Zahir (tab *Analysis* baris 34: Checklist Kesiapan Sesi, Uji Fungsi Alat/*Software*, Keputusan Siap/Tunda Sesi, Status Kalibrasi Alat [R]; master alat, *software* dan lisensi, ruang lab). Dokumen ini melanjutkannya. Rujukan "PKG-15 A1" berarti temuan A1 di [analisis-data-persiapan-15.md](analisis-data-persiapan-15.md), dan seterusnya.
 
@@ -174,3 +174,13 @@ Pertanyaan tambahan yang **belum ada** di sheet wawancara (usulan):
 - [ ] (Laboran) Berapa jumlah PC/stasiun kerja di tiap ruang?
 - [ ] (Laboran) Apakah ada alat di lab FIK yang perlu kalibrasi?
 - [ ] (KaLab) Apakah kolom "Kesiapan Sarana Praktikum" yang sekarang diisi asisten akan diganti pemeriksaan oleh laboran?
+
+## 10. Hasil wawancara KaLab (20 November 2026)
+
+Sumber: lembar [Wawancara_FIKLAB_Compliance_draft_terisi.xlsx](../docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx), dirangkum di [rekonsiliasi-wawancara-kalab-praktikum.md](rekonsiliasi-wawancara-kalab-praktikum.md). Menurut Panduan Validasi lembar itu, jawaban yang berisi alur atau rekomendasi adalah **arahan tata kelola (TO-BE)**, bukan uraian praktik saat ini; temuan *as-is* di bagian 0 tetap berlaku. Status final lembar itu masih ditanyakan (OD-01). Penanda [KONFIRMASI wawancara Pxx] di bagian sebelumnya dibaca bersama tabel ini; isinya tidak dihapus agar riwayat analisis terlihat.
+
+| Pertanyaan | Jawaban (ringkas) | Dampak ke analisis ini | Status |
+|---|---|---|---|
+| P6, P8 satuan pemeriksaan | Checklist singkat **sebelum setiap sesi**; pemeriksaan menyeluruh harian/berkala untuk ruang dan jaringan; laboran/teknisi mengisi; dosen/asisten mengonfirmasi kebutuhan | Satu pemeriksaan per sesi dipertahankan (sesuai bunyi instrumen). Pemeriksaan menyeluruh berkala tidak dirancang (pemeliharaan ruang = wilayah kelompok Aset). Opsi "per ruang per hari" di bagian 2 tidak dipakai | Terkonfirmasi KaLab (R5) |
+| P8 penetap tunda | KaLab atau koordinator berwenang menetapkan siap/tunda; sistem menyimpan waktu, petugas, hasil, temuan, tindak lanjut | Laboran menetapkan **siap**; **tunda** baru berlaku setelah KaLab menyetujui Perubahan Sesi (activity A3 → A4) | Terkonfirmasi KaLab (R5) |
+| P7 gangguan | Gangguan dicatat di tiket/log insiden; keputusan lanjut/pindah/tunda bersama dosen dan pengelola lab | Register insiden tidak dirancang (tidak ada kriteria PKG-16 yang gagal tanpanya); kendala tetap di butir kesiapan dan jurnal | Di luar cakupan (R10) |

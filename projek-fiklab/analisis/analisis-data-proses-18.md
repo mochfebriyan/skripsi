@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-18 Proses 18 (sesi terlaksana) · Modul: Pelaksanaan Praktikum (di sheet: Practicum Management)
 
-**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab; wawancara bagian Pelaksanaan Praktikum belum dijawab.
+**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab; lembar wawancara KaLab bagian Pelaksanaan Praktikum sudah terisi (20 Nov 2026); dampaknya dirangkum di **bagian 10**, yang mendahului isi bagian lain bila bertentangan.
 
 Dokumen ini **menggantikan** analisis awal Proses 18 oleh Febriyan (24 Oktober 2026, `git show 62e50ce:projek-fiklab/analisis/analisis-data-proses-18.md`). Perubahannya: istilah "Role 1/2/3" dan "MVP" diganti dengan modul dan Core yang berlaku sejak 1 dan 14 November 2026, Sesi kini milik `labfik_core`, dan temuan *as-is* dihitung ulang dari data terbaru.
 
@@ -203,3 +203,14 @@ Pertanyaan tambahan yang **belum ada** di sheet wawancara (usulan):
 - [ ] Apakah sesi daring dianggap sah? Siapa yang boleh mengizinkannya?
 - [ ] Apakah laboran hadir atau memantau di setiap sesi? Bila ya, bagaimana kehadirannya dicatat? (A8)
 - [ ] Bagaimana pertemuan dinomori saat UTS/UAS, dan apakah pertemuan 8 dan 16 bisa berisi praktikum? (A11)
+
+## 10. Hasil wawancara KaLab (20 November 2026)
+
+Sumber: lembar [Wawancara_FIKLAB_Compliance_draft_terisi.xlsx](../docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx), dirangkum di [rekonsiliasi-wawancara-kalab-praktikum.md](rekonsiliasi-wawancara-kalab-praktikum.md). Menurut Panduan Validasi lembar itu, jawaban yang berisi alur atau rekomendasi adalah **arahan tata kelola (TO-BE)**, bukan uraian praktik saat ini; temuan *as-is* di bagian 0 tetap berlaku. Status final lembar itu masih ditanyakan (OD-01). Penanda [KONFIRMASI wawancara Pxx] di bagian sebelumnya dibaca bersama tabel ini; isinya tidak dihapus agar riwayat analisis terlihat.
+
+| Pertanyaan | Jawaban (ringkas) | Dampak ke analisis ini | Status |
+|---|---|---|---|
+| P10, P13, P19 pengisi | Catatan sesi diisi asisten atau dosen yang hadir; kelas tanpa asisten diisi dosen atau petugas yang ditunjuk; kelas tanpa asisten boleh berjalan bila pengawasan memadai | Asumsi pengisi = dosen kelas dibenarkan; aktor abstrak Petugas Praktikum tetap | Terkonfirmasi KaLab (R1) |
+| P11, P13, P19 verifikasi | Laporan sesi **diperiksa dosen pengampu**; laporan ganda atau tidak sesuai **dikembalikan untuk klarifikasi dan diberi status revisi, bukan dihapus**; KaLab memantau rekap | Jurnal Draf → Terkirim → **Diverifikasi**; Terkirim → Draf bila dikembalikan (alasan wajib). Bila pengisi dosen kelas itu sendiri, kirim = langsung diverifikasi. Sesi `terlaksana` saat jurnal diverifikasi, sehingga **C1 dihitung dari jurnal diverifikasi**. KF-PRK-53, 54; UC-PRK-29; AB-PRK-35. Kolom "Status" formulir asistensi (A10) dibaca sebagai jejak pemeriksaan itu | Terkonfirmasi KaLab, arahan TO-BE (R2) |
+| P12 perubahan sesi | Diajukan dosen/pemohon, disetujui pihak berwenang, dicatat dengan alasan, jadwal/ruang pengganti, penyetuju; praktikan dan petugas diberi tahu; sesi pengganti ditutup presensi dan berita acara | Sejalan dengan Perubahan Sesi + sesi pengganti. Pemberitahuan ke praktikan lewat LeADS/kanal resmi (di luar sistem). Ambang durasi dan sesi daring sah tetap pengaturan KaLab; nilainya belum disebut | Terkonfirmasi KaLab (R9); nilai pengaturan menunggu |
+| P13 formulir asistensi | Form asistensi dapat diintegrasikan atau digantikan formulir digital bila semua elemen bukti tercakup dan disetujui unit berwenang | Rekap honor tetap tidak dirancang; penggantian form oleh jurnal menunggu keputusan (OD-06) | Menunggu konfirmasi (R15) |

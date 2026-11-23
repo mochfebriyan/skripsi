@@ -2,11 +2,13 @@
 
 16 November 2026 · Herrens · PKG-15, 16, 17, 18, 19, 20
 
-**Status: DRAF.** Langkah 8 alur rancangan TO-BE ([CLAUDE.md](../../CLAUDE.md) bagian 4). **Masuk proposal** Bab II 2.3 ("sequence diagram"). Katalog operasi dan kamus DTO adalah bahan kerja untuk conceptual model (langkah 9) dan design class diagram (langkah 10).
+**Status: DRAF.** Langkah 8 alur rancangan TO-BE ([CLAUDE.md](../../CLAUDE.md) bagian 4). **Bahan kerja, tidak masuk naskah**: kelompok memutuskan *sequence diagram* tidak dipakai di naskah proposal (19 Nov 2026). Katalog operasi dan kamus DTO tetap menjadi dasar conceptual model (langkah 9) dan design class diagram (langkah 10).
+
+**Diperbarui 20 November 2026** setelah wawancara KaLab ([rekonsiliasi](../analisis/rekonsiliasi-wawancara-kalab-praktikum.md)): katalog operasi dan kamus DTO saja. + `verifikasi_jurnal`, `kembalikan_jurnal` (UC-PRK-29, AB-PRK-35); `kirim_jurnal` tidak lagi langsung membuat Sesi `terlaksana`; `impor_nilai` dan `status_praktikan` dihapus bersama UC-PRK-18; `dto_penilaian_kelas` + rekap kelengkapan. Gambar SSD **tidak** digambar ulang karena tidak masuk naskah; SSD-3 (Kirim Jurnal) masih menggambarkan alur lama (kirim → `terlaksana`).
 
 Diagram: [ssd-praktikum.drawio](ssd-praktikum.drawio), 5 halaman (SSD-1 s.d. SSD-5). Skrip pembuatnya: [tools/drawio/praktikum/ssd.py](../tools/drawio/praktikum/ssd.py) (mesin gambar dari `contoh-tata-kelola/ssd.py`; prefiks `prk-ssd`, lebar lajur, dan data diganti). `validate.py` dengan prefiks `prk-`: **OK** di kelima halaman. Tampilan dicek lewat ekspor PNG draw.io desktop (16 Nov 2026). **Gaya diubah ke polos hitam-putih** (17 Nov 2026, CLAUDE.md bagian 5): tanpa warna, huruf Times New Roman, judul dan catatan dipindah ke halaman `Catatan … (bahan kerja)` di akhir file. Diperiksa ulang 18 Nov 2026: `validate.py` dengan prefiks `prk-` **OK** di semua halaman; `cek_tampilan.py` **0** garis menembus kotak lain. Tampilan di draw.io belum dilihat ulang setelah perubahan gaya.
 
-Sumber: [expanded-use-case-praktikum.md](expanded-use-case-praktikum.md) (alur lengkap UC-PRK-03, 11, 13, 15, 23; AB-PRK-01–34; pola «CRUDL» dan «report»; calon operasi di bagian 7).
+Sumber: [expanded-use-case-praktikum.md](expanded-use-case-praktikum.md) (alur lengkap UC-PRK-03, 11, 13, 15, 23; AB-PRK-01–36; pola «CRUDL» dan «report»; calon operasi di bagian 7).
 
 ---
 
@@ -97,17 +99,18 @@ Katalog ini mencakup **semua** use case. Operasi untuk use case tanpa SSD dituru
 | `simpan_jurnal(sesi, dto_jurnal, user_id)` | C | UC-PRK-13 | AB-PRK-18 | Jurnal draf; boleh diulang |
 | `dto_rincian_jurnal = rincian_jurnal(sesi)` | Q | UC-PRK-13 | AB-PRK-20 (O) | Kunci alami: satu jurnal per Sesi. Memuat penanda petugas tidak sesuai penugasan |
 | `dto_kelengkapan* = cek_kelengkapan_jurnal(sesi)` | Q | UC-PRK-13 | AB-PRK-19 | Dibaca saat eksepsi E3 (CQS: `kirim_jurnal()` tidak mengembalikan daftar kekurangan) |
-| `kirim_jurnal(sesi, user_id)` | C | UC-PRK-13 | AB-PRK-17, 19, 20 (O), 21 (O) | Jurnal terkirim; Sesi `terlaksana` |
+| `kirim_jurnal(sesi, user_id)` | C | UC-PRK-13 | AB-PRK-17, 19, 20 (O), 21 (O), 35 | Jurnal terkirim, menunggu verifikasi; bila pengirim dosen kelas, langsung diverifikasi dan Sesi `terlaksana` (diperbarui 20 Nov 2026) |
+| `verifikasi_jurnal(sesi, user_id)` | C | UC-PRK-29 | AB-PRK-35 | Jurnal diverifikasi; Sesi `terlaksana` (baru 20 Nov 2026) |
+| `kembalikan_jurnal(sesi, alasan, user_id)` | C | UC-PRK-29 (varian) | AB-PRK-35 | Jurnal kembali ke draf dengan alasan; riwayat tercatat (baru 20 Nov 2026) |
 | `dto_laporan_pelaksanaan = laporan_pelaksanaan(filter)` | Q | UC-PRK-16 (O) | AB-PRK-13–22 | «report» |
 
 ### 3.6 Penilaian Individual (PKG-19)
 
 | Operasi | Jenis | UC | AB | Keterangan |
 |---|---|---|---|---|
-| `catat_penilaian_kelas(kelas, dto_penilaian_kelas, user_id)` | C | UC-PRK-17 | AB-PRK-23 | Tautan LeADS per kelas |
-| `dto_penilaian_kelas = rincian_penilaian_kelas(kelas)` | Q | UC-PRK-17, 18 | — | Kunci alami: satu per kelas per periode |
-| `impor_nilai(kelas, dto_baris_nilai*, user_id)` | C | UC-PRK-18 (O) | AB-PRK-24 | Mengganti seluruh baris kelas; berkas lama tetap di riwayat |
-| `dto_status_praktikan* = status_praktikan(kelas)` | Q | UC-PRK-18 (O) | AB-PRK-25 | P1–P4 per NIM |
+| `catat_penilaian_kelas(kelas, dto_penilaian_kelas, user_id)` | C | UC-PRK-17 | AB-PRK-23, 36 (O) | Tautan LeADS per kelas; rekap kelengkapan (O) |
+| `dto_penilaian_kelas = rincian_penilaian_kelas(kelas)` | Q | UC-PRK-17 | — | Kunci alami: satu per kelas per periode |
+| ~~`impor_nilai`~~, ~~`status_praktikan`~~ | — | ~~UC-PRK-18~~ | ~~AB-PRK-24, 25~~ | Dihapus 20 Nov 2026 (wawancara P15: nilai individu tidak disalin) |
 
 ### 3.7 Kepuasan Pengguna (PKG-20)
 
@@ -209,7 +212,7 @@ Notasi: `‹…›` = gabungan data, `*` = koleksi, `(O)` = hanya bila KF Peleng
 |---|---|
 | `dto_konteks_jurnal` | ‹sesi: dto_sesi_ringkas, versi_modul_berlaku, petugas_ditugaskan*: ‹personel, peran› (dari Surat Tugas SDM yang disahkan dan berlaku pada tanggal sesi: asisten lewat kelas, laboran lewat ruang; diperjelas 16 Nov 2026 di langkah 9), jumlah_mahasiswa, berasisten› |
 | `dto_jurnal` | ‹jam_mulai_aktual, jam_selesai_aktual, topik, versi_modul_dipakai, jumlah_hadir, tautan_presensi_simpel, kendala, foto, presensi*: ‹personel, peran, kehadiran (penuh / sebagian / tidak)›, log_book*: ‹waktu, uraian›› |
-| `dto_rincian_jurnal` | ‹dto_jurnal, status (draf / terkirim), waktu_kirim, terlambat (O), petugas_tidak_sesuai* (O)› |
+| `dto_rincian_jurnal` | ‹dto_jurnal, status (draf / terkirim / diverifikasi), waktu_kirim, terlambat (O), petugas_tidak_sesuai* (O), pemverifikasi, waktu_verifikasi, riwayat*: ‹jenis (kirim / verifikasi / kembalikan), waktu, personel, alasan›› (diperbarui 20 Nov 2026) |
 | `dto_kelengkapan` | ‹bagian, keterangan_kurang› (dipakai juga untuk survei) |
 | `dto_laporan_pelaksanaan` (O) | ‹kesiapan_per_ruang*: ‹ruang, butir_bermasalah_per_kategori, jumlah_tunda›, keterlaksanaan_per_kelas*: ‹kelas, rencana, terlaksana, memenuhi›› |
 
@@ -217,9 +220,8 @@ Notasi: `‹…›` = gabungan data, `*` = koleksi, `(O)` = hanya bila KF Peleng
 
 | DTO | Isi |
 |---|---|
-| `dto_penilaian_kelas` | ‹kelas, tautan_leads, keterangan, ada_rubrik (dari Versi Modul), jumlah_baris_nilai (O)› |
-| `dto_baris_nilai` (O) | ‹nim, jumlah_tugas_individual, nilai_akhir, ada_umpan_balik, remedial› (**tanpa nama**, AB-PRK-24) |
-| `dto_status_praktikan` (O) | ‹nim, p1, p2, p3, p4, lengkap› |
+| `dto_penilaian_kelas` | ‹kelas, tautan_leads, keterangan, ada_rubrik (dari Versi Modul), berkas_rekap (O), jumlah_lengkap (O), persen_lengkap (O)› (diperbarui 20 Nov 2026; tanpa NIM, nama, atau nilai) |
+| ~~`dto_baris_nilai`~~, ~~`dto_status_praktikan`~~ | Dihapus 20 Nov 2026 |
 
 ### 4.7 Kepuasan Pengguna
 
@@ -244,7 +246,7 @@ Notasi: `‹…›` = gabungan data, `*` = koleksi, `(O)` = hanya bila KF Peleng
 | `dto_status_monev` | ‹periode, tanggal_acuan, persentase*: ‹pkg (15–18), pembagi, pembilang, persentase, skor, tidak_memenuhi*: ‹unit, cek_gagal*››, pkg19: ‹kelas_berbukti, persentase, praktikan_lengkap (O)›, pkg20: ‹kriteria_tertinggi, bukti*›› |
 | `dto_mata_kuliah` | ‹kode, nama, prodi› |
 | `dto_kelas` | ‹mata_kuliah, periode, nama_kelas, jumlah_mahasiswa, dosen› |
-| `dto_pengaturan` | ‹ambang_durasi_persen, batas_hari_jurnal, sesi_daring_sah, batas_lulus› |
+| `dto_pengaturan` | ‹ambang_durasi_persen, batas_hari_jurnal, sesi_daring_sah› (`batas_lulus` dihapus 20 Nov 2026) |
 | `dto_koreksi` | ‹field yang dikoreksi dengan nilai barunya, alasan_koreksi› |
 
 ---
@@ -275,7 +277,7 @@ Notasi: `‹…›` = gabungan data, `*` = koleksi, `(O)` = hanya bila KF Peleng
 | UC-PRK-01, 02 | pola «CRUDL» | UC-PRK-15 | `daftar_pengajuan`, `rincian_pengajuan`, `cek_bentrok`, `putuskan_pengajuan`, `status_sesi` |
 | UC-PRK-03 | `pratinjau_impor`, `impor_jadwal`, `ringkasan_jadwal`, `cek_bentrok` | UC-PRK-16 (O) | `laporan_pelaksanaan` |
 | UC-PRK-04 | `buat_penetapan_jadwal`, `rincian_penetapan_jadwal`, `ringkasan_jadwal` + operasi Tata Kelola | UC-PRK-17 | `catat_penilaian_kelas`, `rincian_penilaian_kelas` |
-| UC-PRK-05 | `info_modul`, `terbitkan_versi_modul` | UC-PRK-18 (O) | `impor_nilai`, `status_praktikan` |
+| UC-PRK-05 | `info_modul`, `terbitkan_versi_modul` | ~~UC-PRK-18~~ | dihapus 20 Nov 2026 |
 | UC-PRK-06 | `daftar_modul_berlaku`, `modul_berlaku` | UC-PRK-19 | `buat_survei`, `simpan_butir_survei`, `rincian_survei`, `cek_kelengkapan_survei` |
 | UC-PRK-07 | `cek_bentrok`, `ajukan_pemakaian`, `rincian_pengajuan` | UC-PRK-20 | `daftar_survei`, `cek_kelengkapan_survei`, `tetapkan_survei`, `status_survei` |
 | UC-PRK-08 | `daftar_pengajuan`, `rincian_pengajuan`, `cek_bentrok`, `putuskan_pengajuan` | UC-PRK-21 (O) | `daftar_survei`, `batalkan_penetapan_survei`, `status_survei` |
@@ -286,8 +288,9 @@ Notasi: `‹…›` = gabungan data, `*` = koleksi, `(O)` = hanya bila KF Peleng
 | UC-PRK-13 | `daftar_sesi`, `konteks_jurnal`, `simpan_jurnal`, `rincian_jurnal`, `cek_kelengkapan_jurnal`, `kirim_jurnal`, `status_sesi` | UC-PRK-26 | `status_monev` |
 | UC-PRK-14 | `daftar_sesi`, `ajukan_perubahan`, `rincian_pengajuan` | UC-PRK-27 | `terbitkan_laporan_bukti` |
 | | | UC-PRK-28 | `rincian_pengaturan`, `ubah_pengaturan` |
+| | | UC-PRK-29 | `daftar_sesi` (filter jurnal terkirim kelas yang diampu), `rincian_jurnal`, `verifikasi_jurnal`, `kembalikan_jurnal` |
 
-Setiap use case (28) punya minimal satu operasi.
+Setiap use case (28 yang berlaku) punya minimal satu operasi.
 
 ### 6.2 AB → operasi
 

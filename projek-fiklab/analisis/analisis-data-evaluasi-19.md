@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-19 Evaluasi 19 (penilaian individual praktikan) · Modul: Pelaksanaan Praktikum (di sheet: Practicum Management)
 
-**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab atau dosen; wawancara bagian Pelaksanaan Praktikum belum dijawab.
+**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab atau dosen; lembar wawancara KaLab bagian Pelaksanaan Praktikum sudah terisi (20 Nov 2026); dampaknya dirangkum di **bagian 10**, yang mendahului isi bagian lain bila bertentangan.
 
 Analisis awal ada di bagian "Indikator Evaluasi 19" pada `brief-role-3.md` (Febriyan, 26 Oktober 2026, `git show d6fcc5c:projek-fiklab/brief/brief-role-3.md`) dan isian tab *Analysis* baris 54.
 
@@ -185,3 +185,13 @@ Pertanyaan tambahan yang **belum ada** di sheet wawancara (usulan):
 - [ ] Apakah LeADS punya opsi ekspor *gradebook* ke Excel? Apakah ekspor memuat kolom umpan balik dan item remedial?
 - [ ] Apakah KaLab dan penilai monev bisa membuka *course* praktikum di LeADS lewat tautan?
 - [ ] Apakah asisten ikut memberi nilai atau umpan balik (moderasi)?
+
+## 10. Hasil wawancara KaLab (20 November 2026)
+
+Sumber: lembar [Wawancara_FIKLAB_Compliance_draft_terisi.xlsx](../docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx), dirangkum di [rekonsiliasi-wawancara-kalab-praktikum.md](rekonsiliasi-wawancara-kalab-praktikum.md). Menurut Panduan Validasi lembar itu, jawaban yang berisi alur atau rekomendasi adalah **arahan tata kelola (TO-BE)**, bukan uraian praktik saat ini; temuan *as-is* di bagian 0 tetap berlaku. Status final lembar itu masih ditanyakan (OD-01). Penanda [KONFIRMASI wawancara Pxx] di bagian sebelumnya dibaca bersama tabel ini; isinya tidak dihapus agar riwayat analisis terlihat.
+
+| Pertanyaan | Jawaban (ringkas) | Dampak ke analisis ini | Status |
+|---|---|---|---|
+| P14 rubrik dan penilai | Penilaian individual oleh dosen pengampu dengan rubrik; nilai resmi tetap di sistem akademik/LMS | Rubrik tetap di Versi Modul (P2); penilai tetap dosen | Terkonfirmasi KaLab |
+| P15, S14 bukti di sistem lab | Sistem lab cukup menyimpan modul, rubrik, berita acara, **rekap kelengkapan penilaian per kelas**, dan tautan; **nilai individu sebaiknya tidak disalin**; dosen atau petugas bermandat mengunggah bukti di akhir periode; KaLab memeriksa kelengkapan | **Lapis Pelengkap "impor nilai per praktikan" dihapus** (KF-PRK-50, UC-PRK-18, AB-PRK-24, 25, Baris Nilai, `batas_lulus`). Diganti **rekap kelengkapan per kelas**: berkas rekap + jumlah praktikan yang dinilai lengkap, tanpa NIM, nama, atau nilai (KF-PRK-55, AB-PRK-36). Persentase per praktikan menjadi **indikatif** (Σ jumlah lengkap ÷ Σ jumlah mahasiswa kelas berekap); skor tetap ditetapkan penilai dari LeADS. Bagian 2 (batas lulus 60) dan bagian 4 (Baris Nilai) tidak berlaku lagi | Terkonfirmasi KaLab (R3) |
+| P15 akses tautan | Tidak disebut apakah penilai bisa membuka *course* LeADS | Cadangan: berkas rekap kelengkapan dilampirkan di Penilaian Kelas | Menunggu konfirmasi |

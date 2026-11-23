@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-15, 16, 17, 18, 19, 20 · Bagian dari proyek LabFIK Compliance (lihat [brief-seluruh-projek.md](brief-seluruh-projek.md))
 
-**Status: DRAF.** Hasil Langkah 0 dan 1 (prasyarat dan cakupan rancangan), diperbarui sampai Langkah 10 (16 Nov 2026). Bahan Bab I dan 2.2. Belum dikonfirmasi ke Pak Widi dan KaLab. Audit lintas-branch 16 Nov 2026: [audit-praktikum.md](../rancangan/audit-praktikum.md).
+**Status: DRAF.** Hasil Langkah 0 dan 1 (prasyarat dan cakupan rancangan), diperbarui sampai Langkah 10 (16 Nov 2026). Bahan Bab I dan 2.2. Belum dikonfirmasi ke Pak Widi dan KaLab. Audit lintas-branch 16 Nov 2026: [audit-praktikum.md](../rancangan/audit-praktikum.md). **Diperbarui 20 Nov 2026** setelah lembar wawancara KaLab ([rekonsiliasi](../analisis/rekonsiliasi-wawancara-kalab-praktikum.md)); status final lembar itu masih ditanyakan (OD-01 di [final-open-decisions.md](../skripsi/final-open-decisions.md)).
 
 ## Ringkasan
 
@@ -16,7 +16,7 @@
   - PKG-20 Evaluasi 20 (kepuasan pengguna)
 - **Peran di Core:** modul ini **membangkitkan Sesi**, satu-satunya transaksi di `labfik_core`, yang dipakai juga oleh PKG-04 (SDM) dan PKG-08 (kelompok Aset). Karena itu PKG-15 adalah hulu modul ini dan sebagian modul lain.
 - **Benang merah:** setiap sesi praktikum bisa ditelusuri dari **rencana → kesiapan → pelaksanaan → penilaian**, direkam saat terjadi oleh orang yang bertugas, bukan dikumpulkan menjelang monev atau untuk keperluan honor saja.
-- **Status:** keenam package sudah dianalisis (Langkah 0) dan rancangan TO-BE sudah sampai Langkah 10 (design class diagram, 16 Nov 2026). Belum ada kode. Wawancara KaLab dan laboran belum dilakukan.
+- **Status:** keenam package sudah dianalisis (Langkah 0) dan rancangan TO-BE sudah sampai Langkah 10 (design class diagram, 16 Nov 2026), lalu disesuaikan dengan jawaban wawancara KaLab (20 Nov 2026). Belum ada kode. Jawaban wawancara sebagian besar berupa **arahan tata kelola yang dianjurkan**, bukan uraian praktik saat ini (Panduan Validasi di lembar wawancara); kondisi *as-is* tetap bersumber dari studi dokumen.
 - **Usulan judul (draf, perlu persetujuan Pak Widi):** Kustomisasi Modul Odoo untuk Pengelolaan Pelaksanaan Praktikum Berbasis Instrumen Monev Laboratorium (Studi Kasus: Laboratorium FIK UPN "Veteran" Jakarta) **[KONFIRMASI]**
 
 ## Indikator yang dipegang
@@ -26,8 +26,8 @@
 | **PKG-15** Persiapan 15 | Jadwal penggunaan lab dan modul praktikum tersedia sebelum setiap kegiatan | KaLab; dosen pengampu | Persentase · sesi rencana | Otomatis | 7 | [analisis-data-persiapan-15.md](../analisis/analisis-data-persiapan-15.md) |
 | **PKG-16** Persiapan 16 | Alat, *software*, dan utilitas dinyatakan siap sebelum setiap sesi | PLP/laboran; dosen | Persentase · sesi dilaksanakan | Otomatis | 3 | [analisis-data-persiapan-16.md](../analisis/analisis-data-persiapan-16.md) |
 | **PKG-17** Persiapan 17 | Bahan tersedia dalam jumlah, mutu, dan kondisi sesuai sebelum sesi (**bersyarat**) | PLP/laboran | Persentase · sesi berbahan | Otomatis | 5 | [analisis-data-persiapan-17.md](../analisis/analisis-data-persiapan-17.md) |
-| **PKG-18** Proses 18 | Sesi terlaksana sesuai jadwal, modul, dan waktu | Dosen; KaLab | Persentase · sesi rencana | Otomatis | 6 | [analisis-data-proses-18.md](../analisis/analisis-data-proses-18.md) |
-| **PKG-19** Evaluasi 19 | Praktikan dinilai individual dengan rubrik dan bukti unjuk kerja sesuai CPMK | Dosen; asisten | Persentase · praktikan per kelas | Bukti tertaut (tautan LeADS per kelas); semi-otomatis bila nilai diimpor dari ekspor Excel LeADS | 5 | [analisis-data-evaluasi-19.md](../analisis/analisis-data-evaluasi-19.md) |
+| **PKG-18** Proses 18 | Sesi terlaksana sesuai jadwal, modul, dan waktu | Dosen; KaLab | Persentase · sesi rencana (terlaksana = jurnal diverifikasi dosen kelas) | Otomatis | 6 | [analisis-data-proses-18.md](../analisis/analisis-data-proses-18.md) |
+| **PKG-19** Evaluasi 19 | Praktikan dinilai individual dengan rubrik dan bukti unjuk kerja sesuai CPMK | Dosen; asisten | Persentase · praktikan per kelas | Bukti tertaut (tautan LeADS per kelas); rekap kelengkapan per kelas sebagai Pelengkap (tanpa nilai individu, wawancara P15) | 5 | [analisis-data-evaluasi-19.md](../analisis/analisis-data-evaluasi-19.md) |
 | **PKG-20** Evaluasi 20 | Kepuasan pengguna diukur, dianalisis, dan dipakai untuk perbaikan | KaLab; GKM | **Kriteria K1–K4** · paket per periode | Semi-otomatis | 5 | [analisis-data-evaluasi-20.md](../analisis/analisis-data-evaluasi-20.md) |
 
 Acuan ISO/IEC 17025 yang dirujuk instrumen: 6.4.4 (PKG-16), 6.4 dan 6.6 (PKG-17), 8.6.2 (PKG-20). Acuan pendukung dari analisis: 7.2.1 dan 8.3 (modul), 7.5.1 (rekaman sesi).
@@ -36,12 +36,12 @@ Acuan ISO/IEC 17025 yang dirujuk instrumen: 6.4.4 (PKG-16), 6.4 dan 6.6 (PKG-17)
 
 ## Pola bersama di dalam modul
 
-Keenam package bertumpu pada **dua objek** dan **satu cara menumpang**, sehingga jumlah tabel baru kecil: 9 transaksi milik modul (PKG-15: 3, PKG-16: 1, PKG-18: 2, PKG-19: 1, PKG-20: 2, salah satunya perluasan `survey.survey`), 0 master lokal (rincian di [design-class-praktikum.md](../rancangan/design-class-praktikum.md) bagian 2).
+Keenam package bertumpu pada **dua objek** dan **satu cara menumpang**, sehingga jumlah tabel baru kecil: 9 transaksi milik modul (PKG-15: 3, PKG-16: 1, PKG-18: 2, PKG-19: 1, PKG-20: 2, salah satunya perluasan `survey.survey`) ditambah tabel anak dan satu log riwayat jurnal (20 Nov 2026), 0 master lokal (rincian di [design-class-praktikum.md](../rancangan/design-class-praktikum.md) bagian 2).
 
 | Pola | Dipakai oleh | Isi |
 |---|---|---|
 | **A. Sesi sebagai tulang punggung** | 15, 16, 17, 18 | Sesi bertanggal (Core) dibangkitkan PKG-15, diperiksa kesiapannya (16, 17), dilaporkan pelaksanaannya (18). Indikator 15, 16, 17, dan 18 adalah **persentase sesi** |
-| **B. Versi Modul sebagai daftar kebutuhan** | 15, 16, 17, 19 | Dosen menerbitkan modul berversi (tanpa pengesahan) yang memuat berkas modul, **daftar *software***, **daftar bahan per pertemuan**, dan **rubrik**. Pemeriksaan dan penilaian merujuk ke daftar ini, bukan ke master baru |
+| **B. Versi Modul sebagai daftar kebutuhan** | 15, 16, 17, 19 | Dosen koordinator MK menerbitkan modul berversi (penerbitan = persetujuan modul, tanpa berkas bertanda tangan; wawancara P4–P5) yang memuat berkas modul, **daftar *software***, **daftar bahan per pertemuan**, dan **rubrik**. Pemeriksaan dan penilaian merujuk ke daftar ini, bukan ke master baru |
 | **C. Menumpang sebagai tabel anak** | 17 → 16 | Bahan menjadi kategori butir di Pemeriksaan Kesiapan (16). Satu package = satu indikator tetap terpenuhi tanpa tabel sendiri. PKG-19 **tidak** lagi menumpang di Jurnal Sesi: sejak keputusan 14 Nov 2026 penilaian dicatat per kelas (Penilaian Kelas, tautan LeADS) |
 | **D. Paket bertangga K1–K4** | 20 | Survei (addon `survey` Odoo) + Evaluasi Survei dengan Rencana Tindak Lanjut, memakai `labfik.criteria.mixin` dari Core |
 
@@ -52,7 +52,7 @@ PKG-15 ─ bangkitkan Sesi (Core) + terbitkan Versi Modul (software, bahan, rubr
    │        └─ keputusan tunda ─▶ Perubahan Sesi (PKG-18)
    │
    └─▶ PKG-18 Jurnal Sesi + Perubahan Sesi
-PKG-19 Penilaian Kelas: tautan LeADS per kelas (+ impor Excel bila tersedia) ── rubrik dari Versi Modul (PKG-15)
+PKG-19 Penilaian Kelas: tautan LeADS per kelas (+ rekap kelengkapan per kelas) ── rubrik dari Versi Modul (PKG-15)
 PKG-20 Survei + Evaluasi Survei (berdiri sendiri, hanya Core)
 ```
 
@@ -75,7 +75,7 @@ Sumber: POB Manajemen Praktikum dan Asistensi FIK 2025 (nyata, belum disahkan), 
 | Penilaian | Dikerjakan dosen di LeADS; lab tidak memegang data penilaian; rubrik, remediasi, dan moderasi belum diatur | PKG-19 A1–A5 |
 | Kepuasan | Kuesioner ada di POB, tetapi tidak ditemukan data respons; butir belum mencakup keselamatan dan akses | PKG-20 A1–A5 |
 
-Wawancara KaLab dan laboran (sheet "Wawancara FIKLAB Compliance", bagian Pelaksanaan Praktikum P1–P19) **belum dijawab** per 14 Nov 2026.
+Wawancara KaLab (sheet "Wawancara FIKLAB Compliance", bagian Pelaksanaan Praktikum P1–P19) **sudah terisi** per 20 Nov 2026 ([docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx](../docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx); nama berkas masih "draft", OD-01). Menurut Panduan Validasi lembar itu, fakta hanya yang bersumber dari situs FIK; jawaban berisi alur atau rekomendasi adalah usulan tata kelola. Temuan tambahan: A23 (formulir peminjaman ruang publik di situs FIK), A24 (Survei Layanan Laboratorium publik di situs FIK), A25 (sifat jawaban wawancara) di [studi dokumen](../analisis/bedah-dokumen-praktikum.md).
 
 ## Lingkup kebutuhan
 
@@ -83,8 +83,8 @@ Wawancara KaLab dan laboran (sheet "Wawancara FIKLAB Compliance", bagian Pelaksa
 |---|---|
 | Jadwal dan modul (PKG-15) | Sesi bertanggal dibangkitkan dari kelas × pola mingguan; penetapan dan publikasi jadwal per periode; pemakaian lab di luar praktikum dengan persetujuan; cek konflik ruang dan kapasitas; versi modul berlaku sebelum sesi; jadwal terpadu dan rekaman konflik |
 | Kesiapan (PKG-16, 17) | Pemeriksaan kesiapan oleh laboran sebelum sesi, dengan butir per kategori (PC, *software* sesuai modul, jaringan, listrik, proyektor, bahan bila ada), keputusan siap/tunda, dan substitusi bahan yang disetujui |
-| Pelaksanaan (PKG-18) | Satu jurnal per sesi berisi jam aktual, modul yang dipakai, presensi petugas, jumlah praktikan hadir, *log book*; perubahan sesi dengan persetujuan dan sesi pengganti |
-| Penilaian (PKG-19) | Tautan penilaian LeADS per kelas dan rubrik dari modul (Inti); impor nilai kelas dari ekspor Excel LeADS bila tersedia, sehingga persentase per praktikan dihitung sistem (Pelengkap) |
+| Pelaksanaan (PKG-18) | Satu jurnal per sesi berisi jam aktual, modul yang dipakai, presensi petugas, jumlah praktikan hadir, *log book*; verifikasi jurnal oleh dosen kelas (dikembalikan dengan alasan bila tidak sesuai); perubahan sesi dengan persetujuan dan sesi pengganti |
+| Penilaian (PKG-19) | Tautan penilaian LeADS per kelas dan rubrik dari modul (Inti); rekap kelengkapan penilaian per kelas (berkas + jumlah praktikan dinilai lengkap), tanpa menyalin nilai individu (Pelengkap; wawancara P15) |
 | Kepuasan (PKG-20) | Survei per periode yang ditetapkan (populasi, target respons, enam aspek), respons anonim, rekap per aspek, evaluasi dan rencana tindak lanjut, perbandingan antarperiode |
 | Status monev | Persentase PKG-15–19 beserta daftar unit yang tidak memenuhi; kriteria tertinggi K1–K4 PKG-20 |
 
@@ -101,6 +101,8 @@ Rangkuman keputusan yang sudah tercatat di dokumen modul ini dan kontrak Core. D
 | 14 Nov 2026 | Herrens | PKG-19 dibuktikan lewat tautan LeADS per kelas (impor nilai = Pelengkap). PKG-20 memakai addon `survey`. RTL tetap di modul Praktikum |
 | 15 Nov 2026 | Febriyan (pemilik Core), [kontrak-core.md](../rancangan/kontrak-core.md) bagian 6 | I-1 `labfik.sesi.state` 3 nilai; I-3 `kapasitas` ruang disetujui; I-4 wewenang hanya `mengesahkan` + `selection_add` jenis dokumen; I-5 grup dosen dan asisten di `labfik_praktikum`; I-7 `labfik_praktikum` depends `labfik_sdm`; I-8 presensi petugas `hr.employee`; I-9 pihak eksternal bukan aktor |
 | 16 Nov 2026 | Herrens | Pengguna lab di luar praktikum tidak punya akun Odoo; pengajuannya dicatat laboran. Pemetaan 6 status Sesi lama ke 3 status (I-1) diterima |
+| 19 Nov 2026 | Kelompok | *Sequence diagram* tidak dipakai di naskah; SSD tetap bahan kerja |
+| 20 Nov 2026 | Wawancara KaLab ([rekonsiliasi](../analisis/rekonsiliasi-wawancara-kalab-praktikum.md)) | Jurnal diverifikasi dosen kelas, dikembalikan dengan alasan bila tidak sesuai, tidak dihapus; Sesi `terlaksana` saat diverifikasi (R2). Nilai individu tidak disalin: impor nilai dihapus, diganti rekap kelengkapan per kelas (R3). Modul disahkan dosen/koordinator MK lewat penerbitan + catatan revisi (R4). Pemeriksaan kesiapan per sesi dikonfirmasi (R5); PKG-17 N/A bila tanpa bahan (R6). Pemakaian lab mencatat jumlah peserta dan kebutuhan fasilitas (R8). Responden survei + pengguna ruang (R11). Admin/sekretariat memakai peran Laboran [KONFIRMASI kelompok] (R12) |
 
 ## Cakupan rancangan (Langkah 1)
 
@@ -110,8 +112,8 @@ Tabel ini menjadi batas rancangan Langkah 4–10 **[USULAN PENULIS; KONFIRMASI P
 |---|---|---|
 | PKG-15 | Bangkitkan Sesi; penetapan jadwal (disahkan, bertanda tangan); rencana pemakaian lab + persetujuan; versi modul (berkas, *software*, bahan, rubrik); cek konflik dan kapasitas; jadwal terpadu dan rekaman konflik (bukti 1 dan 5 instrumen); persentase | Impor kelas dari sheet alokasi |
 | PKG-16, 17 | Pemeriksaan kesiapan per sesi dengan butir dan keputusan; butir bahan dengan substitusi; persentase | Rekap kesiapan per ruang |
-| PKG-18 | Jurnal sesi (presensi petugas, jumlah hadir, *log book*); perubahan sesi + sesi pengganti; persentase | Rekap keterlaksanaan per kelas; peringatan keterlambatan pengisian |
-| PKG-19 | Tautan penilaian LeADS per kelas; rubrik di modul; persentase kelas berbukti | Impor nilai dari ekspor Excel LeADS (persentase per praktikan); daftar belum lengkap |
+| PKG-18 | Jurnal sesi (presensi petugas, jumlah hadir, *log book*); verifikasi jurnal oleh dosen kelas; perubahan sesi + sesi pengganti; persentase | Rekap keterlaksanaan per kelas; peringatan keterlambatan pengisian |
+| PKG-19 | Tautan penilaian LeADS per kelas; rubrik di modul; persentase kelas berbukti | Rekap kelengkapan per kelas (berkas + jumlah praktikan dinilai lengkap; persentase indikatif). Impor nilai dihapus 20 Nov 2026 |
 | PKG-20 | Survei (*extend* `survey`) dengan aspek, populasi, target; evaluasi + RTL; status K1–K4 | Perbandingan antarperiode dalam bentuk grafik |
 
 Yang **tidak dirancang** tercantum di batasan masalah.
@@ -125,7 +127,7 @@ Yang **tidak dirancang** tercantum di batasan masalah.
 | **Sesi** (dibangkitkan dan dipublikasikan) | PKG-04 (SDM), PKG-08 (kelompok Aset), 16, 17, 18, 19 | Model `labfik.sesi` di `labfik_core`, tidak mewarisi `op.session` (keputusan 14 Nov 2026) |
 | Isi Mata Kuliah dan Kelas (impor dari alokasi, jumlah mahasiswa) | Semua pemakai Kelas | Model di Core; modul ini yang pertama mengisinya |
 | Presensi petugas per sesi (Jurnal Sesi) | Dipakai di modul ini sendiri | Pencocokan dengan penugasan SDM dilakukan **di Praktikum** (KF-PRK-51), bukan di SDM, karena `labfik_sdm` tidak boleh bergantung ke `labfik_praktikum` (kontrak Core I-7) |
-| `labfik.sesi.state` (`terjadwal`, `terlaksana`, `batal`) | PKG-04 (SDM: penyebut = Sesi `terlaksana`), PKG-08 | Field Core, diisi hanya oleh Praktikum. Atribut hitung (`is_terpublikasi`, `is_ditunda`, `is_terlewat`) ada di `labfik_praktikum`, jadi **tidak** terbaca oleh SDM [KONFIRMASI Febriyan] |
+| `labfik.sesi.state` (`terjadwal`, `terlaksana`, `batal`) | PKG-04 (SDM: penyebut = Sesi `terlaksana`), PKG-08 | Field Core, diisi hanya oleh Praktikum. Sejak 20 Nov 2026 `terlaksana` diisi saat jurnal **diverifikasi** dosen kelas, bukan saat dikirim; nilai dan arti status tidak berubah, hanya waktunya bisa lebih lambat (diberitahukan ke Zahir). Atribut hitung (`is_terpublikasi`, `is_ditunda`, `is_terlewat`) ada di `labfik_praktikum`, jadi **tidak** terbaca oleh SDM [KONFIRMASI Febriyan] |
 
 **Yang dipakai modul ini:**
 
@@ -164,7 +166,7 @@ Yang **tidak dirancang** tercantum di batasan masalah.
 |---|---|
 | `labfik.approval.mixin` untuk Versi Modul, Survei, Rencana Pemakaian Lab, Perubahan Sesi | Modul cukup diterbitkan (keputusan 14 Nov 2026); survei cukup "ditetapkan"; pemakaian lab dan perubahan sesi cukup disetujui. Ketiganya memakai status sederhana + cek wewenang lewat Jabatan, tanpa berkas bertanda tangan |
 | `labfik.period.mixin` | Tidak ada objek Praktikum yang "kedaluwarsa" berdasarkan periode; cukup `periode_id` biasa |
-| Mahasiswa (Core, di pemetaan) | Tidak dipakai. Bila impor nilai dipakai (PKG-19, Pelengkap), praktikan cukup dicatat dengan NIM pada baris nilai per kelas |
+| Mahasiswa (Core, di pemetaan) | Tidak dipakai. Praktikan hanya dicatat sebagai jumlah (presensi, rekap kelengkapan); sejak 20 Nov 2026 tidak ada NIM di sistem |
 | Butir pemeriksaan per unit `labfik.alat` (Core C-10) | Pemeriksaan kesiapan PKG-16 tetap per kategori di tingkat ruang (analisis PKG-16). Master Alat **dipakai secara baca saja** lewat `check_ketersediaan_sesi()` (Pelengkap, KF-PRK-52; keputusan Herrens 16 Nov 2026, mengikuti aturan pakai domain aset di kontrak Core), tetapi tidak dijadikan satu butir per unit karena tidak ada kriteria yang membutuhkannya dan laboran harus memeriksa puluhan PC per ruang. Field Alat lain (kalibrasi, BMN, lokasi simpan) tidak dipakai |
 
 **c. Usulan perubahan ke Core (perlu disetujui pemiliknya)**
@@ -202,12 +204,12 @@ Yang **tidak dirancang** tercantum di batasan masalah.
 
 1. **Indikator:** PKG-15 s.d. 20. Baris "Ketercapaian CPMK praktikum dianalisis" (Evaluasi 19 yang lain) tidak dicakup.
 2. **Tanpa integrasi** dengan SIAKAD, SIMPEL, LeADS, atau sistem jadwal fakultas. Data kelas diimpor dari berkas; presensi rinci dan bukti penilaian berupa tautan.
-3. **Data per praktikan dibatasi:** presensi praktikan berupa jumlah. Penilaian (PKG-19) cukup berupa tautan LeADS per kelas; bila impor nilai dipakai, yang disimpan hanya NIM dan status/nilai, **tanpa nama**, dengan akses terbatas (dosen kelas, KaLab, pengimpor).
+3. **Data per praktikan tidak disimpan:** presensi praktikan berupa jumlah. Penilaian (PKG-19) berupa tautan LeADS per kelas dan rekap kelengkapan per kelas; nilai resmi tetap di sistem akademik/LeADS dan tidak disalin (wawancara P14–P15). Pemberitahuan perubahan sesi ke praktikan tetap lewat LeADS/kanal resmi.
 4. **Tanpa master baru** untuk *software* dan bahan: *software* ditulis per Versi Modul; bahan merujuk master Bahan Core (`labfik.bahan`, C-13, usulan kelompok Aset & Safety **[KONFIRMASI kelompok]**; bila tidak disetujui, ditulis per modul sebagai teks). Master Alat dan stok adalah wilayah kelompok Aset.
-5. **Rekap honor asisten** (tarif, rekening, pengajuan) tidak dirancang.
-6. **Tidak dirancang:** penjadwalan otomatis, kalender libur, pengingat (modul, jurnal, lisensi, survei), pemeriksaan per unit PC, register insiden, saluran pengaduan tersendiri, alur remediasi, *snapshot* tren skor.
+5. **Rekap honor asisten** (tarif, rekening, pengajuan) tidak dirancang. Penggantian formulir asistensi dengan jurnal sesi butuh persetujuan unit berwenang (wawancara P13; OD-06).
+6. **Tidak dirancang:** penjadwalan otomatis, kalender libur, pengingat (modul, jurnal, lisensi, survei), pemeriksaan per unit PC, register insiden (wawancara P7 menyebut tiket/log insiden; cukup dicatat sebagai kendala di jurnal dan butir kesiapan), saluran pengaduan tersendiri, alur remediasi, survei pelaksanaan asisten/EDOM, *snapshot* tren skor.
 7. **PKG-17 bersyarat:** berlaku hanya untuk sesi yang modulnya mencantumkan bahan; N/A untuk periode tanpa sesi semacam itu.
-8. **Skor:** persentase PKG-15–18 dihitung sistem; PKG-19 ditetapkan penilai dari LeADS (sistem menunjukkan kelas berbukti), dan dihitung sistem bila nilai diimpor; PKG-20 hanya menunjukkan kriteria tertinggi yang lengkap secara data, skor akhir ditetapkan penilai.
+8. **Skor:** persentase PKG-15–18 dihitung sistem; PKG-19 ditetapkan penilai dari LeADS (sistem menunjukkan kelas berbukti dan, bila ada rekap, persentase indikatif praktikan lengkap); PKG-20 hanya menunjukkan kriteria tertinggi yang lengkap secara data, skor akhir ditetapkan penilai.
 9. **Platform:** Odoo 17 Community, tanpa OpenEduCat. Modul Rafika (`skripsi_rafika/`) hanya acuan.
 10. **Data:** data uji fiktif. Data nyata (sheet alokasi dan formulir asistensi) hanya diolah menjadi angka agregat untuk observasi.
 11. **Sistem adalah alat** pencatatan, pembuktian, dan pemantauan; tidak menjamin skor monev naik.
@@ -219,51 +221,55 @@ Yang **tidak dirancang** tercantum di batasan masalah.
 | M1. Tidak ada jadwal sesi bertanggal yang ditetapkan sebelum semester; jam dan ruang diketik ulang asisten saat melapor, sehingga pembagi indikator tidak terbentuk dan konflik tidak terdeteksi (PKG-15 A1, A11) | T1. Jadwal sesi yang ditetapkan dan dipublikasikan sebelum sesi, dengan cek konflik dan kapasitas | Bangkitkan Sesi, penetapan jadwal, rencana pemakaian lab |
 | M2. Modul tidak berversi dan tidak terbukti tersedia sebelum sesi (PKG-15 A9) | T2. Modul berversi yang terbit sebelum sesi dan menjadi acuan kebutuhan *software*, bahan, dan rubrik | Versi modul |
 | M3. Kesiapan sarana dicatat asisten sesudah sesi, tidak konsisten, dan tanpa keputusan tunda (PKG-16 A3) | T3. Pemeriksaan kesiapan oleh laboran sebelum sesi dengan keputusan siap/tunda | Pemeriksaan kesiapan |
-| M4. Pencatatan pelaksanaan dibuat untuk honor, sehingga kelas tanpa asisten tidak terekam dan kualitas rekaman rendah (PKG-18 A1–A9) | T4. Satu jurnal per sesi untuk semua kelas, dengan presensi petugas dan perubahan sesi yang disetujui | Jurnal sesi, perubahan sesi |
-| M5. Bukti penilaian individual dan kepuasan pengguna tidak ada di lab (PKG-19 A1–A2, PKG-20 A5) | T5. Bukti penilaian individual tertaut ke LeADS per kelas, dan survei kepuasan per periode beserta tindak lanjutnya | Penilaian kelas (tautan, impor), survei, evaluasi survei |
+| M4. Pencatatan pelaksanaan dibuat untuk honor, sehingga kelas tanpa asisten tidak terekam dan kualitas rekaman rendah (PKG-18 A1–A9) | T4. Satu jurnal per sesi untuk semua kelas, diverifikasi dosen kelas, dengan presensi petugas dan perubahan sesi yang disetujui | Jurnal sesi, verifikasi jurnal, perubahan sesi |
+| M5. Bukti penilaian individual dan kepuasan pengguna tidak ada di lab (PKG-19 A1–A2, PKG-20 A5) | T5. Bukti penilaian individual tertaut ke LeADS per kelas, dan survei kepuasan per periode beserta tindak lanjutnya | Penilaian kelas (tautan, rekap kelengkapan), survei, evaluasi survei |
 | M6. Status indikator dihitung manual dan tidak tertelusur ke bukti | T6. Status monev: persentase per indikator dan K1–K4 PKG-20, tertaut ke bukti | Status monev |
 
-**Klaim kondisi** di M1–M6 bersumber dari dokumen dan data nyata; konfirmasi KaLab lewat wawancara tetap diperlukan sebelum dikutip di Bab I **[KONFIRMASI]**.
+**Klaim kondisi** di M1–M6 bersumber dari dokumen dan data nyata. Lembar wawancara KaLab (20 Nov 2026) mendukung arah masalah (P18: data jadwal dari banyak pihak, pencatatan tersebar, bukti tidak dalam satu repositori) tetapi menyatakan daftar kendala aktual masih perlu divalidasi; Bab I mengutipnya sebagai hasil wawancara, bukan sebagai data kuantitatif **[KONFIRMASI]**.
 
 ## Risiko dan mitigasi
 
 | Risiko | Mitigasi |
 |---|---|
-| Siapa mengisi jurnal untuk kelas tanpa asisten belum pasti; tanpa pengisi, PKG-18 tidak terbukti untuk 42–56% kelas | Dugaan: dosen yang mengajar kelas itu **[ASUMSI, 14 Nov 2026]**; dipastikan lewat wawancara P10, P13. Rancangan memakai aktor abstrak Petugas Praktikum sehingga tidak terikat satu peran |
-| Pemeriksaan kesiapan per sesi terlalu berat untuk laboran | Siapkan opsi satu pemeriksaan per ruang per hari (wawancara P8) |
-| KaLab/penilai tidak bisa membuka *course* LeADS lewat tautan, atau LeADS tidak bisa diekspor ke Excel | Tanyakan di P15; cadangan: berkas ekspor dilampirkan di Penilaian Kelas |
+| Pengisi jurnal kelas tanpa asisten tidak mengisi; PKG-18 tidak terbukti untuk 42–56% kelas | Wawancara P10, P13, P19 (20 Nov 2026): diisi dosen yang mengajar atau petugas yang ditunjuk. Aktor abstrak Petugas Praktikum dipertahankan; bila dosen kelas sendiri yang mengirim, jurnal langsung terverifikasi sehingga tidak menambah langkah |
+| Dosen kelas tidak sempat memverifikasi jurnal, sehingga Sesi lama tidak `terlaksana` | Daftar jurnal menunggu verifikasi di beranda dosen dan di status monev; tanpa pengingat otomatis (batasan 6) |
+| Pemeriksaan kesiapan per sesi terlalu berat untuk laboran | Wawancara P6, P8: checklist singkat per sesi + pemeriksaan menyeluruh berkala. Rancangan tetap per sesi dengan butir ringkas per kategori |
+| KaLab/penilai tidak bisa membuka *course* LeADS lewat tautan | Rekap kelengkapan per kelas (berkas) dilampirkan di Penilaian Kelas (wawancara P15) |
 | Dosen tidak menerbitkan modul berversi atau rubrik | Mulai dari satu MK pilot; jalan pengganti berupa tautan berkas di jurnal |
 | Modul ini hulu bagi SDM dan Aset (Sesi); keterlambatan menghambat modul lain | Sepakati model Sesi lebih dulu (sudah di Core); bangun fitur bangkitkan Sesi paling awal |
 | Data nyata berisi data pribadi asisten | Hanya angka agregat yang dikutip; data uji fiktif; minta izin KaLab sebelum angka dikutip di proposal |
-| Klaim kondisi saat ini tanpa konfirmasi | Wawancara KaLab dan laboran terdokumentasi sebagai lampiran |
+| Klaim kondisi saat ini tanpa konfirmasi | Lembar wawancara KaLab terlampir; jawaban normatif dibedakan dari fakta (rekonsiliasi bagian 1); laboran belum diwawancarai |
 
 ## Pertanyaan terbuka
 
 **Untuk Pak Widi**
 - [ ] Apakah judul di atas disetujui?
-- [ ] Apakah PKG-19 boleh dibuktikan dengan tautan ke LeADS per kelas (persentase ditetapkan penilai), dengan impor Excel sebagai pelengkap?
+- [ ] Apakah PKG-19 boleh dibuktikan dengan tautan ke LeADS per kelas (persentase ditetapkan penilai), dengan rekap kelengkapan per kelas sebagai pelengkap? (impor nilai dihapus setelah wawancara P15)
 - [ ] Apakah skor akhir PKG-20 (kriteria berurutan) boleh ditetapkan penilai, sementara sistem menunjukkan kriteria yang lengkap secara data?
 
 **Untuk KaLab dan laboran (wawancara P1–P19, wajib sebagai lampiran)** — rinciannya di bagian 9 tiap analisis. Yang paling menentukan rancangan:
-- [ ] Bentuk berkas jadwal dari tim jadwal fakultas dan kapan dikirim (P2). Diketahui: jadwal disusun tim jadwal fakultas, KaLab hanya menyetujui; masuk ke sistem lewat impor berkas tanpa API **[ASUMSI]**.
-- [ ] Siapa mengisi catatan sesi, termasuk kelas tanpa asisten (P10, P13). Dugaan: dosen yang mengajar **[ASUMSI]**.
-- [ ] Pengesah jadwal: dugaan KaLab **[ASUMSI]** (P5). Penyetuju pemakaian lab dan perubahan sesi: **KaLab** (keputusan 14 Nov 2026). Modul diakses praktikan lewat **LeADS UPNVJ**.
-- [ ] Pemeriksaan kesiapan per sesi atau per hari; siapa berhak menunda (P8).
-- [ ] Praktikum mana yang memakai bahan fisik (P9).
-- [ ] Rubrik, penilai, dan remediasi (P14).
-- [ ] Pernah tidaknya survei kepuasan dan saluran keluhan (P16).
-- [ ] Fungsi kolom "Status" (TRUE/FALSE) di formulir asistensi (P11).
+Dijawab di lembar wawancara 20 Nov 2026 (rincian di [rekonsiliasi](../analisis/rekonsiliasi-wawancara-kalab-praktikum.md)):
+- [x] Sumber jadwal (P2): jadwal akademik/prodi; lab memetakan kelas ke ruang. Bentuk berkas dan waktu kirim belum disebut **[ASUMSI: impor berkas]**.
+- [x] Pengisi catatan sesi termasuk kelas tanpa asisten (P10, P13): asisten atau dosen yang hadir; kelas tanpa asisten oleh dosen atau petugas yang ditunjuk.
+- [ ] Pengesah jadwal (P5): "pejabat pengesah perlu ditetapkan"; rancangan tetap KaLab **[ASUMSI]** (OD-03).
+- [x] Pemeriksaan kesiapan (P6, P8): checklist per sesi; KaLab/koordinator menetapkan tunda.
+- [x] Bahan fisik (P9): sebagian kegiatan (sensor, mikrokontroler, filamen); N/A bila tanpa bahan.
+- [x] Rubrik, penilai, remediasi (P14): dosen pengampu; nilai resmi di LMS/sistem akademik.
+- [x] Survei kepuasan (P16, P17): Survei Layanan Laboratorium di situs FIK, akhir semester.
+- [x] Kolom "Status" formulir asistensi (P11): laporan diperiksa dosen pengampu; dikembalikan untuk klarifikasi, bukan dihapus. Penggantian formulir dengan jurnal butuh persetujuan unit berwenang (OD-06).
+- [ ] Laboran belum diwawancarai; jawaban yang bersifat arahan perlu divalidasi ke praktik nyata (OD-01).
 
 **Untuk kelompok (Febriyan, Zahir)**
 - [x] Dependensi addon: **`labfik_core`, `labfik_sdm`, `survey`** (kontrak Core I-7). Status Sesi 3 nilai (I-1) diterima Herrens, 16 Nov 2026.
 - [x] Rencana Tindak Lanjut PKG-20: **tetap di modul Praktikum** (keputusan 14 Nov 2026, Kontrak Core f); calon entitas bersama untuk pengembangan berikutnya.
-- [ ] PKG-17 dinyatakan "dicakup terbatas" (menutup pertanyaan terbuka di brief bersama setelah wawancara P9)?
+- [ ] PKG-17 dinyatakan "dicakup terbatas" (menutup pertanyaan terbuka di brief bersama setelah wawancara P9)? Jawaban P9 mendukung: bersyarat, N/A bila tanpa bahan.
+- [ ] Admin/sekretariat lab memakai grup `labfik_laboran` atau grup baru (wawancara P19)?
 
 ## Langkah berikutnya
 
 Langkah 0–10 sudah selesai (14–16 Nov 2026): [studi dokumen](../analisis/bedah-dokumen-praktikum.md), [kebutuhan](../rancangan/kebutuhan-praktikum.md), [proses bisnis](../rancangan/proses-bisnis-praktikum.md), [use case](../rancangan/use-case-praktikum.md), [expanded use case](../rancangan/expanded-use-case-praktikum.md), [SSD](../rancangan/ssd-praktikum.md), [conceptual model](../rancangan/conceptual-model-praktikum.md), [design class diagram](../rancangan/design-class-praktikum.md). Yang tersisa:
 
-1. Wawancara KaLab dan laboran untuk bagian Pelaksanaan Praktikum (P1–P19); perbarui temuan *as-is* dan asumsi yang ditandai di rancangan.
+1. ~~Wawancara KaLab (P1–P19)~~: lembar terisi, rancangan sudah direkonsiliasi 20 Nov 2026. Sisa: pastikan lembar itu final dan disetujui KaLab (OD-01); wawancara laboran bila memungkinkan.
 2. Konfirmasi judul, cakupan rancangan, dan dua aturan skor (PKG-19, PKG-20) ke Pak Widi.
 3. Sampaikan usulan perubahan ke Febriyan (kontrak Core) dan Zahir (kontrak SDM) dari [audit-praktikum.md](../rancangan/audit-praktikum.md) bagian I.
 4. Bab II 2.1 Observasi (as-is) dan 2.4 Rencana Pengujian dari eksepsi expanded use case dan AB-PRK.

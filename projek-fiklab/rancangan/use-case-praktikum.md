@@ -6,6 +6,8 @@
 
 Diagram: [use-case-praktikum.drawio](use-case-praktikum.drawio), 3 halaman. Skrip pembuatnya: [tools/drawio/praktikum/use_case.py](../tools/drawio/praktikum/use_case.py) (pola dari `contoh-tata-kelola/use_case.py`; data dan prefiks `prk-uc` diganti). `validate.py` dengan prefiks `prk-`: **OK** di ketiga halaman. Pemeriksaan tampilan [cek_tampilan.py](../tools/drawio/praktikum/cek_tampilan.py) (garis yang menembus kotak lain): **0 temuan** (16 Nov 2026). Tampilan sudah dicek lewat ekspor PNG draw.io desktop (16 Nov 2026); label yang tertimpa dan garis yang menyilang sudah dirapikan. **Gaya diubah ke polos hitam-putih** (17 Nov 2026, CLAUDE.md bagian 5): tanpa warna, huruf Times New Roman, judul dan catatan dipindah ke halaman `Catatan … (bahan kerja)` di akhir file. Diperiksa ulang 18 Nov 2026: `validate.py` dengan prefiks `prk-` **OK** di semua halaman; `cek_tampilan.py` **0** garis menembus kotak lain. Tampilan di draw.io belum dilihat ulang setelah perubahan gaya.
 
+**Diperbarui 20 November 2026** setelah wawancara KaLab ([rekonsiliasi](../analisis/rekonsiliasi-wawancara-kalab-praktikum.md)): **UC-PRK-29 Verifikasi Jurnal Sesi** ditambahkan (Dosen; wawancara P11, P13); **UC-PRK-18 Impor Nilai Kelas dihapus** (nomor dibiarkan kosong; nilai individu tidak disalin, wawancara P15). Diagram dibuat ulang dari skrip; `validate.py` **OK**, `cek_tampilan.py` **0 temuan**; halaman 2 dan 3 dicek lewat ekspor PNG draw.io desktop.
+
 Input: [proses-bisnis-praktikum.md](proses-bisnis-praktikum.md) (activity A1–A5, state machine S1–S3, kandidat use case bagian 4.2), [kebutuhan-praktikum.md](kebutuhan-praktikum.md) (KF-PRK-01 s.d. 51), kontrak Core bersama ([kontrak-core.md](kontrak-core.md)).
 
 ## 1. Aturan yang dipakai
@@ -32,11 +34,11 @@ Input: [proses-bisnis-praktikum.md](proses-bisnis-praktikum.md) (activity A1–A
 |---|---|---|---|
 | ***Petugas Praktikum*** | Abstrak | — | Peran yang bertugas di satu sesi: mengisi jurnal, mengajukan perubahan, membaca modul. Menggantikan "Pengisi Jurnal" dan "Pengaju" di activity A3–A4. Tidak ada orang yang "hanya" Petugas Praktikum |
 | **Asisten** | Manusia | Petugas Praktikum | `hr.employee` dengan jabatan Asisten Praktikum; grup `labfik_asisten` |
-| **Dosen** | Manusia | Petugas Praktikum | Juga menerbitkan modul, menyetujui substitusi bahan, mencatat penilaian kelas; grup `labfik_dosen`. Pengisi jurnal kelas tanpa asisten **[ASUMSI]** |
-| **Laboran** | Manusia | Petugas Praktikum | Laboran/PLP, teknisi. Juga mengimpor jadwal, menyusun penetapan jadwal, memeriksa kesiapan; grup `labfik_laboran` (Core) |
+| **Dosen** | Manusia | Petugas Praktikum | Juga menerbitkan modul (koordinator MK), menyetujui substitusi bahan, **memverifikasi jurnal sesi kelasnya**, mencatat penilaian kelas; grup `labfik_dosen`. Pengisi jurnal kelas tanpa asisten (wawancara P10, P13) |
+| **Laboran** | Manusia | Petugas Praktikum | Laboran/PLP, teknisi; grup yang sama dapat diberikan ke admin/sekretariat lab untuk tugas administrasi (wawancara P19) **[KONFIRMASI]**. Juga mengimpor jadwal, menyusun penetapan jadwal, memeriksa kesiapan; grup `labfik_laboran` (Core) |
 | **KaLab** | Manusia | — | Mengesahkan jadwal (lewat use case Tata Kelola), memutuskan pemakaian lab dan perubahan sesi, mengelola survei, menerbitkan laporan bukti; grup `labfik_kalab` (Core) |
 | ~~Pengguna Lab~~ | Bukan aktor | — | Tidak punya akun Odoo (keterangan Herrens, 16 Nov 2026); laboran mencatat permintaannya (§4.2: hanya yang berinteraksi langsung yang menjadi aktor) |
-| **Responden** | Manusia | — | Praktikan, dosen, asisten; mengisi survei lewat tautan tanpa login |
+| **Responden** | Manusia | — | Praktikan, dosen, asisten, pengguna ruang (wawancara P17); mengisi survei lewat tautan tanpa login |
 
 Bukan aktor: tim jadwal fakultas (berkasnya diimpor laboran), Dekan dan pejabat penanda tangan, penilai monev (menerima PDF), pihak eksternal (kontrak Core I-9), LeADS/SIAKAD/SIMPEL. **Tidak ada aktor «system» Penjadwal**, karena status yang bergantung waktu dihitung (`is_terlewat`, dibuka/ditutup survei), tidak dijadwalkan.
 
@@ -69,13 +71,14 @@ Kolom **Lapis**: W = Inti, O = Pelengkap. Lapis hanya dicatat di tabel ini; diag
 | UC-PRK-11 | Periksa Kesiapan Sesi | — | Laboran | A3 *Mulai pemeriksaan*, *Isi hasil butir*, *Tetapkan keputusan* (+ «service» buat butir) | 15, 16, 17, 18, 19, 52 | W |
 | UC-PRK-12 | Setujui Substitusi Bahan | — | Dosen | A3 *Setujui substitusi bahan* | 20 | W |
 | **Paket Pelaksanaan Sesi (PKG-18)** (halaman 2/3) | | | | | | |
-| UC-PRK-13 | Kirim Jurnal Sesi | — | Petugas Praktikum | A3 *Isi jurnal*, *Catat presensi*, *Catat log book*, *Kirim*, *Perbaiki* (+ «service» validasi, ubah status); S1 *kirim jurnal* | 22, 23, 24, 25, 26, 30, 51 | W |
+| UC-PRK-13 | Kirim Jurnal Sesi | — | Petugas Praktikum | A3 *Isi jurnal*, *Catat presensi*, *Catat log book*, *Kirim*, *Perbaiki* (+ «service» validasi; ubah status bila pengisi dosen kelas) | 22, 23, 24, 25, 30, 51 | W |
+| UC-PRK-29 | Verifikasi Jurnal Sesi | — | Dosen | A3 *Periksa jurnal sesi*, *Kembalikan jurnal sesi* (+ «service» ubah status sesi); S1 *verifikasi jurnal* (ditambahkan 20 Nov 2026, wawancara P11) | 26, 53, 54 | W |
 | UC-PRK-14 | Ajukan Perubahan Sesi | — | Petugas Praktikum | A4 *Ajukan perubahan sesi*; A3 «call» A4; S2 *ajukan* | 27, 49 | W |
 | UC-PRK-15 | Putuskan Perubahan Sesi | — | KaLab | A4 *Tinjau*, *Setujui/Tolak*, *Tentukan waktu pengganti lain* (+ «service» periksa bentrok, bangkitkan pengganti, ubah status asal); S1 *perubahan disetujui*, *bangkitkan pengganti*; S2 *setujui*, *tolak* | 04, 26, 28, 49 | W |
 | UC-PRK-16 | Lihat Laporan Pelaksanaan | «report» | KaLab | KF | 21, 29 | O |
 | **Paket Penilaian Individual (PKG-19)** (halaman 3/3) | | | | | | |
-| UC-PRK-17 | Catat Penilaian Kelas | — | Dosen, Laboran | KF (satu aktor, tidak digambar di activity, §3.4) | 31 | W |
-| UC-PRK-18 | Impor Nilai Kelas | — | Dosen, Laboran | KF | 50 | O |
+| UC-PRK-17 | Catat Penilaian Kelas | — | Dosen, Laboran | KF (satu aktor, tidak digambar di activity, §3.4); rekap kelengkapan per kelas sebagai varian Pelengkap | 31, 55 | W |
+| ~~UC-PRK-18~~ | ~~Impor Nilai Kelas~~ | — | — | **Dihapus 20 Nov 2026** (wawancara P15: nilai individu tidak disalin). Nomor tidak dipakai ulang | — | — |
 | **Paket Kepuasan Pengguna (PKG-20)** (halaman 3/3) | | | | | | |
 | UC-PRK-19 | Susun Survei Kepuasan | — | KaLab | A5 *Susun survei periode*; S3 *buat* | 33 | W |
 | UC-PRK-20 | Tetapkan Survei Kepuasan | — | KaLab | A5 *Tetapkan survei* (+ «service» periksa kelengkapan), *Lengkapi survei*; S3 *tetapkan* | 34 | W |
@@ -89,7 +92,7 @@ Kolom **Lapis**: W = Inti, O = Pelengkap. Lapis hanya dicatat di tabel ini; diag
 | UC-PRK-27 | Terbitkan Laporan Bukti | — | KaLab | KF | 42 | W |
 | UC-PRK-28 | Kelola Pengaturan Praktikum | «CRUDL» | KaLab | KF | 43 | W |
 
-**Jumlah:** 28 use case (24 W, 4 O: UC-PRK-09, 16, 18, 21), ditambah 6 use case pengesahan milik Tata Kelola yang dipakai ulang (UC-01–06; UC-04 dan 06 ditambahkan saat audit 16 Nov 2026 karena pencabutan jadwal dipakai KF-PRK-45).
+**Jumlah:** 28 use case (25 W, 3 O: UC-PRK-09, 16, 21; UC-PRK-18 dihapus, UC-PRK-29 ditambahkan 20 Nov 2026), ditambah 6 use case pengesahan milik Tata Kelola yang dipakai ulang (UC-01–06; UC-04 dan 06 ditambahkan saat audit 16 Nov 2026 karena pencabutan jadwal dipakai KF-PRK-45).
 
 ---
 
@@ -108,6 +111,7 @@ Kolom **Lapis**: W = Inti, O = Pelengkap. Lapis hanya dicatat di tabel ini; diag
 | A3 | Mulai pemeriksaan, Isi hasil butir, Tetapkan keputusan (Laboran) | UC-PRK-11 | Berurutan tanpa jeda, satu aktor |
 | A3 | Setujui substitusi bahan (Dosen) | UC-PRK-12 | Aktor lain, bisa beda waktu |
 | A3 | Isi jurnal, Catat presensi, Catat entri *log book*, Kirim, Perbaiki (Petugas Praktikum) | UC-PRK-13 | Satu sesi kerja setelah praktikum; boleh disimpan draf |
+| A3 | Periksa jurnal sesi, Kembalikan jurnal sesi (Dosen kelas) | UC-PRK-29 | Aktor lain dan bisa hari lain; *kembalikan* adalah varian hasil pemeriksaan dalam sesi yang sama |
 | A3 / A4 | Ajukan perubahan sesi (Petugas Praktikum) | UC-PRK-14 | Dari keputusan tunda (A3) atau langsung (A4); bukan «include» |
 | A4 | Tinjau, Setujui/Tolak, Tentukan waktu pengganti lain (KaLab) | UC-PRK-15 | Satu sesi keputusan |
 | A5 | Susun survei periode (KaLab) | UC-PRK-19 | Bisa disimpan dan dilanjutkan |
@@ -124,7 +128,7 @@ Tugas «manual» (susun jadwal kelas dan kirim berkas oleh fakultas, sampaikan b
 |---|---|---|
 | S1 Sesi | bangkitkan | UC-PRK-03 |
 | S1 Sesi | hapus [jadwal tidak diajukan/disahkan ∧ belum ada jurnal] | UC-PRK-03 (impor ulang menggantikan sesi kelas itu) |
-| S1 Sesi | kirim jurnal [valid ∧ is_terpublikasi] | UC-PRK-13 |
+| S1 Sesi | verifikasi jurnal [valid ∧ is_terpublikasi] | UC-PRK-29 (atau UC-PRK-13 bila pengisi dosen kelas) |
 | S1 Sesi | perubahan disetujui [pengganti / batal / daring]; bangkitkan pengganti | UC-PRK-15 |
 | S2 Pengajuan | ajukan | UC-PRK-07, 14 |
 | S2 Pengajuan | setujui, tolak | UC-PRK-08, 15 |
@@ -163,15 +167,15 @@ C = create, R = retrieve, U = update, D = delete, L = list. **X** = tidak diizin
 | Konsep | C | R | U | D | L | Dibaca oleh |
 |---|---|---|---|---|---|---|
 | Mata Kuliah | UC-01, 03 | UC-01 | UC-01 | UC-01 (1) | UC-01 | UC-02, 03, 05, 10 |
-| Kelas | UC-02, 03 | UC-02 | UC-02 | UC-02 (1) | UC-02 | UC-03, 10, 17, 18, 26 |
-| Sesi | UC-03, 15 | UC-10 | UC-13, 15 (state, moda) | UC-03 (2) | UC-10 | UC-11, 13, 14, 16, 26 |
+| Kelas | UC-02, 03 | UC-02 | UC-02 | UC-02 (1) | UC-02 | UC-03, 10, 17, 26, 29 |
+| Sesi | UC-03, 15 | UC-10 | UC-29, 13, 15 (state, moda) | UC-03 (2) | UC-10 | UC-11, 13, 14, 16, 26 |
 | Penetapan Jadwal | UC-04 | UC-04 | UC-04 (draf) | UC-04 (draf) | UC-04 | Pengesahan Tata Kelola, UC-10, 26 |
 | Versi Modul (+ *software*, bahan) | UC-05 | UC-06 | UC-05 (draf) | UC-05 (draf) | UC-06 | UC-11 (butir), 13 (modul dipakai), 17 (rubrik), 26 |
 | Pemakaian Lab | UC-07 | UC-08 | UC-08, 09 (status) | X (3) | UC-10 | UC-10, 26 |
 | Pemeriksaan Kesiapan (+ butir) | UC-11 | UC-16 | UC-11, 12 (substitusi) | X (3) | UC-16 | UC-26, 27 |
-| Jurnal Sesi (+ petugas, *log book*) | UC-13 | UC-16 | UC-13 (draf, koreksi) | X (3) | UC-16 | UC-26, 27 |
+| Jurnal Sesi (+ petugas, *log book*) | UC-13 | UC-16, 29 | UC-13 (draf, koreksi), 29 (verifikasi, kembalikan) | X (3) | UC-16, 29 | UC-26, 27 |
 | Perubahan Sesi | UC-14 | UC-15 | UC-15, 09 (status) | X (3) | UC-15 | UC-16, 26 |
-| Penilaian Kelas (+ baris nilai) | UC-17, 18 | UC-26 | UC-17, 18 | X (3) | UC-26 | UC-26, 27 |
+| Penilaian Kelas | UC-17 | UC-26 | UC-17 | X (3) | UC-26 | UC-26, 27 |
 | Survei (+ butir) | UC-19 | UC-22 | UC-19, 20, 21 | UC-19 (draf) | UC-25 | UC-22, 23, 26 |
 | Respons Survei | UC-22 | UC-25 | X (4) | X (4) | UC-25 | UC-23, 26 |
 | Evaluasi Survei (+ RTL) | UC-23 | UC-25 | UC-23, 24 | X (3) | UC-25 | UC-26, 27 |
@@ -213,23 +217,25 @@ Penomoran UC di matriks disingkat (UC-01 = UC-PRK-01).
 | 20 | UC-PRK-12 | 44 | Perilaku sistem di semua use case (`mail.thread`, `evidence.mixin`) |
 | 21 | UC-PRK-16 | 45, 46 | Perilaku hitung Sesi (`is_terpublikasi`, `is_ditunda`), terbaca di UC-PRK-10, 13, 26; pemicu 45 = UC-06 Cabut Dokumen (Tata Kelola), pemicu 46 = UC-PRK-15 |
 | 22, 23, 24, 25 | UC-PRK-13 | 47 | UC-PRK-09 |
-| 26 | UC-PRK-13, 15 (*hidden*) | 48 | UC-PRK-21 |
+| 26 | UC-PRK-29, 13, 15 (*hidden*) | 48 | UC-PRK-21 |
 | | | 49 | UC-PRK-07, 08, 14, 15 (*hidden*) |
-| | | 50 | UC-PRK-18 |
+| | | 50 | (dihapus 20 Nov 2026) |
 | | | 51 | UC-PRK-13 (*hidden*) |
 | | | 52 | UC-PRK-11 (*hidden*, O; ditambahkan 16 Nov 2026) |
+| | | 53, 54 | UC-PRK-29 (ditambahkan 20 Nov 2026) |
+| | | 55 | UC-PRK-17 (varian Pelengkap) |
 
-Semua 52 KF tertutup oleh use case atau dicatat sebagai perilaku sistem.
+Semua KF yang berlaku (54 nomor; KF-PRK-50 dihapus) tertutup oleh use case atau dicatat sebagai perilaku sistem.
 
 ### 7.2 Pemeriksaan lain
 
 | Cek (CLAUDE.md bagian 4) | Hasil |
 |---|---|
-| Setiap use case non-CRUDL punya sumber | Ya. UC-PRK-06, 17, 18, 27 bersumber dari KF (satu aktor, tidak digambar di activity sesuai §3.4) |
+| Setiap use case non-CRUDL punya sumber | Ya. UC-PRK-29 dari A3 dan S1. UC-PRK-06, 17, 27 bersumber dari KF (satu aktor, tidak digambar di activity sesuai §3.4) |
 | Setiap kriteria instrumen punya kebutuhan dan use case | Ya, lewat tabel 7.1 dan bagian 5 kebutuhan |
 | Setiap transisi state machine punya use case | Ya (bagian 4.2). Tidak ada Penjadwal |
 | Status dan nama konsep sama di semua dokumen | Ya setelah penyesuaian kontrak Core 16 Nov 2026 (Sesi 3 status) |
-| Rujukan nomor | KF-PRK-01–52 tidak digeser; UC baru bernomor UC-PRK-01–28 |
+| Rujukan nomor | KF-PRK-01–55 tidak digeser (50 kosong); UC bernomor UC-PRK-01–29 (18 kosong) |
 
 ### 7.3 Ketidaksesuaian dengan langkah sebelumnya
 
@@ -253,7 +259,7 @@ Semua 52 KF tertutup oleh use case atau dicatat sebagai perilaku sistem.
 
 ## 9. Temuan untuk Langkah 7 (expanded use case)
 
-**Kandidat aturan bisnis (AB-PRK):** tidak ada sesi bentrok ruang dan waktu; kapasitas sebagai peringatan; satu jurnal terkirim per sesi; jam selesai > jam mulai; jurnal hanya untuk sesi terpublikasi; pemeriksaan kesiapan sebelum jam mulai; substitusi bahan disetujui dosen kelas; satu versi modul berlaku per MK per periode; perubahan sesi dan pemakaian lab diputuskan KaLab; survei wajib enam aspek, butir terbuka, dan target respons; rekaman bukti tidak dihapus; data nilai hanya NIM tanpa nama.
+**Kandidat aturan bisnis (AB-PRK):** tidak ada sesi bentrok ruang dan waktu; kapasitas sebagai peringatan; satu jurnal terkirim per sesi; jam selesai > jam mulai; jurnal hanya untuk sesi terpublikasi; pemeriksaan kesiapan sebelum jam mulai; substitusi bahan disetujui dosen kelas; satu versi modul berlaku per MK per periode; perubahan sesi dan pemakaian lab diputuskan KaLab; survei wajib enam aspek, butir terbuka, dan target respons; rekaman bukti tidak dihapus; jurnal diverifikasi dosen kelas (20 Nov 2026); data nilai per praktikan tidak disimpan.
 
 **Use case kunci untuk alur lengkap dan SSD (Langkah 7–8):** UC-PRK-03 Impor Jadwal Kelas, UC-PRK-11 Periksa Kesiapan Sesi, UC-PRK-13 Kirim Jurnal Sesi, UC-PRK-15 Putuskan Perubahan Sesi, UC-PRK-23 Catat Evaluasi Survei.
 

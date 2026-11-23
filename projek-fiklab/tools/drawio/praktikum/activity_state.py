@@ -39,7 +39,7 @@ TITLE = "text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;"
 
 TASK_H, SMALL_H = 64, 42  # tinggi baris tugas dan baris kecil
 # baris kecil per activity (keputusan, gabungan, awal, akhir, ⧗, fork/join, atau kosong)
-SMALL = {'prk-act-a1': [0, 1, 2, 8, 13, 14], 'prk-act-a2': [0, 3, 8, 12, 15], 'prk-act-a3': [0, 4, 6, 8, 14, 19], 'prk-act-a4': [0, 4, 6, 7, 11, 13, 15], 'prk-act-a5': [0, 2, 6, 8, 13, 16]}
+SMALL = {'prk-act-a1': [0, 1, 2, 8, 13, 14], 'prk-act-a2': [0, 3, 8, 12, 15], 'prk-act-a3': [0, 4, 6, 8, 14, 17, 19, 21], 'prk-act-a4': [0, 4, 6, 7, 11, 13, 15], 'prk-act-a5': [0, 2, 6, 8, 13, 16]}
 
 
 class Page:
@@ -155,13 +155,13 @@ LEGEND = ("<b>Notasi</b> (Wazlawick 2024, §3.2): «user» = aktor memakai siste
 NOTES = []
 
 pages = []
-SRC = "Draf 14 Nov 2026 · Herrens · sumber: analisis PKG-15–20, studi dokumen (POB 2025), kebutuhan KF-PRK"
+SRC = "Draf 14 Nov 2026, diperbarui 20 Nov 2026 setelah wawancara KaLab · Herrens · sumber: analisis PKG-15–20, studi dokumen (POB 2025), wawancara KaLab, kebutuhan KF-PRK"
 
 # ------------------------------------------------------------------ A1
 a = Activity("prk-act-a1", "Activity TO-BE (1-5) - Persiapan Jadwal dan Modul", "prk-act-a1-",
              "A1 · Persiapan Jadwal dan Modul Periode (PKG-15)",
              [("f", "Tim Jadwal Fakultas", 260, 1), ("l", "Laboran", 280, 1), ("s", "Sistem", 300, 1),
-              ("k", "KaLab", 280, 1), ("d", "Dosen", 260, 1)])
+              ("k", "KaLab", 280, 1), ("d", "Dosen Koordinator MK", 260, 1)])
 a.n("st", "f", 0, "start")
 a.n("fk", "f", 1, "fork")
 a.n("m0", "f", 2, "merge")
@@ -202,17 +202,18 @@ a.finish(15, [
      "C1 jadwal sah: <i>Sahkan dokumen (A1 Tata Kelola)</i> + <i>Catat tanggal publikasi</i>; sesi periode itu terbaca terpublikasi (<i>is_terpublikasi</i>) (KF-PRK-06)<br>"
      "C2 tanpa bentrok: <i>Periksa bentrok ruang</i>; kelas yang bentrok tidak dibangkitkan dan hanya ditampilkan, tidak disimpan [ASUMSI] (KF-PRK-04)<br>"
      "C3 kapasitas: <i>Periksa kapasitas ruang</i>, hanya peringatan (KF-PRK-05)<br>"
-     "C4 modul berlaku: <i>Terbitkan versi modul</i> + <i>Ganti versi modul lama</i> (KF-PRK-12, 13)<br>"
+     "C4 modul berlaku: <i>Terbitkan versi modul</i> oleh dosen koordinator MK (= persetujuan modul, wawancara P4, P5) + <i>Ganti versi modul lama</i> (KF-PRK-12, 13)<br>"
      "Rekaman konflik (bukti 5, KF-PRK-11) diambil dari penolakan pemakaian beralasan bentrok (A2) dan sesi yang diganti (A4)", 200),
     ("<b>Jadwal disusun tim jadwal fakultas</b> (di luar sistem); KaLab hanya menyetujui (keterangan Herrens, 14 Nov 2026). "
      "<b>[ASUMSI]</b> Jadwal masuk lewat <b>impor berkas</b> (Excel/CSV: kode MK, kelas, hari, jam, ruang, dosen), tanpa API. "
      "Jadwal berupa <b>pola mingguan tetap per kelas</b> selama satu semester (mis. Senin 13.00 untuk 16 pertemuan); satu baris per kelas. "
      "Pertemuan 8 (UTS) dan 16 (UAS) tetap di kelas pada jadwal yang sama (ujian atau presentasi proyek), jadi ikut dibangkitkan dengan jenis UTS/UAS. "
-     "Jalan pengganti: laboran mengisi pola mingguan per kelas.", 150),
+     "Kolom ruang adalah hasil pemetaan lab (kapasitas, spesifikasi, software; wawancara KaLab P2). "
+     "Jalan pengganti: laboran mengisi pola mingguan per kelas.", 160),
     ("<b>«call behavior»</b> memanggil activity <b>A1 Pengesahan Dokumen</b> milik modul Tata Kelola "
      "(<code>labfik.approval.mixin</code>): ajukan, unggah PDF bertanda tangan, sahkan. Tidak digambar ulang.", 80),
     ("<b>Tidak digambar</b> (§3.4, cukup dikelola): data Mata Kuliah dan Kelas («CRUDL»).", 50),
-    ("<b>[KONFIRMASI]</b> Bentuk dan isi berkas jadwal dari fakultas, dan kapan dikirim (P2).", 50),
+    ("<b>[KONFIRMASI]</b> Bentuk berkas jadwal dari fakultas dan pejabat pengesah jadwal: wawancara P2 dan P5 menyebut koordinasi prodi dan lab, pejabat belum ditetapkan.", 60),
     (SRC, 50),
 ])
 pages.append(a)
@@ -266,7 +267,9 @@ b.finish(16, [
      "laboran yang mencatat pengajuan dan menyampaikan keputusan. Penyetuju = KaLab. Status pengajuan mengikuti state machine S2.", 90),
     ("<b>Cek ulang saat disetujui</b> (AB-PRK-01): dua pengajuan untuk ruang dan jam yang sama bisa sama-sama Diajukan. "
      "<i>Setujui pemakaian lab</i> memeriksa bentrok lagi; bila sudah ada yang disetujui lebih dulu, KaLab menolak dengan <i>karena_bentrok</i>.", 90),
-    ("<b>[KONFIRMASI]</b> Jenis pemakaian di luar praktikum dan contoh kejadian bentrok (wawancara P3).", 50),
+    ("<b>Formulir peminjaman ruang</b> sudah tersedia di situs FIK (wawancara P3): pemohon, tujuan, tanggal/waktu, jumlah peserta, ruang, "
+     "kebutuhan fasilitas. Laboran memindahkan isiannya ke pengajuan; jumlah peserta di atas kapasitas memberi peringatan (AB-PRK-03). "
+     "<b>[KONFIRMASI]</b> contoh kejadian bentrok terakhir.", 90),
     (SRC, 50),
 ])
 pages.append(b)
@@ -274,7 +277,7 @@ pages.append(b)
 # ------------------------------------------------------------------ A3
 c = Activity("prk-act-a3", "Activity TO-BE (3-5) - Pelaksanaan Sesi", "prk-act-a3-",
              "A3 · Pelaksanaan Satu Sesi Praktikum (PKG-16, 17, 18)",
-             [("l", "Laboran", 300, 1), ("s", "Sistem", 280, 1), ("d", "Dosen", 260, 1),
+             [("l", "Laboran", 300, 1), ("s", "Sistem", 280, 1), ("d", "Dosen Kelas", 260, 1),
               ("j", "Pengisi Jurnal (Asisten / Dosen / Laboran)", 320, 1)])
 c.n("st", "l", 0, "start")
 c.n("mp", "l", 1, "user", "Mulai pemeriksaan kesiapan")
@@ -296,9 +299,13 @@ c.n("m3", "j", 14, "merge")
 c.n("kj", "j", 15, "user", "Kirim jurnal sesi")
 c.n("vj", "s", 16, "service", "Validasi jurnal sesi")
 c.n("d4", "s", 17, "dec")
-c.n("pj", "j", 17, "user", "Perbaiki jurnal sesi")
-c.n("us", "s", 18, "service", "Ubah status sesi menjadi Terlaksana")
-c.n("en", "s", 19, "final")
+c.n("pr", "d", 18, "user", "Periksa jurnal sesi")
+c.n("d5", "d", 19, "dec")
+c.n("m4", "j", 19, "merge")
+c.n("kb", "d", 20, "user", "Kembalikan jurnal sesi")
+c.n("pj", "j", 20, "user", "Perbaiki jurnal sesi")
+c.n("us", "s", 20, "service", "Ubah status sesi menjadi Terlaksana")
+c.n("en", "s", 21, "final")
 c.e("1", "st", "mp")
 c.e("2", "mp", "bb", "", [(c.cx("s", None), c.cy(1))], exit=(1, 0.5), entry=(0.5, 0))
 c.e("3", "bb", "ih", "", [(c.cx("s", None), c.cy(3))], exit=(0.5, 1), entry=(1, 0.5))
@@ -312,23 +319,32 @@ c.e("13", "jm", "lp"); c.e("14", "lp", "ij"); c.e("15", "ij", "pp"); c.e("16", "
 c.e("22", "m3", "kj")
 c.e("23", "kj", "vj", "", [(c.cx("j", None), c.cy(16))], exit=(0.5, 1), entry=(1, 0.5))
 c.e("24", "vj", "d4")
-c.e("25", "d4", "pj", "[tidak valid]", exit=(1, 0.5), entry=(0, 0.5))
-c.e("26", "pj", "m3", "", [(c.lane_right("j", 18), c.cy(17)), (c.lane_right("j", 18), c.cy(14))], exit=(1, 0.5), entry=(1, 0.5))
-c.e("27", "d4", "us", "[valid]"); c.e("28", "us", "en")
-c.finish(20, [
+c.e("25", "d4", "m4", "[tidak valid]", [(c.cx("j", None), c.cy(17))], exit=(1, 0.5), entry=(0.5, 0))
+c.e("27", "d4", "pr", "[valid]", [(c.cx("s", None), c.cy(18))], exit=(0.5, 1), entry=(0, 0.5))
+c.e("29", "pr", "d5")
+c.e("30", "d5", "us", "[sesuai]", [(c.cx("s", None), c.cy(19))], exit=(0, 0.5), entry=(0.5, 0))
+c.e("31", "d5", "kb", "[tidak sesuai]")
+c.e("32", "kb", "m4", "", [(c.lane_left("j", 20), c.cy(20)), (c.lane_left("j", 20), c.cy(19))], exit=(1, 0.5), entry=(0, 0.5))
+c.e("33", "m4", "pj")
+c.e("26", "pj", "m3", "", [(c.lane_right("j", 18), c.cy(20)), (c.lane_right("j", 18), c.cy(14))], exit=(1, 0.5), entry=(1, 0.5))
+c.e("28", "us", "en")
+c.finish(22, [
     (LEGEND, 150),
     ("<b>Kaitan ke kriteria</b><br>"
      "PKG-16 S1–S4: <i>Mulai pemeriksaan</i> s.d. <i>Tetapkan keputusan kesiapan</i>, sebelum ⧗ jam mulai (KF-PRK-15–18)<br>"
      "PKG-17 B1–B3: butir bahan dari modul + <i>Setujui substitusi bahan</i> (KF-PRK-16, 19, 20)<br>"
-     "PKG-18 C1–C5: <i>Isi jurnal</i> s.d. <i>Ubah status sesi</i> (KF-PRK-22–26)<br>"
+     "PKG-18 C1–C5: <i>Isi jurnal</i> s.d. <i>Ubah status sesi</i>; sesi terhitung terlaksana setelah jurnal diverifikasi dosen kelas (KF-PRK-22–26, 53, 54)<br>"
      "<i>Buat butir pemeriksaan</i> juga membaca alat ruang dari master Alat Core: alat tidak tersedia menjadi peringatan, "
-     "jumlah PC tersedia menjadi isian awal (hanya dibaca, KF-PRK-52, O)", 150),
-    ("<b>Penilaian praktikan (PKG-19) tidak dicatat per sesi</b>: tugas punya tenggat sendiri dan tidak setiap sesi ada tugas. "
-"Penilaian dilihat lewat tautan LeADS per kelas (KF-PRK-31); impor Excel bila tersedia (KF-PRK-50). Keputusan 14 Nov 2026.", 80),
+     "jumlah PC tersedia menjadi isian awal (hanya dibaca, KF-PRK-52, O)", 160),
+    ("<b>Verifikasi jurnal</b> (wawancara KaLab P11, P13, 19 Nov 2026): dosen kelas memeriksa kesesuaian jadwal, petugas, presensi, waktu, "
+     "dan kegiatan. Jurnal ganda atau tidak sesuai dikembalikan dengan alasan, tidak dihapus (KF-PRK-54, AB-PRK-35). "
+     "Bila pengisi jurnal adalah dosen kelas itu sendiri, kirim = langsung terverifikasi; <i>Periksa jurnal sesi</i> dilewati.", 110),
+    ("<b>Keputusan tunda</b> dari laboran baru berlaku setelah KaLab menyetujui Perubahan Sesi (A4); laboran menetapkan <i>siap</i> sebagai petugas yang ditunjuk (wawancara P7, P8).", 70),
+    ("<b>Penilaian praktikan (PKG-19) tidak dicatat per sesi</b>: dilihat lewat tautan LeADS per kelas (KF-PRK-31), "
+     "ditambah rekap kelengkapan per kelas bila ada (KF-PRK-55). Nilai individu tidak disalin (wawancara P15).", 80),
     ("<b>Validasi jurnal</b> (KF-PRK-25): jam selesai &gt; jam mulai; satu jurnal terkirim per sesi; presensi dosen dan laboran terisi. "
      "Identitas sesi diambil dari Sesi, tidak diketik ulang.", 80),
-    ("<b>Pengisi Jurnal</b> (aktor abstrak): asisten yang bertugas; untuk kelas tanpa asisten, dosen yang mengajar [ASUMSI].", 60),
-    ("<b>[KONFIRMASI]</b> Pemeriksaan per sesi atau per ruang per hari (P8). Siapa pengisi jurnal kelas tanpa asisten (P10, P13).", 60),
+    ("<b>Pengisi Jurnal</b> (aktor abstrak): asisten atau dosen yang hadir; kelas tanpa asisten diisi dosen atau petugas yang ditunjuk (wawancara P10, P13).", 60),
     (SRC, 50),
 ])
 pages.append(c)
@@ -378,7 +394,8 @@ d.finish(16, [
      "Sesi tertunda dihitung memenuhi hanya bila pengganti terlaksana sebelum periode ditutup", 110),
     ("<b>Ubah status sesi asal</b>: dengan pengganti atau batal menjadi <i>batal</i> (pengganti terbaca lewat <i>is_diganti</i>); daring: state tetap, moda menjadi daring (lihat S1).", 70),
     ("<b>Pengaju utama</b>: dosen pengampu (kelas jadi daring atau jadwal diubah; keterangan Herrens, 14 Nov 2026). Juga dipanggil dari A3 (keputusan tunda). Penyetuju = KaLab.", 60),
-    ("<b>[KONFIRMASI]</b> Sesi daring dianggap sah? (pengaturan KaLab, KF-PRK-43; wawancara P12)", 50),
+    ("<b>Wawancara P12</b>: perubahan (termasuk dialihkan daring) sah bila disetujui pihak berwenang dan dicatat beserta alasan, waktu/ruang pengganti, "
+     "dan penyetuju; pemberitahuan ke praktikan dilakukan di luar sistem (LeADS). Sah tidaknya sesi daring untuk PKG-18 tetap pengaturan KaLab (KF-PRK-43).", 90),
     (SRC, 50),
 ])
 pages.append(d)
@@ -431,7 +448,8 @@ e.finish(17, [
     ("<b>Isi survei</b> dilakukan banyak responden secara anonim lewat tautan addon <code>survey</code>, selama survei dibuka.", 60),
     ("<b>Periksa kelengkapan</b> = guard transisi <i>tetapkan</i> di S3: survei yang belum lengkap tetap Draf; KaLab melengkapinya lalu menetapkan ulang.", 70),
     ("<b>⧗ Survei periode berikutnya dianalisis</b>: K4 baru bisa lengkap pada periode kedua.", 60),
-    ("<b>[KONFIRMASI]</b> Waktu survei, responden, dan siapa yang menindaklanjuti (P16, P17).", 50),
+    ("<b>Wawancara P16, P17</b>: survei di akhir semester; responden mahasiswa, dosen, asisten, dan pengguna ruang; formulir Survei Layanan Laboratorium "
+     "sudah ada di situs FIK dan dapat menjadi instrumen awal; hasil ditindaklanjuti dengan PIC dan tenggat.", 80),
     (SRC, 50),
 ])
 pages.append(e)
@@ -461,7 +479,7 @@ s1.v("f1", "", ST["final"], 1040, 131, 28, 28)
 s1.v("f2", "", ST["final"], 1040, 371, 28, 28)
 s1.e("t0", "init", "jad", "bangkitkan (A1)", style=TR)
 s1.e("t0b", "init2", "jad", "bangkitkan pengganti (A4)", style=TR)
-s1.e("t1", "jad", "lak", "kirim jurnal [jurnal valid ∧ is_terpublikasi]<br>/ catat waktu kirim", [(610, 240), (610, 145)], style=TR, exit=(1, 0.33), entry=(0, 0.5))
+s1.e("t1", "jad", "lak", "verifikasi jurnal [jurnal valid ∧ is_terpublikasi]<br>/ catat pemverifikasi dan waktu", [(610, 240), (610, 145)], style=TR, exit=(1, 0.33), entry=(0, 0.5))
 s1.e("t2", "jad", "bat", "perubahan disetujui [dengan pengganti]<br>/ bangkitkan sesi pengganti (sesi_asal_id)", [(610, 260), (610, 375)], style=TR, exit=(1, 0.66), entry=(0, 0.3))
 s1.e("t3", "jad", "bat", "perubahan disetujui [batal tanpa pengganti]", [(335, 395)], style=TR, exit=(0.5, 1), entry=(0, 0.7))
 s1.e("t4", "jad", "jad", "perubahan disetujui [daring]<br>/ ubah moda", [(470, 230), (470, 190), (400, 190)], style=TR, exit=(1, 0.15), entry=(0.8, 0))
@@ -473,11 +491,13 @@ s1_notes.append(("<b>Notasi</b> (Wazlawick 2024, §3.3): <code>event [guard] / e
 s1_notes.append(("<b>Atribut hitung, bukan state</b> (Wazlawick §9.3.1; kontrak Core C-9, keputusan I-1, 15 Nov 2026):<br>"
      "• <i>is_terpublikasi</i> = Penetapan Jadwal periode itu disahkan (dulu Rencana/Terpublikasi)<br>"
      "• <i>is_ditunda</i> = ada Perubahan Sesi yang masih diajukan<br>"
-     "• <i>is_terlewat</i> = tanggal lewat, belum ada jurnal<br>"
+     "• <i>is_terlewat</i> = tanggal lewat, belum ada jurnal diverifikasi<br>"
      "• <i>is_diganti</i> = ada sesi lain dengan sesi_asal_id = sesi ini", 120))
 s1_notes.append(("<b>Akibatnya</b>: jadwal dicabut (KF-PRK-45) dan perubahan ditolak (KF-PRK-46) tidak lagi mengubah state; "
      "keduanya terbaca otomatis dari <i>is_terpublikasi</i> dan <i>is_ditunda</i>. "
      "Status disamakan dengan modul SDM; hanya Praktikum yang mengubah state.", 80))
+s1_notes.append(("<b>Verifikasi jurnal</b> (20 Nov 2026, wawancara KaLab P11): Sesi menjadi Terlaksana saat jurnalnya diverifikasi dosen kelas, "
+     "bukan saat dikirim. Jurnal yang dikirim dosen kelas sendiri langsung terverifikasi.", 70))
 s1_notes.append(("Pemetaan 6 status → 3 status diterima Herrens, 16 Nov 2026. " + SRC, 50))
 s1.rapatkan()
 if any(" *" in c for c in s1.cells):

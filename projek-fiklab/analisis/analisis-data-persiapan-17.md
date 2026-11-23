@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-17 Persiapan 17 (bahan praktikum) · Modul: Pelaksanaan Praktikum (di sheet: Practicum Management)
 
-**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab atau laboran; wawancara bagian Pelaksanaan Praktikum belum dijawab.
+**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab atau laboran; lembar wawancara KaLab bagian Pelaksanaan Praktikum sudah terisi (20 Nov 2026); dampaknya dirangkum di **bagian 10**, yang mendahului isi bagian lain bila bertentangan.
 
 PIC analisis awal di sheet adalah Zahir (tab *Analysis* baris 35: Daftar Kebutuhan Bahan per Sesi, *Checklist* Penerimaan & Substitusi Bahan, Stok Bahan [R]; master bahan/reagen dan master mata kuliah/sesi). Dokumen ini melanjutkannya. Rujukan "PKG-16 A3" berarti temuan A3 di [analisis-data-persiapan-16.md](analisis-data-persiapan-16.md), dan seterusnya.
 
@@ -160,3 +160,11 @@ Pertanyaan tambahan yang **belum ada** di sheet wawancara (usulan):
 - [ ] (Laboran) Kabel UTP dan konektor RJ45 untuk praktikum *crimping* disediakan lab atau dibawa mahasiswa?
 
 Pertanyaan untuk kelompok: brief bersama mencatat pertanyaan terbuka "Apakah Persiapan 17 dinyatakan N/A untuk lab FIK, atau dicakup terbatas?". Usulan dokumen ini: **dicakup terbatas**, yaitu berlaku hanya untuk sesi yang modulnya mencantumkan bahan, dan N/A untuk periode tanpa sesi semacam itu. Pertanyaan terbuka itu baru ditutup setelah wawancara P9.
+
+## 10. Hasil wawancara KaLab (20 November 2026)
+
+Sumber: lembar [Wawancara_FIKLAB_Compliance_draft_terisi.xlsx](../docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx), dirangkum di [rekonsiliasi-wawancara-kalab-praktikum.md](rekonsiliasi-wawancara-kalab-praktikum.md). Menurut Panduan Validasi lembar itu, jawaban yang berisi alur atau rekomendasi adalah **arahan tata kelola (TO-BE)**, bukan uraian praktik saat ini; temuan *as-is* di bagian 0 tetap berlaku. Status final lembar itu masih ditanyakan (OD-01). Penanda [KONFIRMASI wawancara Pxx] di bagian sebelumnya dibaca bersama tabel ini; isinya tidak dihapus agar riwayat analisis terlihat.
+
+| Pertanyaan | Jawaban (ringkas) | Dampak ke analisis ini | Status |
+|---|---|---|---|
+| P9 bahan fisik | Sebagian kegiatan memakai bahan fisik (sensor, mikrokontroler, filamen); kebutuhan dihitung dari modul, jumlah kelompok, cadangan; stok diperiksa sebelum sesi; bila tidak memakai bahan, indikator **tidak relevan untuk sesi itu dengan alasan** | Aturan bersyarat dan N/A di bagian 2 dibenarkan. Pengeluaran/pengembalian stok tetap wilayah PKG-07 (kelompok Aset). Usulan "dicakup terbatas" ke kelompok didukung jawaban ini | Terkonfirmasi KaLab (R6) |

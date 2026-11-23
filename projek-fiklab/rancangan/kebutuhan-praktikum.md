@@ -4,6 +4,8 @@
 
 **Status: DRAF.** Bahan kerja Langkah 4 (bahan Bab II 2.2). Dasar untuk proses bisnis, use case, SSD, dan class diagram (Langkah 5–10).
 
+**Diperbarui 20 November 2026** setelah wawancara KaLab ([rekonsiliasi-wawancara-kalab-praktikum.md](../analisis/rekonsiliasi-wawancara-kalab-praktikum.md)): KF-PRK-53–55 baru (verifikasi dan pengembalian jurnal, rekap kelengkapan penilaian); KF-PRK-50 (impor nilai) dihapus; KF-PRK-03, 08, 12, 15, 18, 25, 26, 31, 32, 40, 43 diperbarui.
+
 Sumber:
 - [brief-praktikum.md](../brief/brief-praktikum.md): masalah M1–M6, cakupan rancangan (Inti/Pelengkap), batasan, kontrak Core.
 - Analisis PKG: [15](../analisis/analisis-data-persiapan-15.md), [16](../analisis/analisis-data-persiapan-16.md), [17](../analisis/analisis-data-persiapan-17.md), [18](../analisis/analisis-data-proses-18.md), [19](../analisis/analisis-data-evaluasi-19.md), [20](../analisis/analisis-data-evaluasi-20.md): aturan "memenuhi" (C, S, B, P, K).
@@ -29,10 +31,10 @@ Sumber:
 | Aktor | Siapa (Jabatan) | Peran utama di sistem | Grup akses (usulan) |
 |---|---|---|---|
 | **KaLab** | Kepala Laboratorium | **Mengesahkan** Penetapan Jadwal, **menyetujui** pemakaian lab dan perubahan sesi, menyusun dan menetapkan survei, mengisi evaluasi survei, menerbitkan laporan bukti | `labfik_kalab` |
-| **Laboran** | Laboran/PLP, Teknisi | Mengelola Mata Kuliah dan Kelas, membangkitkan Sesi, menyusun dan mengajukan Penetapan Jadwal, memeriksa kesiapan, hadir dan mengisi jurnal bila bertugas | `labfik_laboran` |
-| **Dosen** | Dosen (koordinator, kelas, tandem) | Menerbitkan Versi Modul beserta rubrik, daftar *software*, dan daftar bahan; menyetujui substitusi bahan; mengisi jurnal bila bertugas (kelas tanpa asisten); mencatat tautan penilaian LeADS kelasnya | `labfik_dosen` |
+| **Laboran** | Laboran/PLP, Teknisi; admin/sekretariat lab untuk tugas administrasi bila peran itu ada (wawancara P19, TK14) **[KONFIRMASI]** | Mengelola Mata Kuliah dan Kelas, membangkitkan Sesi, menyusun dan mengajukan Penetapan Jadwal, mencatat pengajuan pemakaian lab, memeriksa kesiapan (petugas yang ditunjuk menetapkan *siap*, wawancara P6, P8), hadir dan mengisi jurnal bila bertugas | `labfik_laboran` |
+| **Dosen** | Dosen (koordinator, kelas, tandem) | Dosen koordinator MK menerbitkan (menyetujui) Versi Modul beserta rubrik, daftar *software*, dan daftar bahan (wawancara P4, P5); dosen kelas menyetujui substitusi bahan, **memverifikasi atau mengembalikan jurnal sesi** kelasnya (wawancara P11, P13), mengisi jurnal bila bertugas (kelas tanpa asisten), dan mencatat tautan penilaian LeADS kelasnya | `labfik_dosen` |
 | **Asisten** | Asisten Praktikum (`hr.employee` dengan jabatan Asisten Praktikum) | Mengisi jurnal sesi; mengajukan perubahan sesi | `labfik_asisten` |
-| ***Petugas Praktikum*** (abstrak; dulu "Pengisi Jurnal") | Asisten, dosen, atau laboran yang bertugas di sesi; pengisi jurnal adalah asisten yang bertugas; untuk kelas tanpa asisten, **dosen yang mengajar** kelas itu **[ASUMSI dari keterangan Herrens, 14 Nov 2026; KONFIRMASI wawancara P10, P13]** | Mengisi Jurnal Sesi, presensi petugas, dan *log book* | — (generalisasi di Langkah 6) |
+| ***Petugas Praktikum*** (abstrak; dulu "Pengisi Jurnal") | Asisten, dosen, atau laboran yang bertugas di sesi; pengisi jurnal adalah asisten atau dosen yang hadir; untuk kelas tanpa asisten, **dosen yang mengajar** kelas itu atau petugas yang ditunjuk (**terkonfirmasi wawancara KaLab P10, P13**, 19 Nov 2026) | Mengisi Jurnal Sesi, presensi petugas, dan *log book* | — (generalisasi di Langkah 6) |
 | ~~Pengguna Lab~~ | Dosen, peneliti, atau unit yang memakai ruang di luar praktikum | **Bukan aktor sistem**: tidak punya akun Odoo (keterangan Herrens, 16 Nov 2026). Permintaannya disampaikan ke laboran, yang mencatat pengajuan | — |
 | **Responden** | Praktikan, dosen, asisten (sesuai populasi survei) | Mengisi survei kepuasan lewat tautan, tanpa nama | Publik (tautan survei bawaan addon `survey`) |
 | ~~Admin~~ | Pengelola sistem Odoo | **Bukan aktor modul**: mengelola akun dan grup akses lewat fitur bawaan Odoo, bukan lewat use case Praktikum. Pengaturan modul (KF-PRK-43) dikelola **KaLab** | `base.group_system` (bawaan; tidak ada grup `labfik_admin`, kontrak Core bagian G) |
@@ -41,7 +43,8 @@ Catatan:
 - **Penilai monev bukan aktor sistem**, mengikuti keputusan Tata Kelola: penilai menerima bukti dalam bentuk PDF yang diterbitkan sistem (KF-PRK-37).
 - **Tidak ada aktor Penjadwal.** Tidak ada kebutuhan yang dipicu waktu; status yang bergantung pada waktu (misalnya periode tertutup, jurnal terlambat) **dihitung** saat dibuka, bukan dijadwalkan (prinsip "hitung, bukan jadwalkan").
 - Koordinator Prodi, Wakil Dekan, Dekan, Tata Usaha, SIAKAD, LeADS, dan SIMPEL berada di luar batas sistem (studi dokumen bagian 2).
-- **Tim jadwal fakultas** menyusun jadwal kelas praktikum di luar sistem; KaLab hanya menyetujui (keterangan Herrens, 14 Nov 2026). Jadwal masuk ke sistem lewat impor berkas oleh Laboran **[ASUMSI]**, sehingga tim jadwal fakultas bukan aktor sistem (§4.2).
+- **Tim jadwal fakultas** menyusun jadwal kelas praktikum di luar sistem; KaLab hanya menyetujui (keterangan Herrens, 14 Nov 2026). Menurut KaLab (wawancara P2), jadwal bersumber dari jadwal akademik/prodi dan **lab memetakan kelas ke ruang** berdasarkan kapasitas, spesifikasi perangkat, dan *software*. Jadwal masuk ke sistem lewat impor berkas oleh Laboran **[ASUMSI]**, sehingga tim jadwal fakultas bukan aktor sistem (§4.2).
+- **Pimpinan dan auditor** hanya melihat laporan (wawancara P19); mereka menerima laporan bukti PDF dan bukan aktor.
 
 ---
 
@@ -55,12 +58,12 @@ Catatan:
 |---|---|---|---|---|---|---|
 | KF-PRK-01 | Laboran dapat mengelola **Mata Kuliah** (kode unik, nama, prodi, semester) dan **Kelas** per periode (nama, jumlah mahasiswa, dosen koordinator, dosen kelas) | Laboran | `labfik.mata.kuliah`, `labfik.kelas` (Core) | PKG-15 C3, pembagi 15–19 | E | W |
 | KF-PRK-02 | Laboran dapat **mengimpor** Mata Kuliah dan Kelas dari berkas alokasi per periode, dengan kode MK sebagai kunci | Laboran | Core | — (mempercepat KF-PRK-01) | E | O |
-| KF-PRK-03 | Laboran dapat **mengimpor berkas jadwal kelas** dari tim jadwal fakultas (kode MK, kelas, hari, jam mulai–selesai, ruang, dosen), lalu sistem **membangkitkan Sesi** bertanggal untuk semua pertemuan dalam periode. Jadwal berupa **pola mingguan tetap per kelas** selama satu semester (satu baris per kelas; mis. Senin 13.00 untuk 16 pertemuan; keterangan Herrens, 14 Nov 2026). Pertemuan 8 (UTS) dan 16 (UAS) **tetap dibangkitkan** sebagai Sesi berjenis UTS/UAS, karena tetap berlangsung di kelas pada jadwal yang sama (ujian atau presentasi proyek; keterangan Herrens, 14 Nov 2026). Jalan pengganti: laboran mengisi pola mingguan per kelas. **[ASUMSI]** impor berkas Excel/CSV, tanpa API | Laboran | `labfik.sesi` (Core) | PKG-15 pembagi, PKG-18 pembagi | E | W |
+| KF-PRK-03 | Laboran dapat **mengimpor berkas jadwal kelas** dari tim jadwal fakultas (kode MK, kelas, hari, jam mulai–selesai, ruang, dosen), lalu sistem **membangkitkan Sesi** bertanggal untuk semua pertemuan dalam periode. Jadwal berupa **pola mingguan tetap per kelas** selama satu semester (satu baris per kelas; mis. Senin 13.00 untuk 16 pertemuan; keterangan Herrens, 14 Nov 2026). Pertemuan 8 (UTS) dan 16 (UAS) **tetap dibangkitkan** sebagai Sesi berjenis UTS/UAS, karena tetap berlangsung di kelas pada jadwal yang sama (ujian atau presentasi proyek; keterangan Herrens, 14 Nov 2026). Kolom ruang diisi atau diperiksa laboran sebelum impor, karena lab yang memetakan kelas ke ruang (wawancara P2). Jalan pengganti: laboran mengisi pola mingguan per kelas. **[ASUMSI]** impor berkas Excel/CSV, tanpa API | Laboran | `labfik.sesi` (Core) | PKG-15 pembagi, PKG-18 pembagi | E | W |
 | KF-PRK-04 | Sistem **menolak** Sesi atau pemakaian lab yang tumpang tindih ruang dan waktu dengan Sesi lain atau pemakaian yang disetujui, dan menyebutkan bentroknya | Sistem | `labfik.sesi`, `labfik.praktikum.pemakaian` | PKG-15 C2 | H | W |
 | KF-PRK-05 | Sistem **memperingatkan** bila jumlah mahasiswa kelas melebihi kapasitas ruang Sesi, dan menandai Sesi itu tidak memenuhi C3 | Sistem | `labfik.sesi` | PKG-15 C3 | H | W |
-| KF-PRK-06 | Laboran dapat menyusun **Penetapan Jadwal** periode dan mengajukannya; KaLab mengunggah PDF jadwal bertanda tangan lalu **mengesahkannya** (wewenang `mengesahkan`, `jadwal_praktikum` dipegang Jabatan KaLab **[ASUMSI dari keterangan Herrens; KONFIRMASI P5]**); saat disahkan, tanggal publikasi tercatat dan Sesi periode itu terbaca terpublikasi (`is_terpublikasi`, kontrak Core C-9) | Laboran, KaLab | `labfik.praktikum.jadwal` (+ `labfik.approval.mixin`) | PKG-15 C1, bukti 4 | E | W |
+| KF-PRK-06 | Laboran dapat menyusun **Penetapan Jadwal** periode dan mengajukannya; KaLab mengunggah PDF jadwal bertanda tangan lalu **mengesahkannya** (wewenang `mengesahkan`, `jadwal_praktikum` dipegang Jabatan KaLab **[ASUMSI dari keterangan Herrens]**; wawancara P5 menjawab "koordinasi prodi dan laboratorium sesuai kewenangan akademik", pejabat pengesah masih **[KONFIRMASI]**; bila berbeda, cukup data wewenang yang diganti); saat disahkan, tanggal publikasi tercatat dan Sesi periode itu terbaca terpublikasi (`is_terpublikasi`, kontrak Core C-9) | Laboran, KaLab | `labfik.praktikum.jadwal` (+ `labfik.approval.mixin`) | PKG-15 C1, bukti 4 | E | W |
 | KF-PRK-07 | Sistem dapat **mengekspor jadwal periode ke PDF** untuk ditandatangani | KaLab | [R] QWeb | PKG-15 C1 | E | W |
-| KF-PRK-08 | Laboran dapat **mencatat pengajuan pemakaian lab** atas permintaan pengguna lab di luar praktikum (jenis kegiatan, ruang, tanggal, jam, keperluan) | Laboran | `labfik.praktikum.pemakaian` | PKG-15 bukti 1–2 | E | W |
+| KF-PRK-08 | Laboran dapat **mencatat pengajuan pemakaian lab** atas permintaan pengguna lab di luar praktikum, mengikuti isian formulir peminjaman ruang di situs FIK (pemohon, keperluan, ruang, tanggal, jam, **jumlah peserta**, **kebutuhan fasilitas**; wawancara P3); sistem memperingatkan bila jumlah peserta melebihi kapasitas ruang | Laboran | `labfik.praktikum.pemakaian` | PKG-15 bukti 1–2 | E | W |
 | KF-PRK-09 | KaLab (penyetuju yang ditetapkan, keputusan Herrens 14 Nov 2026) dapat **menyetujui atau menolak** pemakaian lab dengan alasan; penolakan karena bentrok tercatat sebagai rekaman konflik | KaLab | `labfik.praktikum.pemakaian` | PKG-15 bukti 2, 5 | E | W |
 | KF-PRK-10 | Sistem menampilkan **jadwal terpadu** per ruang: Sesi dan pemakaian yang disetujui | KaLab, Laboran, Dosen, Asisten | [R] | PKG-15 bukti 1 | E | W |
 | KF-PRK-11 | Sistem menampilkan **rekaman konflik jadwal**: tumpang tindih yang terdeteksi dan penyelesaiannya | KaLab | [R] | PKG-15 bukti 5 | E | W |
@@ -69,7 +72,7 @@ Catatan:
 
 | ID | Kebutuhan | Aktor | Model | Kriteria | Jenis | Prio |
 |---|---|---|---|---|---|---|
-| KF-PRK-12 | Dosen dapat **menerbitkan Versi Modul** per MK per periode: berkas atau tautan modul, nomor versi, berkas rubrik, daftar *software* (nama, versi minimal, bebas/berbayar), dan daftar bahan per pertemuan (nama, jumlah) | Dosen | `labfik.praktikum.modul` | PKG-15 C4; PKG-16 S3; PKG-17 B1; PKG-19 P2 | E | W |
+| KF-PRK-12 | Dosen koordinator MK dapat **menerbitkan Versi Modul** per MK per periode: berkas atau tautan modul, nomor versi, berkas rubrik, daftar *software* (nama, versi minimal, bebas/berbayar), daftar bahan per pertemuan (nama, jumlah), dan **catatan revisi** (wajib untuk versi kedua dan seterusnya). Penerbitan oleh koordinator MK dicatat sebagai **persetujuan modul** (penerbit dan tanggal terbit; wawancara P4, P5) | Dosen | `labfik.praktikum.modul` | PKG-15 C4; PKG-16 S3; PKG-17 B1; PKG-19 P2 | E | W |
 | KF-PRK-13 | Sistem menjaga **satu versi berlaku** per MK per periode; saat versi baru terbit, versi lama berstatus *diganti* | Sistem | `labfik.praktikum.modul` | PKG-15 C4, ISO 7.2.1.3 | H | W |
 | KF-PRK-14 | Dosen, Asisten, dan Laboran dapat **membuka Versi Modul berlaku** untuk MK yang diampu atau diasistensi sebelum sesi | Dosen, Asisten, Laboran | `labfik.praktikum.modul` | PKG-15 C4 ("dapat diakses") | E | W |
 
@@ -79,10 +82,10 @@ Akses modul oleh praktikan: **lewat LeADS UPNVJ** (keterangan Herrens, 14 Nov 20
 
 | ID | Kebutuhan | Aktor | Model | Kriteria | Jenis | Prio |
 |---|---|---|---|---|---|---|
-| KF-PRK-15 | Laboran dapat mencatat **Pemeriksaan Kesiapan** untuk satu Sesi (per sesi, mengikuti bunyi instrumen; satuan lain menunggu P8) sebelum jam mulai: butir per kategori (PC/stasiun kerja, *software*, jaringan, listrik, proyektor/audio, bahan) dengan hasil baik / diperbaiki sebelum sesi / bermasalah, dan jumlah stasiun kerja berfungsi | Laboran | `labfik.praktikum.kesiapan` (+ `.butir`) | PKG-16 S1–S2 | E | W |
+| KF-PRK-15 | Laboran dapat mencatat **Pemeriksaan Kesiapan** untuk satu Sesi (per sesi, mengikuti bunyi instrumen; **terkonfirmasi wawancara P8**: checklist singkat sebelum setiap sesi) sebelum jam mulai: butir per kategori (PC/stasiun kerja, *software*, jaringan, listrik, proyektor/audio, bahan) dengan hasil baik / diperbaiki sebelum sesi / bermasalah, dan jumlah stasiun kerja berfungsi | Laboran | `labfik.praktikum.kesiapan` (+ `.butir`) | PKG-16 S1–S2 | E | W |
 | KF-PRK-16 | Sistem **membuat butir *software* dan bahan otomatis** dari daftar di Versi Modul yang berlaku untuk Sesi itu | Sistem | `labfik.praktikum.kesiapan.butir` | PKG-16 S3, PKG-17 B1 | H | W |
 | KF-PRK-17 | Laboran mencentang **lisensi sah** untuk *software* berbayar | Laboran | `labfik.praktikum.kesiapan.butir` | PKG-16 S3, bukti 4 | E | W |
-| KF-PRK-18 | Laboran mencatat **keputusan** siap / siap setelah perbaikan / tunda; keputusan tunda membuka pengajuan Perubahan Sesi (KF-PRK-27) | Laboran | `labfik.praktikum.kesiapan` | PKG-16 S4, bukti 6 | E | W |
+| KF-PRK-18 | Laboran mencatat **keputusan** siap / siap setelah perbaikan / tunda; keputusan tunda membuka pengajuan Perubahan Sesi (KF-PRK-27), dan **penundaan baru berlaku setelah KaLab menyetujuinya** (wawancara P7, P8: KaLab atau koordinator berwenang menetapkan tunda) | Laboran | `labfik.praktikum.kesiapan` | PKG-16 S4, bukti 6 | E | W |
 | KF-PRK-19 | Laboran mencatat butir **bahan**: jumlah tersedia, kondisi, berlabel, kedaluwarsa (bila relevan), dan **substitusi** (bahan pengganti, alasan) | Laboran | `labfik.praktikum.kesiapan.butir` | PKG-17 B2–B3 | E | W |
 | KF-PRK-20 | Dosen pengampu kelas **menyetujui substitusi** bahan | Dosen | `labfik.praktikum.kesiapan.butir` | PKG-17 B3 | E | W |
 | KF-PRK-21 | Sistem menampilkan **rekap kesiapan per ruang**: butir bermasalah per kategori dan keputusan tunda per periode | KaLab, Laboran | [R] | — (pemantauan) | E | O |
@@ -94,8 +97,8 @@ Akses modul oleh praktikan: **lewat LeADS UPNVJ** (keterangan Herrens, 14 Nov 20
 | KF-PRK-22 | Petugas Praktikum dapat mengisi **Jurnal Sesi** untuk satu Sesi: jam mulai dan selesai aktual, topik, Versi Modul yang dipakai, jumlah praktikan hadir, tautan presensi SIMPEL (opsional), kendala, foto. Identitas sesi (MK, kelas, tanggal, ruang, pertemuan) diambil dari Sesi, tidak diketik | Petugas Praktikum | `labfik.praktikum.jurnal` | PKG-18 C1–C4, bukti 2, 4 | E | W |
 | KF-PRK-23 | Petugas Praktikum mencatat **presensi petugas**: dosen, asisten, laboran (setiap baris merujuk `hr.employee`, kontrak Core I-8), dengan tingkat kehadiran penuh / sebagian / tidak hadir | Petugas Praktikum | `labfik.praktikum.jurnal.petugas` | PKG-18 C5, bukti 3 | E | W |
 | KF-PRK-24 | Petugas Praktikum mencatat **entri *log book*** (waktu, uraian kegiatan) | Petugas Praktikum | `labfik.praktikum.jurnal.logbook` | PKG-18 C5, bukti 5 | E | W |
-| KF-PRK-25 | Petugas Praktikum **mengirim** jurnal; sistem menolak bila jam selesai ≤ jam mulai, bila Sesi sudah punya jurnal terkirim, atau bila presensi dosen dan laboran belum diisi | Petugas Praktikum, Sistem | `labfik.praktikum.jurnal` | PKG-18 C1, C3, C5 | E | W |
-| KF-PRK-26 | Sistem **memperbarui status Sesi** dari jurnal terkirim (`terlaksana`) dan perubahan yang disetujui (`batal`, atau tetap `terjadwal` bermoda daring); keputusan tunda di pemeriksaan kesiapan tidak mengubah status, tetapi diteruskan dengan Perubahan Sesi (KF-PRK-18, 27) (`labfik.sesi.state` = terjadwal/terlaksana/batal, kontrak Core I-1); status lain dihitung (`is_terpublikasi`, `is_ditunda`, `is_diganti`, `is_terlewat`) | Sistem | `labfik.sesi` | PKG-18 C1–C2 | H | W |
+| KF-PRK-25 | Petugas Praktikum **mengirim** jurnal; sistem menolak bila jam selesai ≤ jam mulai, bila Sesi sudah punya jurnal terkirim, atau bila presensi dosen dan laboran belum diisi. Jurnal yang dikirim **dosen kelas itu sendiri** langsung berstatus *diverifikasi* (AB-PRK-35) | Petugas Praktikum, Sistem | `labfik.praktikum.jurnal` | PKG-18 C1, C3, C5 | E | W |
+| KF-PRK-26 | Sistem **memperbarui status Sesi** dari jurnal **diverifikasi** (`terlaksana`; sejak 20 Nov 2026, sebelumnya saat terkirim) dan perubahan yang disetujui (`batal`, atau tetap `terjadwal` bermoda daring); keputusan tunda di pemeriksaan kesiapan tidak mengubah status, tetapi diteruskan dengan Perubahan Sesi (KF-PRK-18, 27) (`labfik.sesi.state` = terjadwal/terlaksana/batal, kontrak Core I-1); status lain dihitung (`is_terpublikasi`, `is_ditunda`, `is_diganti`, `is_terlewat`) | Sistem | `labfik.sesi` | PKG-18 C1–C2 | H | W |
 | KF-PRK-27 | Dosen pengampu (pengaju utama: kelas jadi daring atau jadwal diubah; keterangan Herrens, 14 Nov 2026), Petugas Praktikum, atau Laboran dapat **mengajukan Perubahan Sesi** (pindah jadwal, pindah ruang, daring, batal dan diganti) dengan alasan dan usulan waktu/ruang pengganti | Petugas Praktikum, Dosen, Laboran | `labfik.praktikum.perubahan` | PKG-18 bukti 6–7 | E | W |
 | KF-PRK-28 | KaLab (penyetuju yang ditetapkan, keputusan Herrens 14 Nov 2026) dapat **menyetujui atau menolak** Perubahan Sesi; bila disetujui dengan pengganti, sistem membangkitkan Sesi pengganti yang merujuk Sesi asal (dengan cek konflik KF-PRK-04) | KaLab | `labfik.praktikum.perubahan`, `labfik.sesi` | PKG-18 C2, bukti 6–7 | E | W |
 | KF-PRK-29 | Sistem menampilkan **rekap keterlaksanaan per kelas** (sesi rencana, terlaksana, memenuhi) | KaLab, Laboran | [R] | — (pemantauan; menggantikan rekap manual) | E | O |
@@ -105,8 +108,8 @@ Akses modul oleh praktikan: **lewat LeADS UPNVJ** (keterangan Herrens, 14 Nov 20
 
 | ID | Kebutuhan | Aktor | Model | Kriteria | Jenis | Prio |
 |---|---|---|---|---|---|---|
-| KF-PRK-31 | Dosen (atau laboran) dapat mencatat **Penilaian Kelas**: **tautan** ke *course*/*gradebook* LeADS kelas itu dan catatan moderasi bila penilai lebih dari satu; rubrik diambil dari Versi Modul. Nilai tidak disalin (keputusan Herrens, 14 Nov 2026: penilaian dilihat lewat tautan eksternal, tidak per sesi) | Dosen, Laboran | `labfik.praktikum.penilaian` | PKG-19 P1–P2, bukti 1–2, 5 | E | W |
-| KF-PRK-32 | Sistem menampilkan **daftar belum lengkap**: kelas tanpa tautan penilaian, kelas tanpa rubrik; bila diimpor, praktikan yang gagal P1–P4 | KaLab | [R] | — (pemantauan) | E | O |
+| KF-PRK-31 | Dosen (atau laboran) dapat mencatat **Penilaian Kelas**: **tautan** ke *course*/*gradebook* LeADS kelas itu dan catatan moderasi bila penilai lebih dari satu; rubrik diambil dari Versi Modul. Nilai tidak disalin (keputusan Herrens, 14 Nov 2026: penilaian dilihat lewat tautan eksternal, tidak per sesi; **dikuatkan wawancara P15**: nilai individu sebaiknya tidak disalin) | Dosen, Laboran | `labfik.praktikum.penilaian` | PKG-19 P1–P2, bukti 1–2, 5 | E | W |
+| KF-PRK-32 | Sistem menampilkan **daftar belum lengkap**: kelas tanpa tautan penilaian, kelas tanpa rubrik, kelas tanpa rekap kelengkapan (bila KF-PRK-55 dipakai). Dipakai KaLab untuk memeriksa kelengkapan administratif (wawancara P15) | KaLab | [R] | — (pemantauan) | E | O |
 
 ### F. Kepuasan pengguna (PKG-20)
 
@@ -124,10 +127,10 @@ Akses modul oleh praktikan: **lewat LeADS UPNVJ** (keterangan Herrens, 14 Nov 20
 | ID | Kebutuhan | Aktor | Model | Kriteria | Jenis | Prio |
 |---|---|---|---|---|---|---|
 | KF-PRK-39 | Sistem menghitung **persentase** PKG-15, 16, 17, 18 per periode beserta **daftar unit tidak memenuhi** dan cek yang gagal; PKG-17 dinyatakan N/A bila tidak ada sesi berbahan | Sistem | [R] | PKG-15 C1–C4, PKG-16 S1–S4, PKG-17 B1–B3, PKG-18 C1–C5 | H | W |
-| KF-PRK-40 | Sistem menghitung **persentase kelas berbukti** PKG-19 (kelas dengan tautan dan rubrik ÷ seluruh kelas); bila nilai diimpor (KF-PRK-50), juga **persentase per praktikan** (Σ lengkap P1–P4 ÷ Σ dinilai). Skor PKG-19 tanpa impor ditetapkan penilai | Sistem | [R] | PKG-19 | H | W |
+| KF-PRK-40 | Sistem menghitung **persentase kelas berbukti** PKG-19 (kelas dengan tautan dan rubrik ÷ seluruh kelas); bila rekap kelengkapan diisi (KF-PRK-55), juga **persentase indikatif per praktikan** (Σ jumlah lengkap ÷ Σ jumlah mahasiswa kelas berrekap). Skor PKG-19 tetap ditetapkan penilai setelah memeriksa LeADS | Sistem | [R] | PKG-19 | H | W |
 | KF-PRK-41 | Sistem menampilkan **kriteria tertinggi K1–K4** PKG-20 yang lengkap secara data, dengan tautan bukti | Sistem | `labfik.criteria.mixin` | PKG-20 | H | W |
 | KF-PRK-42 | KaLab dapat **menerbitkan laporan bukti** per indikator per periode sebagai PDF (ringkasan skor/kriteria, daftar unit, tautan rekaman) untuk diserahkan ke penilai | KaLab | [R] QWeb | Semua ("bukti dapat diverifikasi") | E | W |
-| KF-PRK-43 | KaLab dapat mengatur **pengaturan modul**: ambang durasi minimal sesi, batas hari pengisian jurnal, sah tidaknya sesi daring, batas lulus PKG-19 (awal 60; ditambahkan 16 Nov 2026 dari Langkah 7) | KaLab | Pengaturan | PKG-18 C3 | E | W |
+| KF-PRK-43 | KaLab dapat mengatur **pengaturan modul**: ambang durasi minimal sesi, batas hari pengisian jurnal, sah tidaknya sesi daring (batas lulus PKG-19 dihapus 20 Nov 2026 bersama impor nilai) | KaLab | Pengaturan | PKG-18 C3 | E | W |
 | KF-PRK-44 | Sistem mencatat **jejak audit** perubahan field penting dan menolak penghapusan rekaman bukti | Sistem | `mail.thread`, `labfik.evidence.mixin` | Keterlacakan bukti | H | W |
 
 ### H. Ditemukan di Langkah 5 (tabel status × transisi)
@@ -141,11 +144,19 @@ Ditambahkan 14 November 2026 dari [proses-bisnis-praktikum.md](proses-bisnis-pra
 | KF-PRK-47 | Pengaju dapat **menarik kembali** pengajuan pemakaian lab atau perubahan sesi sebelum diputuskan | Petugas Praktikum (termasuk laboran yang mencatat pengajuan pemakaian) | `labfik.praktikum.pemakaian`, `.perubahan` | — | E | O |
 | KF-PRK-48 | KaLab dapat **membatalkan penetapan survei** sebelum tanggal buka | KaLab | `survey.survey` | PKG-20 K1 | E | O |
 | KF-PRK-49 | Sistem **memberi notifikasi** kepada penyetuju saat ada pengajuan, dan kepada pengaju saat ada keputusan (pemakaian lab, perubahan sesi) | Sistem | `mail.activity`, `mail.thread` | — | H | O |
-| KF-PRK-50 | Laboran (atau dosen) dapat **mengimpor nilai kelas** dari ekspor Excel LeADS (bila tersedia) yang disusun ke templat baku: per praktikan NIM, jumlah tugas individual dinilai, nilai akhir, ada umpan balik, diremediasi; berkas asli dilampirkan. **[ASUMSI]** tanpa API | Laboran, Dosen | `labfik.praktikum.penilaian.baris` | PKG-19 P1–P4 | E | O |
+| ~~KF-PRK-50~~ | **Dihapus 20 Nov 2026.** Impor nilai per praktikan (NIM, nilai) bertentangan dengan arahan KaLab bahwa nilai individu tidak disalin ke sistem lab (wawancara P15, S14). Digantikan KF-PRK-55. Nomor tidak dipakai ulang | — | — | — | — | — |
 | KF-PRK-51 | Sistem **menandai petugas hadir yang tidak ada di penugasan** SDM (PKG-04) untuk sesi itu, dan petugas yang ditugaskan tetapi tidak hadir; hanya peringatan, tidak menolak jurnal (kontrak Core I-7: pencocokan dilakukan di Praktikum) | Sistem | `labfik.praktikum.jurnal.petugas` | — (pemantauan; mendukung PKG-04) | H | O |
 | KF-PRK-52 | Saat form pemeriksaan kesiapan dibuka, sistem **membaca ketersediaan alat** di ruang Sesi lewat `check_ketersediaan_sesi(sesi)` (Core C-10): alat yang tidak tersedia ditampilkan sebagai peringatan pada butir kategori padanannya, dan jumlah PC tersedia menjadi isian awal jumlah stasiun kerja berfungsi. Hanya membaca; hasil butir tetap ditetapkan laboran dan status alat tidak diubah (kontrak Core I-13) | Sistem | `labfik.praktikum.kesiapan(.butir)`, `labfik.alat` [Core] | PKG-16 S2 (bukti 2: hasil pemeriksaan per kategori) | H | O |
 
-**Jumlah:** 52 KF (41 W, 11 O). Rincian 44 KF awal: 39 W, 5 O. KF-PRK-50 ditambahkan 14 Nov 2026; KF-PRK-51 ditambahkan 16 Nov 2026 (pencocokan penugasan, kontrak Core I-7); KF-PRK-52 ditambahkan 16 Nov 2026 (pembacaan master Alat, aturan pakai domain aset di kontrak Core).
+### I. Ditemukan dari wawancara KaLab (20 November 2026)
+
+| ID | Kebutuhan | Aktor | Model | Kriteria | Jenis | Prio |
+|---|---|---|---|---|---|---|
+| KF-PRK-53 | Dosen kelas dapat **memverifikasi jurnal sesi** yang dikirim asisten atau laboran: memeriksa kesesuaian jadwal, petugas, presensi, waktu, dan kegiatan; setelah diverifikasi Sesi menjadi `terlaksana` (wawancara P11, P13, P19) | Dosen | `labfik.praktikum.jurnal` | PKG-18 C1, C5 (bukti dapat diverifikasi) | E | W |
+| KF-PRK-54 | Dosen kelas dapat **mengembalikan jurnal** yang ganda atau tidak sesuai dengan **alasan wajib**; jurnal kembali ke Draf untuk diperbaiki pengisi, tidak dihapus, dan riwayat pengembalian tercatat (wawancara P11) | Dosen | `labfik.praktikum.jurnal` | PKG-18 C1; studi dokumen A17 (laporan ganda) | E | W |
+| KF-PRK-55 | Dosen (atau petugas bermandat) dapat melampirkan **rekap kelengkapan penilaian per kelas** di akhir periode: berkas rekap dan **jumlah praktikan yang dinilai lengkap**, tanpa data per praktikan (wawancara P15) | Dosen, Laboran | `labfik.praktikum.penilaian` | PKG-19 P1–P4 (indikatif) | E | O |
+
+**Jumlah:** 54 nomor KF terpakai (43 W, 11 O), ditambah KF-PRK-50 yang dihapus. Sebelum 20 Nov 2026: 52 KF (41 W, 11 O). Rincian 44 KF awal: 39 W, 5 O. KF-PRK-50 ditambahkan 14 Nov 2026; KF-PRK-51 ditambahkan 16 Nov 2026 (pencocokan penugasan, kontrak Core I-7); KF-PRK-52 ditambahkan 16 Nov 2026 (pembacaan master Alat, aturan pakai domain aset di kontrak Core).
 
 ---
 
@@ -155,7 +166,7 @@ Ditambahkan 14 November 2026 dari [proses-bisnis-praktikum.md](proses-bisnis-pra
 |---|---|---|---|
 | KNF-PRK-01 | Berjalan di **Odoo 17 Community**, `depends: ['labfik_core', 'labfik_sdm', 'survey']` (kontrak Core bagian 1, I-7), tanpa OpenEduCat dan tanpa addon Enterprise | Suplementer, teknologis | Compatibility |
 | KNF-PRK-02 | Hak akses berbasis **grup Odoo** (bagian 1) dan *record rule*: dosen hanya menerbitkan modul MK yang diampu; asisten dan dosen hanya mengisi jurnal Sesi kelasnya; responden survei tanpa akun. Akun pengguna memakai `hr.employee.user_id` → `res.users` bawaan Odoo (brief, Kontrak Core f) | Suplementer, teknologis | Security (confidentiality, integrity) |
-| KNF-PRK-03 | Data per praktikan **dibatasi**: presensi praktikan berupa jumlah; penilaian cukup tautan LeADS; bila impor dipakai, hanya NIM dan status/nilai, **tanpa nama**, dan hanya dosen kelas, KaLab, dan pengimpor yang dapat melihatnya | Suplementer, logis | Security (confidentiality) |
+| KNF-PRK-03 | Data per praktikan **tidak disimpan**: presensi praktikan berupa jumlah; penilaian cukup tautan LeADS dan rekap kelengkapan per kelas (angka agregat); sistem tidak menyimpan NIM, nama, atau nilai individu (wawancara P15, S14) | Suplementer, logis | Security (confidentiality) |
 | KNF-PRK-04 | Survei **anonim**: respons tidak menyimpan identitas responden | Nonfungsional (KF-PRK-35) | Security (confidentiality) |
 | KNF-PRK-05 | Identitas sesi (MK, kelas, tanggal, jam rencana, ruang, pertemuan) **tidak diketik ulang** oleh pengisi jurnal | Nonfungsional (KF-PRK-22) | Usability (user error protection) |
 | KNF-PRK-06 | Validasi input mencegah jam tidak valid dan laporan ganda (studi dokumen A17) | Nonfungsional (KF-PRK-25) | Usability (user error protection) |
@@ -178,8 +189,8 @@ Ditambahkan 14 November 2026 dari [proses-bisnis-praktikum.md](proses-bisnis-pra
 | M1. Tidak ada jadwal sesi bertanggal yang ditetapkan; jam dan ruang diketik ulang; konflik tidak terdeteksi | T1. Jadwal sesi disahkan dan dipublikasikan sebelum sesi, dengan cek konflik dan kapasitas | KF-PRK-01–11, KNF-PRK-05 |
 | M2. Modul tidak berversi dan tidak terbukti tersedia sebelum sesi | T2. Modul berversi yang menjadi acuan *software*, bahan, dan rubrik | KF-PRK-12–14 |
 | M3. Kesiapan dicatat asisten sesudah sesi, tanpa keputusan tunda | T3. Pemeriksaan kesiapan oleh laboran sebelum sesi | KF-PRK-15–21 |
-| M4. Pencatatan pelaksanaan untuk honor; kelas tanpa asisten tidak terekam; kualitas rekaman rendah | T4. Satu jurnal per sesi untuk semua kelas; perubahan sesi disetujui | KF-PRK-22–30, KNF-PRK-05–07 |
-| M5. Bukti penilaian dan kepuasan tidak ada di lab | T5. Bukti penilaian individual tertaut ke LeADS per kelas (impor Excel bila tersedia); survei dan tindak lanjut per periode | KF-PRK-31–38, 50 |
+| M4. Pencatatan pelaksanaan untuk honor; kelas tanpa asisten tidak terekam; kualitas rekaman rendah | T4. Satu jurnal per sesi untuk semua kelas, diverifikasi dosen kelas; perubahan sesi disetujui | KF-PRK-22–30, 53, 54, KNF-PRK-05–07 |
+| M5. Bukti penilaian dan kepuasan tidak ada di lab | T5. Bukti penilaian individual tertaut ke LeADS per kelas (rekap kelengkapan bila tersedia); survei dan tindak lanjut per periode | KF-PRK-31–38, 55 |
 | M6. Status indikator dihitung manual dan tidak tertelusur | T6. Status monev tertaut ke bukti | KF-PRK-39–44 |
 
 ## 5. Keterlacakan kriteria instrumen → kebutuhan
@@ -194,8 +205,8 @@ Lantai rancangan: setiap kriteria punya kebutuhan dan rekaman bukti (CLAUDE.md b
 | 15 | C4 modul berlaku tersedia sebelum sesi | 12, 13, 14 |
 | 16 | S1–S4 | 15, 16, 17, 18 |
 | 17 | B1–B3 | 12, 16, 19, 20 |
-| 18 | C1–C5 | 22–28, 43 |
-| 19 | P1–P4 | 12 (rubrik), 31 (tautan), 50 (impor, Pelengkap), 40 |
+| 18 | C1–C5 | 22–28, 43, 53, 54 |
+| 19 | P1–P4 | 12 (rubrik), 31 (tautan), 55 (rekap kelengkapan, Pelengkap), 40 |
 | 20 | K1–K4 | 33–38 |
 | Semua | Persentase / kriteria tertinggi / bukti | 39–42, 44 |
 
@@ -205,9 +216,10 @@ Kebutuhan *hidden* (H) yang tidak berdiri sebagai *use case* sendiri: KF-PRK-04,
 
 ## 6. Pertanyaan terbuka
 
-- [ ] Pengesah jadwal = KaLab **[ASUMSI]**; dipastikan lewat wawancara P5 (KF-PRK-06)
-- [ ] Pengisi jurnal kelas tanpa asisten = dosen yang mengajar **[ASUMSI]**; dipastikan lewat wawancara P10, P13 (aktor Petugas Praktikum)
-- [ ] Pemeriksaan kesiapan per sesi (mengikuti instrumen) atau per ruang per hari? (KF-PRK-15; P8)
+- [ ] Pengesah jadwal = KaLab **[ASUMSI]**; wawancara P5 belum menyebut pejabat (KF-PRK-06; final-open-decisions OD-03)
+- [x] Pengisi jurnal kelas tanpa asisten = dosen yang mengajar atau petugas yang ditunjuk (wawancara P10, P13)
+- [x] Pemeriksaan kesiapan **per sesi** (wawancara P8)
+- [x] Verifikasi jurnal oleh dosen kelas, pengembalian berstatus revisi (wawancara P11; KF-PRK-53, 54)
 - [x] Penyetuju pemakaian lab dan perubahan sesi: **KaLab** (keputusan 14 Nov 2026)
 - [x] Akses modul oleh praktikan: **lewat LeADS UPNVJ** (14 Nov 2026)
-- [x] Persentase pendekatan PKG-19: **tidak dipakai lagi**. PKG-19 dibuktikan lewat tautan LeADS per kelas (persentase ditetapkan penilai), dan dihitung sistem bila nilai diimpor (KF-PRK-31, 40, 50). Ditanyakan ke pembimbing: apakah cara ini diterima
+- [x] Persentase pendekatan PKG-19: **tidak dipakai lagi**. PKG-19 dibuktikan lewat tautan LeADS per kelas (persentase ditetapkan penilai); impor nilai dihapus, diganti rekap kelengkapan per kelas (KF-PRK-31, 40, 55). Ditanyakan ke pembimbing: apakah cara ini diterima

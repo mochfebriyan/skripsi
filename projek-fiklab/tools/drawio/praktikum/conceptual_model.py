@@ -111,9 +111,9 @@ LEG = ("<b>Notasi</b> (Wazlawick 2024, Bab 8–11)<br>"
        "• <code>/nama</code> = atribut/asosiasi turunan (dihitung, hanya dibaca); panah terbuka = asosiasi turunan satu arah.<br>"
        "• Kotak berisi atribut miring = konsep yang dirinci di halaman/dokumen lain. Semua kotak polos hitam-putih. (O) = lapis Pelengkap.<br>"
        "• Tipe primitif: Date, DateTime, Jam, Natural, Real, Persen, Boolean, String, Text, URL, Berkas, Interval&lt;T&gt; (CM-1).")
-SRC = ("Bahan kerja (tidak masuk proposal). Sumber: kamus DTO dan katalog operasi ssd-praktikum.md; AB-PRK-01–34 "
-       "expanded-use-case-praktikum.md; kontrak-core.md (16 Nov 2026). Rincian: rancangan/conceptual-model-praktikum.md · "
-       "Draf 16 Nov 2026 · Herrens")
+SRC = ("Bahan kerja (tidak masuk proposal). Sumber: kamus DTO dan katalog operasi ssd-praktikum.md; AB-PRK-01–36 "
+       "expanded-use-case-praktikum.md; kontrak-core.md (16 Nov 2026); rekonsiliasi wawancara KaLab (20 Nov 2026). "
+       "Rincian: rancangan/conceptual-model-praktikum.md · Draf 16 Nov 2026, diperbarui 20 Nov 2026 · Herrens")
 pages = []
 
 # ============================================================ CM-1
@@ -135,7 +135,8 @@ p.cls("aju", "Pengajuan", ["tanggal_ajukan: Date", "/status: StatusPengajuan"], 
 p.cls("kep", "KeputusanPengajuan", ["tanggal_putus: Date", "hasil: HasilKeputusan", "alasan: Text [0..1]", "karena_bentrok: Boolean = false"], 1560, 380, 240)
 p.cls("tar", "Penarikan (O)", ["tanggal: Date"], 1560, 560, 240)
 p.cls("pml", "PemakaianLab", ["keperluan: Text", "nama_pemohon: String", "unit_pemohon: String", "tanggal: Date",
-                              "jam: Interval&lt;Jam&gt;"], 820, 650, 260)
+                              "jam: Interval&lt;Jam&gt;", "jumlah_peserta: Natural", "kebutuhan_fasilitas: Text [0..1]",
+                              "/melebihi_kapasitas: Boolean"], 820, 650, 260)
 p.cls("pbs", "PerubahanSesi", ["jenis: JenisPerubahan", "alasan: Text"], 1200, 650, 260)
 p.cls("usl", "UsulanPengganti", ["tanggal: Date", "jam: Interval&lt;Jam&gt;"], 1200, 820, 260)
 ey = 1090
@@ -175,8 +176,10 @@ p.notes.append(("<b>Atribut dan asosiasi turunan</b><br>"
     "• <code>/is_ditunda</code> = ada PerubahanSesi atas sesi ini dengan /status = diajukan.<br>"
     "• <code>/sesi_asal</code> = PerubahanSesi yang keputusannya menghasilkan sesi ini → sesinya. "
     "<code>/is_diganti</code> = ada sesi lain yang /sesi_asal-nya sesi ini (pola <i>superseding</i>, §11.9.2).<br>"
-    "• <code>/is_terlewat</code> = status terjadwal ∧ tanggal &lt; hari ini ∧ tanpa jurnal terkirim (§9.3.1).<br>"
-    "• <code>/melebihi_kapasitas</code> = kelas.jumlah_mahasiswa &gt; ruang.kapasitas (AB-PRK-03). "
+    "• <code>/is_terlewat</code> = status terjadwal ∧ tanggal &lt; hari ini ∧ tanpa jurnal terkirim atau diverifikasi (§9.3.1).<br>"
+    "• status terjadwal → terlaksana saat jurnal sesi diverifikasi dosen kelas (CM-3, AB-PRK-35).<br>"
+    "• <code>/melebihi_kapasitas</code> = kelas.jumlah_mahasiswa &gt; ruang.kapasitas; pada PemakaianLab = jumlah_peserta &gt; ruang.kapasitas "
+    "(AB-PRK-03, hanya peringatan). "
     "<code>/berasisten</code>: CM-3. <code>/memenuhi_pkg15…18</code> = cek C/S/B per sesi (AB-PRK-32).<br>"
     "• <code>/status</code> Pengajuan = ditarik bila ada Penarikan; hasil Keputusan bila ada; selain itu diajukan "
     "(kejadian sebagai konsep, §9.3.2).", 160))
@@ -209,7 +212,8 @@ p.cls("sub", "SubstitusiBahan", ["alasan: Text", "/status_persetujuan: {menunggu
       470, 580, 230)
 p.cls("pst", "PersetujuanSubstitusi", ["waktu: DateTime"], 470, 740, 230)
 p.cls("vm", "VersiModul", ["nomor_versi: String", "berkas: Berkas [0..1]", "tautan_leads: URL [0..1]",
-                           "rubrik: Berkas [0..1]", "tanggal_terbit: Date", "status: StatusVersiModul = draf"], 720, 60, 280)
+                           "rubrik: Berkas [0..1]", "tanggal_terbit: Date", "catatan_revisi: Text [0..1]",
+                           "status: StatusVersiModul = draf"], 720, 60, 280)
 p.cls("ksw", "KebutuhanSoftware", ["nama: String", "versi: String", "berbayar: Boolean = false"], 720, 250, 220)
 p.cls("kbh", "KebutuhanBahan", ["jumlah_per_mahasiswa: Real"], 1100, 420, 220)
 p.stub("mk", "MataKuliah", ["rincian: CM-1"], 1180, 50, 200)
@@ -259,8 +263,10 @@ p.notes.append(("<b>Turunan dan invarian</b><br>"
     "kebutuhan.jumlah_per_mahasiswa × jumlah mahasiswa.<br>"
     "• Butir software dan bahan dibentuk dari /versi_berlaku pada tanggal sesi (AB-PRK-14).<br>"
     "• keputusan = siap ⇒ tidak ada butir bermasalah dan semua substitusi disetujui (AB-PRK-15, 16).<br>"
-    "• VersiModul: berkas atau tautan_leads terisi; nomor_versi unik per (MK, periode) (AB-PRK-08).<br>"
-    "• penyetuju = dosen kelas sesi itu; penerbit = dosen pengampu MK (AB-PRK-09, 16).<br>"
+    "• VersiModul: berkas atau tautan_leads terisi; nomor_versi unik per (MK, periode); versi kedua dst. "
+    "⇒ catatan_revisi terisi (AB-PRK-08).<br>"
+    "• penyetuju = dosen kelas sesi itu (AB-PRK-16); penerbit = dosen koordinator MK, atau dosen kelas MK bila belum "
+    "ada koordinator; terbit = persetujuan modul (AB-PRK-09).<br>"
     "• (O) Sesi <code>/alat_tidak_tersedia</code> = alat di ruang sesi yang tidak tersedia untuk sesi itu menurut master Alat Core; "
     "<code>/jumlah_pc_tersedia</code> = jumlah PC di ruang sesi yang tersedia. Hanya peringatan dan isian awal "
     "<code>jumlah_berfungsi</code>; hasil butir tetap dari laboran, status alat tidak diubah (AB-PRK-14, KF-PRK-52).", 260))
@@ -268,39 +274,42 @@ pages.append(p)
 
 # ============================================================ CM-3
 p = Page(3, pname(3, "Pelaksanaan Sesi dan Penilaian"),
-         "CM-3 · Conceptual model: pelaksanaan sesi (PKG-18) dan penilaian individual (PKG-19)")
+         "CM-3 · Conceptual model: pelaksanaan sesi (PKG-18) dan bukti penilaian individual (PKG-19)")
 p.stub("ses", "Sesi", ["rincian: CM-1"], 40, 60, 240)
 p.stub("pgs", "BarisPenugasan", ["modul SDM (PKG-04), baris Surat Tugas:", "peran, rentang berlaku;",
                                  "asisten → kelas, laboran → ruang"], 40, 170, 240)
 p.stub("psl", "Personel", ["master Core"], 40, 420, 240)
 p.cls("jur", "JurnalSesi", ["jam_aktual: Interval&lt;Jam&gt;", "topik: Text", "jumlah_hadir: Natural",
-                            "tautan_presensi_simpel: URL [0..1]", "kendala: Text [0..1]", "/status: {draf, terkirim}",
+                            "tautan_presensi_simpel: URL [0..1]", "kendala: Text [0..1]", "/status: StatusJurnal",
                             "/durasi_memenuhi: Boolean"], 400, 50, 300)
 p.stub("rb", "RekamanBukti", ["abstrak: tanggal, bukti [*], keterangan;", "peran pelapor. CM-1 Tata Kelola"], 800, 50, 260)
 p.stub("vm", "VersiModul", ["rincian: CM-2"], 800, 180, 260)
 p.cls("krm", "PengirimanJurnal", ["waktu_kirim: DateTime", "/terlambat: Boolean (O)"], 340, 290, 220)
+p.cls("pmj", "PemeriksaanJurnal", ["waktu: DateTime", "hasil: HasilPemeriksaanJurnal", "alasan: Text [0..1]"],
+      340, 400, 220)
 p.cls("pre", "PresensiPetugas", ["peran: PeranPetugas", "kehadiran: Kehadiran", "/sesuai_penugasan: Boolean (O)"],
       580, 290, 250)
 p.cls("log", "EntriLogBook", ["waktu: Jam", "uraian: Text"], 850, 290, 200)
 p.stub("kls", "Kelas", ["rincian: CM-1"], 40, 600, 240)
-p.cls("pnk", "PenilaianKelas", ["tautan_leads: URL", "/ada_rubrik: Boolean", "/berbukti: Boolean"], 400, 590, 300)
-p.cls("bn", "BarisNilai (O)", ["nim: String", "jumlah_tugas_individual: Natural", "nilai_akhir: Real",
-                                "ada_umpan_balik: Boolean", "remedial: Boolean", "/lengkap: Boolean (P1–P4)"],
-      400, 760, 300)
-p.cls("bk", "BerkasNilai (O)", ["waktu_impor: DateTime", "berkas: Berkas"], 800, 760, 240)
-p.cls("pgt", "PengaturanPraktikum", ["ambang_durasi: Persen", "batas_hari_jurnal: Natural", "sesi_daring_sah: Boolean",
-                                     "batas_lulus: Real = 60"], 1160, 290, 260, "c", "«singleton»")
+p.cls("pnk", "PenilaianKelas", ["tautan_leads: URL", "berkas_rekap: Berkas [0..1] (O)", "jumlah_lengkap: Natural [0..1] (O)",
+                                 "/ada_rubrik: Boolean", "/berbukti: Boolean", "/persen_lengkap: Persen (O)"], 400, 590, 300)
+p.cls("pgt", "PengaturanPraktikum", ["ambang_durasi: Persen", "batas_hari_jurnal: Natural", "sesi_daring_sah: Boolean"],
+      1160, 290, 260, "c", "«singleton»")
 p.enum("e1", "PeranPetugas", ["dosen", "laboran", "asisten"], 1160, 460, 190)
 p.enum("e2", "Kehadiran", ["penuh", "sebagian", "tidak"], 1370, 460, 190)
+p.enum("e3", "StatusJurnal", ["draf", "terkirim", "diverifikasi"], 1160, 580, 190)
+p.enum("e4", "HasilPemeriksaanJurnal", ["diverifikasi", "dikembalikan"], 1370, 580, 190)
 
 p.e("ses-jur", "ses", "jur", ASSOC, "1", "0..1 jurnal", exit=(1, 0.5), entry=(0, 0.25))
 p.e("jur-rb", "jur", "rb", GEN, exit=(1, 0.12), entry=(0, 0.35))
 p.e("jur-vm", "jur", "vm", ASSOC, "*", "1 versi_modul_dipakai", exit=(1, 0.8), entry=(0, 0.5))
-p.e("jur-krm", "jur", "krm", COMP, "1", "0..1 pengiriman", exit=(0.1, 1), entry=(0.4, 0))
+p.e("jur-krm", "jur", "krm", COMP, "1", "{ordered} * pengiriman", exit=(0.1, 1), entry=(0.4, 0))
+p.e("krm-pmj", "krm", "pmj", COMP, "1", "0..1 pemeriksaan", exit=(0.5, 1), entry=(0.5, 0))
+p.e("pmj-psl", "pmj", "psl", ASSOC, "*", "1 pemeriksa", pts=[(384, 530), (232, 530)], exit=(0.2, 1), entry=(0.8, 1))
 p.e("jur-pre", "jur", "pre", COMP, "1", "1..* presensi", exit=(0.6, 1), entry=(0.25, 0))
 p.e("jur-log", "jur", "log", COMP, "1", "{ordered} 1..* log_book", pts=[(670, 250), (910, 250)], exit=(0.9, 1), entry=(0.3, 0))
-p.e("krm-psl", "krm", "psl", ASSOC, "*", "1 pengirim", pts=[(310, 322), (310, 435)], exit=(0, 0.5), entry=(1, 0.3))
-p.e("pre-psl", "pre", "psl", ASSOC, "*", "1 petugas", pts=[(655, 470)], exit=(0.3, 1), entry=(1, 0.9))
+p.e("krm-psl", "krm", "psl", ASSOC, "*", "1 pengirim", pts=[(310, 322), (310, 450)], exit=(0, 0.5), entry=(1, 0.6))
+p.e("pre-psl", "pre", "psl", ASSOC, "*", "1 petugas", pts=[(655, 560), (160, 560)], exit=(0.3, 1), entry=(0.5, 1))
 p.e("ses-ptg", "ses", "psl", DER, None, "* /petugas_ditugaskan", pts=[(290, 108), (290, 400), (250, 400)],
     exit=(1, 0.75), entry=(0.875, 0))
 p.e("pgs-psl", "pgs", "psl", ASSOC, "*", "1 petugas", exit=(0.5, 1), entry=(0.5, 0))
@@ -308,28 +317,31 @@ p.e("pgs-kls", "pgs", "kls", ASSOC, "*", "0..1 kelas_sasaran", pts=[(20, 210), (
     exit=(0, 0.5), entry=(0.2, 0))
 p.e("kls-pnk", "kls", "pnk", ASSOC, "1", "0..1 penilaian", exit=(1, 0.5), entry=(0, 0.4))
 p.e("pnk-rb", "pnk", "rb", GEN, pts=[(1100, 610), (1100, 87)], exit=(1, 0.2), entry=(1, 0.45))
-p.e("pnk-bn", "pnk", "bn", COMP, "1", "* baris", exit=(0.5, 1), entry=(0.5, 0))
-p.e("pnk-bk", "pnk", "bk", COMP, "1", "{ordered} * berkas", pts=[(920, 654)], exit=(1, 0.8), entry=(0.5, 0))
 
 p.notes.append(("<b>Keputusan pemodelan</b><br>"
-    "• <b>PengirimanJurnal</b> = kejadian (§9.3.2): jurnal draf belum punya waktu kirim dan pengirim. "
-    "<code>/status</code> = terkirim bila ada pengiriman.<br>"
+    "• <b>PengirimanJurnal</b> dan <b>PemeriksaanJurnal</b> = kejadian (§9.3.2), dengan riwayat {ordered} karena jurnal "
+    "yang dikembalikan dikirim ulang (pola <i>history</i>, §11.12.2; wawancara KaLab P11). <code>/status</code> = diverifikasi "
+    "bila pemeriksaan pada pengiriman terakhir berhasil diverifikasi; terkirim bila pengiriman terakhir belum diperiksa; "
+    "selain itu draf (belum dikirim atau dikembalikan).<br>"
     "• Foto kegiatan = <code>bukti</code> warisan RekamanBukti. Presensi petugas merujuk Personel (kontrak Core I-8).<br>"
-    "• <b>BerkasNilai {ordered}</b> = riwayat impor (pola <i>history</i>, §11.12.2): baris nilai diganti saat impor "
-    "ulang, berkas lama tetap ada (AB-PRK-24). NIM tanpa nama.<br>"
+    "• <b>Nilai individu tidak dimodelkan</b> (wawancara P15, KNF-PRK-03): PenilaianKelas hanya menaut LeADS dan "
+    "(O) rekap kelengkapan per kelas tanpa NIM, nama, atau nilai.<br>"
     "• <b>PengaturanPraktikum</b> = variabel sistem satu rekaman (§8.2.2), dibaca oleh atribut turunan; tidak berasosiasi.", 150))
 p.notes.append(("<b>Turunan dan invarian</b><br>"
     "• <code>/petugas_ditugaskan</code> (Sesi) = personel pada BarisPenugasan dari Surat Tugas disahkan yang berlaku "
     "pada sesi.tanggal: asisten lewat sesi.kelas, laboran lewat sesi.ruang (SDM KF-SDM-10, 12).<br>"
     "• <code>/berasisten</code> (Sesi) = ada asisten di /petugas_ditugaskan. Dosen dibaca dari Kelas.dosen.<br>"
     "• <code>/durasi_memenuhi</code> = durasi jam_aktual ≥ ambang_durasi × durasi sesi.jam (AB-PRK-22).<br>"
-    "• <code>/terlambat</code> = waktu_kirim &gt; sesi.tanggal + batas_hari_jurnal (AB-PRK-21).<br>"
+    "• <code>/terlambat</code> = waktu_kirim &gt; sesi.tanggal + batas_hari_jurnal; dinilai pada pengiriman pertama (AB-PRK-21) [ASUMSI].<br>"
+    "• pemeriksa = dosen kelas sesi itu; hasil dikembalikan ⇒ alasan terisi; bila pengirim = dosen kelas, pengiriman "
+    "langsung disertai pemeriksaan diverifikasi oleh pengirim (AB-PRK-35).<br>"
     "• <code>/sesuai_penugasan</code> = petugas ∈ sesi./petugas_ditugaskan (AB-PRK-20).<br>"
     "• Pengiriman hanya bila presensi dosen dan laboran (+ asisten bila berasisten), jumlah_hadir, versi modul, "
     "≥ 1 log book (AB-PRK-19).<br>"
     "• <code>/ada_rubrik</code> = /versi_berlaku MK kelas punya rubrik; <code>/berbukti</code> = tautan_leads ∧ "
     "/ada_rubrik (AB-PRK-33).<br>"
-    "• <code>/lengkap</code> = P1–P4 dengan batas_lulus (AB-PRK-25). nim unik per penilaian.", 260))
+    "• (O) 0 ≤ jumlah_lengkap ≤ kelas.jumlah_mahasiswa; berkas_rekap ⇔ jumlah_lengkap terisi; "
+    "<code>/persen_lengkap</code> = jumlah_lengkap ÷ kelas.jumlah_mahasiswa (AB-PRK-36).", 290))
 pages.append(p)
 
 # ============================================================ CM-4
@@ -360,7 +372,7 @@ p.enum("e2", "StatusSurvei", ["draf", "ditetapkan", "dievaluasi", "siklus_selesa
 p.enum("e3", "JenisButir", ["skala", "terbuka"], 1310, 570, 200)
 p.enum("e4", "Prioritas", ["tinggi", "sedang", "rendah"], 1310, 670, 200)
 p.enum("e5", "TingkatEfektivitas", ["ya", "sebagian", "tidak"], 1540, 280, 200)
-p.enum("e6", "JenisResponden", ["praktikan", "dosen", "asisten"], 1540, 400, 200)
+p.enum("e6", "JenisResponden", ["praktikan", "dosen", "asisten", "pengguna_ruang"], 1540, 400, 200)
 
 p.e("srv-per", "srv", "per", ASSOC, "*", "1", exit=(0, 0.13), entry=(1, 0.5))
 p.e("srv-pts", "srv", "pts", COMP, "1", "0..1 penetapan", exit=(0, 0.66), entry=(1, 0.5))

@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-15, 16, 17, 18, 19, 20 · Modul: Pelaksanaan Praktikum
 
-**Status: DRAF.** Bahan kerja Langkah 2 (temuan *as-is* masuk Bab II 2.1 Observasi). Semua usulan model dan field masih **[USULAN PENULIS]** sampai ditetapkan di rancangan (Langkah 10), dalam batas cakupan di [brief modul](../brief/brief-praktikum.md#cakupan-rancangan-usulan-awal).
+**Status: DRAF.** Bahan kerja Langkah 2 (temuan *as-is* masuk Bab II 2.1 Observasi). **Diperbarui 20 Nov 2026**: D6 terisi, temuan A23–A25 ditambahkan, A4, A6, A14, A18, A20 diberi catatan hasil wawancara ([rekonsiliasi](rekonsiliasi-wawancara-kalab-praktikum.md)). Semua usulan model dan field masih **[USULAN PENULIS]** sampai ditetapkan di rancangan (Langkah 10), dalam batas cakupan di [brief modul](../brief/brief-praktikum.md#cakupan-rancangan-usulan-awal).
 
 ## Tujuan
 
@@ -38,7 +38,7 @@ Dokumen ini membedah dokumen dan data nyata yang dipakai LabFIK untuk mengelola 
 | **D3** | Google Form "Pelaksanaan Asistensi Praktikum LABFIK UPNVJ" + sheet respons (tab Form Responses 1, Per Pertemuan, Per Asisten, Per Mata Kuliah, KONTAK_ASISTEN) | **Data nyata** (data pribadi) | 2024/2025 Genap s.d. 2026/2027 Ganjil (1.147 laporan) | 15, 16, 18 | Digantikan Jurnal Sesi dan Pemeriksaan Kesiapan |
 | D4 | Paket `LABFIK_Paket_Manajemen_Praktikum_2026` (23 dokumen: POB, 5 standar, rubrik, 10 formulir, 3 template, IK, matriks revisi, workbook) | **Draf**, berstatus "DRAFT 2026", kemungkinan hasil GPT **[VALIDASI ke KaLab]** | Sep–Okt 2026 | 15–20 | Pembanding format saja (bagian 4.4) |
 | D5 | Paket Dokumen Monev `DOCUMENTS/18`–`23` | **Draf GPT** (keputusan kelompok 26 Okt 2026) | Okt 2026 | 15–20 | Pembanding format saja |
-| D6 | Sheet "Wawancara FIKLAB Compliance", bagian Pelaksanaan Praktikum (P1–P19) | Daftar pertanyaan, **belum dijawab** | Nov 2026 | 15–20 | Bukan sumber temuan; hanya rujukan pertanyaan |
+| D6 | Lembar "Wawancara FIKLAB Compliance" terisi (`docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx`), bagian Pelaksanaan Praktikum (P1–P19) + sheet Panduan Validasi | **Jawaban KaLab** (nama berkas masih "draft", status final OD-01). Menurut Panduan Validasi: fakta hanya yang bersumber dari situs FIK; alur dan rekomendasi = usulan tata kelola | Nov 2026 | 15–20 | Sumber arahan TO-BE; sumber *as-is* hanya untuk fakta situs FIK (A23, A24) |
 
 **Tidak ditemukan dokumen nyata untuk:** jadwal kuliah praktikum bertanggal, daftar *software* dan lisensi, stok bahan, rubrik penilaian, rekap nilai, dan hasil survei kepuasan.
 
@@ -77,7 +77,7 @@ Temuan hanya berasal dari isi dokumen dan data. Klaim tentang praktik sehari-har
 | A1 | POB praktikum **sudah ada (2025)**, mencakup persiapan, pelaksanaan, evaluasi, pengendalian, dan peningkatan, tetapi **belum disahkan**: nomor dokumen, tanggal pembuatan, revisi, efektif, dan pengesahan kosong; lembar pengesahan oleh Dekan belum diisi | D1 | Semua PKG praktikum: prosedur ada tetapi tidak terkendali (PKG-02 Tata Kelola) | — | Fakta dokumen |
 | A2 | Alur POB memakai lima kelompok tahap: **Perencanaan** (langkah 1–8), **Pelaksanaan** (9–11), **Evaluasi** (12–13), **Pengendalian** (14–16), **Peningkatan** (17) | D1 | Bahan activity diagram (Langkah 5) | — | Fakta dokumen |
 | A3 | Alokasi MK dan jumlah kelas diajukan Koordinator Prodi, ditinjau KaLab, disetujui Wakil Dekan, **4 minggu sebelum perkuliahan** (L1). Formulirnya tidak memuat hari, jam, atau ruang | D1 | PKG-15: jadwal sah belum punya formulir | PKG-15 A3 | Fakta dokumen |
-| A4 | Langkah 6 POB menyebut asisten berkoordinasi dengan dosen "berdasarkan **tabel jadwal kelas** mata kuliah praktikum", jadi jadwal kelas ada di luar lab, tetapi tidak dilampirkan dan tidak masuk D2 | D1, D2 | PKG-15: sumber jadwal adalah sistem luar | **Baru** | Sumber jadwal **[KONFIRMASI wawancara P2]** |
+| A4 | Langkah 6 POB menyebut asisten berkoordinasi dengan dosen "berdasarkan **tabel jadwal kelas** mata kuliah praktikum", jadi jadwal kelas ada di luar lab, tetapi tidak dilampirkan dan tidak masuk D2 | D1, D2 | PKG-15: sumber jadwal adalah sistem luar | **Baru** | Fakta dokumen. Wawancara P2: jadwal dari jadwal akademik/prodi, lab memetakan kelas ke ruang (D6, R7) |
 | A5 | Kolom hari, jam mulai, dan jam selesai di D2 **kosong di seluruh 222 baris kelas** (3 periode); D2 tidak punya kolom ruang dan jumlah mahasiswa; susunan kolomnya berubah tiap periode | D2 | PKG-15, 18: tidak ada sesi bertanggal; pembagi tidak terbentuk | PKG-15 A1, A10 | Fakta data |
 | A6 | Kelas tanpa asisten: 56%, 42%, 56% kelas per periode. Kelas ini tercantum di D2 tanpa alokasi, dan tidak punya laporan di D3 | D2, D3 | PKG-18, 19: sebagian besar kelas tanpa rekaman | PKG-18 A1 | Fakta data |
 | A7 | Penyesuaian jadwal dan modul diserahkan kepada **asisten** (langkah 14–15). "Formulir Penyesuaian Jadwal Praktikum" disebut tetapi tidak dilampirkan | D1 | PKG-18: perubahan sesi tanpa persetujuan | PKG-15 A6, PKG-18 A9 | Fakta dokumen |
@@ -87,15 +87,18 @@ Temuan hanya berasal dari isi dokumen dan data. Klaim tentang praktik sehari-har
 | A11 | Monitoring kesiapan sarana (L6) dirancang **berkala** oleh laboran, per MK-kelas × 8 ruang, kolom Alat/Bahan/Konektivitas (keterangan menyebut *Software* tetapi kolomnya tidak ada) | D1 L6 | PKG-16: bentuk *as-is* bukan per sesi | PKG-16 A2 | Fakta dokumen |
 | A12 | Dalam praktik kesiapan dicatat **asisten** di D3: 104 laporan "Siap" mencatat kendala; 11 sesi "Belum Siap" tetap berjalan; tidak ada keputusan tunda | D3 | PKG-16 S1, S4 | PKG-16 A3 | Fakta data |
 | A13 | Kendala sarana di 14% laporan: PC 31, jaringan 27, *software* 22, proyektor/audio 16, PC kurang 8 | D3 | PKG-16: kategori butir pemeriksaan | PKG-16 A4 | Fakta data (penggolongan kata kunci) |
-| A14 | Jejak bahan fisik hanya di 3 laporan (*crimping* kabel LAN); MK Praktikum IoT tercantum di D2 tanpa satu laporan pun | D2, D3 | PKG-17 bersyarat, berlaku terbatas | PKG-17 A2, A3 | Fakta data; pemakaian komponen IoT **[KONFIRMASI P9]** |
+| A14 | Jejak bahan fisik hanya di 3 laporan (*crimping* kabel LAN); MK Praktikum IoT tercantum di D2 tanpa satu laporan pun | D2, D3 | PKG-17 bersyarat, berlaku terbatas | PKG-17 A2, A3 | Fakta data. Wawancara P9: sebagian kegiatan memakai sensor, mikrokontroler, filamen (D6, R6) |
 | A15 | Lembar Pelaksanaan Asistensi (L7) mencatat **waktu mulai saja**, tanpa waktu selesai; D3 mencatat keduanya | D1 L7, D3 | PKG-18 C3: durasi tidak bisa dihitung dari L7 | **Baru** | Fakta dokumen |
 | A16 | Monitoring Alokasi dan Pelaksanaan (L5) membandingkan A (alokasi) dan L (laporan) per pertemuan per kelas, diparaf laboran. D3 punya tab rekap "Per Pertemuan", "Per Asisten", "Per Mata Kuliah" yang dibuat manual | D1 L5, D3 | PKG-18: rekap keterlaksanaan sudah dibutuhkan, tetapi dikerjakan manual | **Baru** (sebagian di `brief-role-3.md`) | Fakta dokumen dan data |
 | A17 | Kualitas laporan D3: cakupan sesi berasisten 75% dan 64%; 62 laporan ganda; 148 durasi tidak valid (13%); keterlambatan median sampai 29,5 hari; 55 sesi daring tanpa persetujuan; 70 laporan dengan asisten berbeda dari rencana; tidak ada presensi laboran; presensi praktikan berupa jumlah | D2, D3 | PKG-18 C1–C5 | PKG-18 A2–A9 | Fakta data |
-| A18 | Kolom "Status" (TRUE/FALSE) di D3 belum diketahui fungsinya | D3 | PKG-18 (verifikasi) | PKG-18 A10 | **[KONFIRMASI P11]** |
+| A18 | Kolom "Status" (TRUE/FALSE) di D3 belum diketahui fungsinya | D3 | PKG-18 (verifikasi) | PKG-18 A10 | Wawancara P11: laporan diperiksa dosen pengampu, dikembalikan bila tidak sesuai (arahan, D6, R2). Fungsi kolom itu sendiri tetap **[VALIDASI ke laboran]** |
 | A19 | D3 dan L7 tidak punya kolom nilai, rubrik, atau umpan balik; POB langkah 10 tidak konsisten (diagram: "penilaian", penjelasan: presensi dan kendala) | D1, D3 | PKG-19: lab tidak memegang bukti penilaian | PKG-19 A2, A5 | Fakta dokumen |
-| A20 | Kuesioner Peserta (L8): 15 butir skala 1–5 + 1 saran, meminta nama praktikan, tanpa butir keselamatan dan akses, tanpa populasi atau target respons. Tidak ditemukan data respons | D1 L8 | PKG-20 K1–K3 | PKG-20 A2, A3, A5 | Fakta dokumen; pernah dijalankan atau tidak **[KONFIRMASI P16]** |
+| A20 | Kuesioner Peserta (L8): 15 butir skala 1–5 + 1 saran, meminta nama praktikan, tanpa butir keselamatan dan akses, tanpa populasi atau target respons. Tidak ditemukan data respons | D1 L8 | PKG-20 K1–K3 | PKG-20 A2, A3, A5 | Fakta dokumen. Lihat A24; data respons tetap tidak ditemukan **[KONFIRMASI KaLab]** |
 | A21 | Lembar Evaluasi Kendala dan Tindak Lanjut (L9) sudah memuat pola analisis penyebab → solusi → PIC → tanggal mulai/selesai, ditandatangani Koorprodi, dosen koordinator, KaLab | D1 L9 | PKG-20 K4 (pola RTL) | PKG-20 A4 | Fakta dokumen |
 | A22 | Pencatatan saat ini dirancang untuk **honor asisten**: D3 hanya diisi asisten, sheet rekap menghitung sesi per asisten, dan lampiran D2 berisi data kontak asisten | D2, D3 | Semua PKG: rekaman tidak dirancang sebagai bukti monev | Brief bersama | Fakta data |
+| A23 | Situs FIK menyediakan **formulir peminjaman ruang** untuk pemakaian lab di luar praktikum (pemohon, tujuan, tanggal/waktu, jumlah peserta, ruang, kebutuhan fasilitas). Prosedur pemeriksaan bentrok dan siapa yang memutuskan tidak tertulis di D1 | D6 (P3, U1, U7; fakta bersumber situs FIK menurut Panduan Validasi) | PKG-15 bukti 1, 2, C3 (kapasitas) | PKG-15 bagian 10 | Fakta situs menurut D6; isi formulir belum dilihat langsung penulis **[VALIDASI]** |
+| A24 | Situs FIK menyediakan **Survei Layanan Laboratorium** dan survei pelaksanaan asisten; data respons dan laporan tindak lanjutnya tidak ditemukan | D6 (P16, P17) | PKG-20 K1–K3: instrumen ada, bukti analisis dan tindak lanjut belum | PKG-20 bagian 10 | Fakta situs menurut D6 **[VALIDASI]**; data respons **[KONFIRMASI KaLab]** |
+| A25 | Jawaban wawancara KaLab bagian Pelaksanaan Praktikum sebagian besar berupa **alur yang dianjurkan** (mis. laporan diperiksa dosen, nilai individu tidak disalin, checklist per sesi); KaLab sendiri menandai "daftar kendala aktual perlu divalidasi" (P18) | D6 | Semua PKG: arahan TO-BE kuat, bukti praktik saat ini tetap dari D1–D3 | Rekonsiliasi bagian 1 | Sifat sumber |
 
 **Rumusan *as-is* ringkas:** LabFIK sudah punya prosedur praktikum (POB 2025) dan rekaman pelaksanaan yang besar (lebih dari seribu laporan), tetapi **rekaman itu dibuat untuk honor asisten, bukan sebagai bukti mutu**. Jadwal tidak bertanggal, modul tidak berversi, kesiapan dinilai sendiri oleh asisten sesudah sesi, perubahan sesi tidak tercatat, kelas tanpa asisten tidak terekam, dan bukti penilaian serta kepuasan tidak ada di lab. Prosedur itu sendiri belum disahkan.
 
@@ -318,13 +321,15 @@ Total delapan transaksi milik modul, sama dengan brief. Nama model sementara; di
 
 | Hal | Kepada | Rujukan |
 |---|---|---|
-| Sumber dan waktu penetapan "tabel jadwal kelas" | KaLab, laboran (P2) | A4 |
-| Siapa mengisi jurnal kelas tanpa asisten | KaLab, laboran (P10, P13) | A6 |
-| Fungsi kolom Status TRUE/FALSE | Laboran (P11) | A18 |
+| ~~Sumber "tabel jadwal kelas"~~ | Dijawab P2 (20 Nov 2026); waktu penetapan belum | A4 |
+| ~~Siapa mengisi jurnal kelas tanpa asisten~~ | Dijawab P10, P13 (20 Nov 2026): dosen atau petugas yang ditunjuk | A6 |
+| Fungsi kolom Status TRUE/FALSE | Laboran (P11 menjawab arahan, bukan fungsi kolom) | A18 |
 | Teknisi ikut memeriksa kesiapan | KaLab | Bagian 2 |
 | Modul per MK atau per pertemuan | KaLab (P4) | L10 |
-| Pemakaian komponen IoT | Laboran (P9) | A14 |
-| Kuesioner pernah dijalankan | KaLab (P16) | A20 |
+| ~~Pemakaian komponen IoT~~ | Dijawab P9 (20 Nov 2026) | A14 |
+| Data respons survei layanan dan tindak lanjutnya | KaLab | A20, A24 |
+| Isi formulir peminjaman ruang dan survei layanan di situs FIK | Penulis (cek langsung situs) | A23, A24 **[VALIDASI]** |
+| Lembar wawancara sudah final dan disetujui KaLab | KaLab | D6, OD-01 |
 | Paket 2026 dibuat dengan GPT atau disusun lab | KaLab | D4 **[VALIDASI]** |
 | Izin mengutip angka agregat D2/D3 di proposal | KaLab | Bagian 3 |
 

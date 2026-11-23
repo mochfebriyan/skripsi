@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-15 Persiapan 15 (jadwal dan modul) · Modul: Pelaksanaan Praktikum (di sheet: Practicum Management)
 
-**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab; wawancara bagian Pelaksanaan Praktikum belum dijawab.
+**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab; lembar wawancara KaLab bagian Pelaksanaan Praktikum sudah terisi (20 Nov 2026); dampaknya dirangkum di **bagian 10**, yang mendahului isi bagian lain bila bertentangan.
 
 Alur analisis mengikuti [pedoman pengisian sheet](pedoman-pengisian-sheet-analisis.md) bagian 2: **target → aturan memenuhi → luaran (bukti dukung) → data transaksi → master data → dependensi dan jalan pengganti → yang ditunda → pertanyaan untuk narasumber**. Contoh format: `analisis-data-pengelolaan-1-3.md` di tag `rancangan-tatkel-v1` dan analisis awal Proses 18 (`git show 62e50ce:projek-fiklab/analisis/analisis-data-proses-18.md`).
 
@@ -211,3 +211,14 @@ Pertanyaan tambahan yang **belum ada** di sheet wawancara (usulan, untuk ditamba
 
 Yang perlu disampaikan ke kelompok (Febriyan, Zahir):
 - [ ] Sesi, Mata Kuliah, dan Kelas masuk `labfik_core` (keputusan Herrens, 14 Nov 2026), Sesi tanpa `op.session`. Sudah ditulis ke CLAUDE.md bagian 6, brief bersama, dan pemetaan bagian 5; anggota lain perlu diberi tahu karena file itu dipakai bersama.
+
+## 10. Hasil wawancara KaLab (20 November 2026)
+
+Sumber: lembar [Wawancara_FIKLAB_Compliance_draft_terisi.xlsx](../docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx), dirangkum di [rekonsiliasi-wawancara-kalab-praktikum.md](rekonsiliasi-wawancara-kalab-praktikum.md). Menurut Panduan Validasi lembar itu, jawaban yang berisi alur atau rekomendasi adalah **arahan tata kelola (TO-BE)**, bukan uraian praktik saat ini; temuan *as-is* di bagian 0 tetap berlaku. Status final lembar itu masih ditanyakan (OD-01). Penanda [KONFIRMASI wawancara Pxx] di bagian sebelumnya dibaca bersama tabel ini; isinya tidak dihapus agar riwayat analisis terlihat.
+
+| Pertanyaan | Jawaban (ringkas) | Dampak ke analisis ini | Status |
+|---|---|---|---|
+| P2 sumber jadwal | Jadwal dari jadwal akademik/prodi dan kebutuhan dosen; **lab memetakan kelas ke ruang** (kapasitas, spesifikasi, *software*, waktu); konflik diklarifikasi dan dicatat; jadwal final diumumkan lewat kanal resmi | Kolom ruang di berkas impor adalah hasil pemetaan lab; laboran mengisi atau memeriksanya sebelum impor (KF-PRK-03). Bentuk berkas dan waktu kirim belum disebut, impor berkas tetap [ASUMSI] | Ruang: terkonfirmasi KaLab (R7) |
+| P5 pengesah | Pejabat pengesah jadwal "perlu ditetapkan" | Pengesah tetap KaLab **[ASUMSI]**; bisa diganti lewat data wewenang tanpa mengubah rancangan (OD-03) | Menunggu konfirmasi |
+| P3, U1, U7 pemakaian lab | Diajukan lewat **formulir peminjaman ruang** di situs FIK (pemohon, tujuan, tanggal/waktu, jumlah peserta, ruang, kebutuhan fasilitas); diperiksa terhadap jadwal dan kapasitas | Temuan *as-is* baru A23 (bedah dokumen). Pemakaian Lab + `jumlah_peserta`, `kebutuhan_fasilitas`; peringatan kapasitas juga untuk pemakaian (AB-PRK-03) | Didukung dokumen (situs FIK); alur terkonfirmasi (R8) |
+| P4, P5 modul | Modul disusun dosen pengampu/koordinator MK; diberi identitas MK, versi, tanggal, dan **pihak yang menyetujui**; perubahan mendadak wajib **catatan revisi** | C4: Versi Modul diterbitkan dosen koordinator MK (cadangan dosen kelas); penerbitan = persetujuan modul; `catatan_revisi` wajib untuk versi kedua dst. Tetap tanpa berkas bertanda tangan. "Final sebelum semester" dicatat sebagai target, bukan aturan sistem (aturan tetap "sebelum sesi") | Terkonfirmasi KaLab (R4) |

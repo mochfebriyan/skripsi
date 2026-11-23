@@ -2,7 +2,7 @@
 
 14 November 2026 · Herrens · PKG-20 Evaluasi 20 (kepuasan pengguna) · Modul: Pelaksanaan Praktikum (ditetapkan 1 Nov 2026; di sheet belum bermodul)
 
-**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab; wawancara bagian Pelaksanaan Praktikum belum dijawab.
+**Status: DRAF.** Bahan kerja Langkah 0 (bahan Bab I dan 2.2). Belum dikonfirmasi ke KaLab; lembar wawancara KaLab bagian Pelaksanaan Praktikum sudah terisi (20 Nov 2026); dampaknya dirangkum di **bagian 10**, yang mendahului isi bagian lain bila bertentangan.
 
 PIC analisis awal di sheet adalah Patih dari kelompok lain (tab *Analysis* baris 55: Rencana Survei, Respons Survei, Keluhan Terbuka, Analisis Hasil, Rencana Tindak Lanjut [T]; Rekap per Aspek dan Perbandingan Antarperiode [R]; master aspek, instrumen, dan butir survei, ruang lab, mata kuliah). Dokumen ini melanjutkannya. Alasan PKG-20 masuk modul Praktikum ada di [pemetaan](pemetaan-package-instrumen.md#2d-kenapa-pkg-20-masuk-pelaksanaan-praktikum) bagian 2d.
 
@@ -173,3 +173,12 @@ Pertanyaan tambahan yang **belum ada** di sheet wawancara (usulan):
 - [ ] Apakah kuesioner boleh anonim (tanpa nama praktikan)?
 - [ ] Berapa target *response rate* yang wajar menurut KaLab?
 - [ ] Apakah GKM ikut menganalisis atau menindaklanjuti hasil survei? (GKM disebut sebagai PJ di instrumen)
+
+## 10. Hasil wawancara KaLab (20 November 2026)
+
+Sumber: lembar [Wawancara_FIKLAB_Compliance_draft_terisi.xlsx](../docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx), dirangkum di [rekonsiliasi-wawancara-kalab-praktikum.md](rekonsiliasi-wawancara-kalab-praktikum.md). Menurut Panduan Validasi lembar itu, jawaban yang berisi alur atau rekomendasi adalah **arahan tata kelola (TO-BE)**, bukan uraian praktik saat ini; temuan *as-is* di bagian 0 tetap berlaku. Status final lembar itu masih ditanyakan (OD-01). Penanda [KONFIRMASI wawancara Pxx] di bagian sebelumnya dibaca bersama tabel ini; isinya tidak dihapus agar riwayat analisis terlihat.
+
+| Pertanyaan | Jawaban (ringkas) | Dampak ke analisis ini | Status |
+|---|---|---|---|
+| P16, P17 survei | Situs FIK menyediakan **Survei Layanan Laboratorium** dan survei pelaksanaan asisten; survei di akhir semester; responden mahasiswa, dosen, asisten, **pengguna ruang**; butir: alat, *software*/jaringan, bahan, layanan petugas, keselamatan, aksesibilitas, pengalaman belajar; diselaraskan dengan survei fakultas/EDOM; ditindaklanjuti dengan PIC dan tenggat | Temuan *as-is* baru A24 (formulir publik ada; data respons dan tindak lanjut belum ditemukan). `jenis_responden` + `pengguna_ruang`. *Software*/jaringan dipetakan ke aspek **alat**; enam aspek tetap. Survei pelaksanaan asisten dan penyelarasan EDOM tidak dirancang (batasan) | Didukung dokumen; arahan terkonfirmasi (R11). Data respons aktual menunggu |
+| P16 saluran keluhan | Tidak disebut saluran pengaduan tersendiri | Keluhan terbuka tetap dari butir terbuka survei (bagian 2) | Tetap [USULAN PENULIS] |

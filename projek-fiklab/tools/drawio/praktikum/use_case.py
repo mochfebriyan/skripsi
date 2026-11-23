@@ -34,12 +34,13 @@ UC = {
     11: ("Periksa Kesiapan Sesi", "", "W"), 12: ("Setujui Substitusi Bahan", "", "W"),
     13: ("Kirim Jurnal Sesi", "", "W"), 14: ("Ajukan Perubahan Sesi", "", "W"),
     15: ("Putuskan Perubahan Sesi", "", "W"), 16: ("Lihat Laporan Pelaksanaan", "report", "O"),
-    17: ("Catat Penilaian Kelas", "", "W"), 18: ("Impor Nilai Kelas", "", "O"),
+    17: ("Catat Penilaian Kelas", "", "W"),
     19: ("Susun Survei Kepuasan", "", "W"), 20: ("Tetapkan Survei Kepuasan", "", "W"),
     21: ("Batalkan Penetapan Survei", "", "O"), 22: ("Isi Survei Kepuasan", "", "W"),
     23: ("Catat Evaluasi Survei", "", "W"), 24: ("Nilai Efektivitas Tindak Lanjut", "", "W"),
     25: ("Lihat Laporan Survei", "report", "W"), 26: ("Lihat Status Monev Praktikum", "report", "W"),
     27: ("Terbitkan Laporan Bukti", "", "W"), 28: ("Kelola Pengaturan Praktikum", "CRUDL", "W"),
+    29: ("Verifikasi Jurnal Sesi", "", "W"),
 }
 
 
@@ -89,7 +90,7 @@ LEGEND = ("<b>Notasi</b> (Wazlawick 2024, §4.2–4.3)<br>"
           "• Tanpa «include»/«extend»: setiap use case satu sesi dan berdiri sendiri (§4.3.1, §4.5)<br>"
           "• Tidak ada aktor «system» Penjadwal: status yang bergantung waktu dihitung, tidak dijadwalkan")
 SRC = ("Diturunkan dari activity A1–A5 dan state machine S1–S3 (proses-bisnis-praktikum.md), kebutuhan KF-PRK-01–52. "
-       "Rincian: use-case-praktikum.md · Draf 16 Nov 2026 · Herrens")
+       "Rincian: use-case-praktikum.md · Draf 16 Nov 2026, diperbarui 20 Nov 2026 setelah wawancara KaLab · Herrens")
 SYS = "Sistem LabFIK Compliance · Modul Pelaksanaan Praktikum"
 pages, notes = [], []
 
@@ -125,13 +126,14 @@ _n = []
 p = Page(2, "UC TO-BE (2-3) - Pelaksanaan Sesi")
 judul = "Use case TO-BE 2/3 · Kesiapan (PKG-16, 17) dan Pelaksanaan Sesi (PKG-18), dengan hierarki aktor"
 p.v("sys", SYS, BOUND, 380, 60, 880, 560)
-p.pkg("p1", "Pelaksanaan Sesi (PKG-18)", 410, 100, 380, [13, 14, 15, 16], 470)
+p.pkg("p1", "Pelaksanaan Sesi (PKG-18)", 410, 100, 380, [13, 29, 14, 15, 16], 470)
 p.pkg("p2", "Kesiapan Alat, Software, Bahan (PKG-16, 17)", 850, 300, 380, [11, 12], 910)
-p.actor("kal", "KaLab", 150, 330)
+p.actor("kal", "KaLab", 150, 340)
+p.actor("ds1", "Dosen", 150, 150)
 p.actor("ptg", "Petugas Praktikum", 1330, 140, "a")
 p.actor("lab", "Laboran", 1330, 310)
 p.actor("dos", "Dosen", 1330, 420)
-p.links({"kal": [15, 16], "ptg": [13, 14], "lab": [11], "dos": [12]})
+p.links({"kal": [15, 16], "ds1": [29], "ptg": [13, 14], "lab": [11], "dos": [12]})
 # hierarki aktor digambar terpisah agar panah generalisasi tidak menyilang garis asosiasi
 p.v("hbox", "<b>Hierarki aktor</b> (§4.2): turunan mewarisi use case <i>Petugas Praktikum</i>", FRAME, 1290, 520, 330, 300)
 p.actor("ptg2", "Petugas Praktikum", 1440, 580, "as")
@@ -141,8 +143,10 @@ p.actor("lab2", "Laboran", 1560, 720)
 for c, ex in (("asi2", 0.1), ("dos2", 0.5), ("lab2", 0.9)):
     p.e(f"g-{c}-ptg2", c, "ptg2", GEN + f"exitX=0.5;exitY=0;entryX={ex};entryY=1;")
 _n.append("<b>Cara baca</b><br>• UC-PRK-13 dalam satu sesi kerja: isi jurnal, presensi petugas (merujuk <code>hr.employee</code>), "
-    "<i>log book</i>, lalu kirim; sistem memvalidasi, mengubah Sesi menjadi <i>terlaksana</i>, dan menandai petugas yang tidak sesuai penugasan SDM.<br>"
-    "• Pengisi jurnal kelas tanpa asisten = dosen yang mengajar <b>[ASUMSI]</b>.<br>"
+    "<i>log book</i>, lalu kirim; sistem memvalidasi dan menandai petugas yang tidak sesuai penugasan SDM.<br>"
+    "• UC-PRK-29: dosen kelas memverifikasi jurnal (Sesi menjadi <i>terlaksana</i>) atau mengembalikannya dengan alasan (wawancara KaLab P11). "
+    "Jurnal yang dikirim dosen kelas sendiri langsung terverifikasi. Dosen digambar dua kali hanya agar garis tidak menyilang.<br>"
+    "• Pengisi jurnal kelas tanpa asisten = dosen yang mengajar atau petugas yang ditunjuk (wawancara P10, P13).<br>"
     "• UC-PRK-11 dilakukan sebelum jam mulai; keputusan <i>tunda</i> dilanjutkan dengan UC-PRK-14 (sesi lain, tidak di-«include»). "
     "Alat ruang (master Core) hanya dibaca sebagai peringatan dan isian awal (O).<br>"
     "• UC-PRK-15 membangkitkan sesi pengganti bila disetujui dengan pengganti.")
@@ -154,17 +158,18 @@ _n = []
 p = Page(3, "UC TO-BE (3-3) - Penilaian, Kepuasan, dan Status Monev")
 judul = "Use case TO-BE 3/3 · Penilaian (PKG-19), Kepuasan Pengguna (PKG-20), dan Status Monev"
 p.v("sys", SYS, BOUND, 380, 60, 880, 620)
-p.pkg("p1", "Penilaian Individual (PKG-19)", 410, 100, 380, [17, 18], 470)
-p.pkg("p2", "Status Monev", 410, 310, 380, [26, 27, 28], 470)
+p.pkg("p1", "Penilaian Individual (PKG-19)", 410, 100, 380, [17], 470)
+p.pkg("p2", "Status Monev", 410, 280, 380, [26, 27, 28], 470)
 p.pkg("p3", "Kepuasan Pengguna (PKG-20)", 850, 100, 380, [19, 20, 21, 23, 24, 25, 22], 910)
 p.actor("dos", "Dosen", 150, 110)
 p.actor("lab", "Laboran", 150, 230)
 p.actor("kal", "KaLab", 150, 420)
 p.actor("ka2", "KaLab", 1330, 220)
-p.actor("res", "Responden<br>(praktikan, dosen, asisten)", 1330, 555)
-p.links({"dos": [17, 18], "lab": [17, 18], "kal": [26, 27, 28], "ka2": [19, 20, 21, 23, 24, 25], "res": [22]})
+p.actor("res", "Responden<br>(praktikan, dosen, asisten,<br>pengguna ruang)", 1330, 555)
+p.links({"dos": [17], "lab": [17], "kal": [26, 27, 28], "ka2": [19, 20, 21, 23, 24, 25], "res": [22]})
 _n.append("• KaLab digambar dua kali hanya agar garis tidak menyilang")
-_n.append("<b>Cara baca</b><br>• UC-PRK-17: tautan penilaian LeADS per kelas (Inti); UC-PRK-18: impor ekspor Excel LeADS bila tersedia (Pelengkap).<br>"
+_n.append("<b>Cara baca</b><br>• UC-PRK-17: tautan penilaian LeADS per kelas (Inti) dan rekap kelengkapan per kelas tanpa data per praktikan (Pelengkap). "
+    "UC-PRK-18 (impor nilai) dihapus 20 Nov 2026: nilai individu tidak disalin (wawancara P15).<br>"
     "• UC-PRK-22: lewat tautan addon <code>survey</code>, tanpa nama, tanpa login.<br>"
     "• UC-PRK-26: persentase PKG-15–19 dan kriteria tertinggi K1–K4 PKG-20; skor kriteria berurutan ditetapkan penilai.<br>"
     "• UC-PRK-27: laporan bukti per indikator per periode, diserahkan ke penilai.")
