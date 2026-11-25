@@ -99,3 +99,35 @@
 
 - **Gambar 2.1–2.25 belum disisipkan.** API Google Docs hanya menerima gambar dari URL publik, sedangkan dokumen dan diagram tidak dibuat publik. Setiap tempat gambar diberi penanda bersorot kuning. Gambar siap sisip ada di `penulisan-skripsi/draft/gambar-bab-2-praktikum.docx` (urut nomor, dengan judul).
 - Penanda [KONFIRMASI]/[VALIDASI]/[ASUMSI]/[USULAN PENULIS] di naskah diberi sorotan kuning supaya mudah ditemukan dan dihapus setelah dikonfirmasi.
+
+---
+
+## 8. Pembaruan 24 November 2026
+
+| ID | Status baru | Dasar |
+|---|---|---|
+| VD-02 | FAKTA TERVALIDASI | Klausul 6.4.4, 7.5.1, dan 8.6.2 dicocokkan dengan naskah SNI ISO/IEC 17025:2017 di `docs/` |
+| VD-03 | FAKTA TERVALIDASI | Halaman naskah SNI mencantumkan "© BSN 2018" |
+| VD-04 | SELESAI | Halaman jurnal IJL memberi DOI `10.22146/ijl.v5i2.76651`, sedangkan PDF-nya Vol. 7(2) 2024 hlm. 59–65; kode DOI berasal dari penerbit, jadi entri memakai volume dari PDF dan DOI resmi |
+| VD-08 | Tetap | Pernyataan Bab I lama yang tidak bersumber tetap tidak dipakai |
+| VK-01 | Tetap (OD-01) | Isi lembar wawancara di branch `febriyan-skripsi` sama dengan versi Herrens; bedanya hanya spasi, NIM anggota yang dihapus, dan nama narasumber |
+| VL-04, VL-05 | Tetap | Wawancara laboran belum dilaksanakan; naskah menyebutnya sebagai keterbatasan observasi |
+
+Naskah final tidak lagi memuat penanda di dalam teks. Pernyataan yang masih bergantung pada konfirmasi dicatat di [final-open-decisions.md](final-open-decisions.md) (OD-01–OD-15).
+
+**Status Google Docs (24 November 2026):** naskah Bab I, Bab II, daftar pustaka, dan lampiran ditulis ke tab "Tab 9" (`t.cewhptsy0l02`), lengkap dengan 14 tabel dan 27 gambar. Tab lain tidak diubah. Gambar disisipkan dari folder Drive "Gambar Bab II Praktikum (sumber sisipan)" (lihat [pemetaan-gambar-bab-ii-praktikum.md](../penulisan-skripsi/draft/pemetaan-gambar-bab-ii-praktikum.md)).
+
+**Penyamaan format dengan proposal Febriyan (24 November 2026):** Tab 9 diekspor ke PDF dan dibandingkan halaman per halaman dengan `Proposal-Skripsi-Febriyan.pdf` (`febriyan-skripsi`, hanya dibaca). Yang disamakan: sampul, abstrak dua bahasa dalam satu halaman, daftar gambar/tabel/lampiran, nomor judul dengan tab, spasi judul, keterangan gambar dan tabel, lebar kolom dan jarak sel tabel, baris judul tabel berulang, istilah asing miring, Tabel 1.1 berbentuk Gantt, kalimat pengantar sebelum gambar ("… ditunjukkan pada Gambar 2.x") dan "Berdasarkan Gambar 2.x" sesudahnya, serta Lampiran 1 dan 2 berbentuk tabel. Dihapus karena tidak ada di Febriyan: subjudul 1.4.1 dan 1.4.2 serta paragraf pembuka Bab 2 (pernyataan pendekatan UML dipindah ke 2.2.4). Kini 15 tabel (13 bernomor, 2 di lampiran) dan 23 gambar. Teks Tab 9 dicocokkan dengan catatan penulisan: 1.053 baris, tidak ada selisih.
+
+- Arsiran minggu di Tabel 1.1 dibuat per bulan penuh karena rencana yang ada hanya sampai tingkat bulan.
+- Suntingan manual di Docs yang bukan dari proses ini ("Lembar wawancara KaLab", tanpa "beserta panduan validasinya", Tabel 2.1) dipertahankan; 2.1.1 dan Lampiran 1 masih menyebut "panduan validasi".
+- Belum ada di Docs karena tidak bisa lewat API: nomor halaman (romawi dan angka) dan daftar isi otomatis.
+
+**Pemulihan isi dan pemisahan tab (24 November 2026, sesudah penyamaan format):** Herrens khawatir esensi hilang karena naskah beberapa kali diringkas. Versi sebelum diringkas dibandingkan dengan versi Tab 9, lalu yang terpotong dipulihkan: latar belakang (penelitian terdahulu per penelitian, kutipan KaLab, rincian temuan), batasan masalah, Tabel 2.2 (kesenjangan), Tabel 2.5 (lapis Inti dan Pelengkap), Tabel 2.8 (tujuan dan hasil), serta Tabel 2.9 (bunyi lengkap AB-PRK). Ditambah: keterlacakan *use case* ke *method* (2.3.4.6), nama kelas *view* (2.3.5), dan Tabel 2.11 berpola skenario berhasil/gagal seperti proposal Febriyan yang menguji semua AB-PRK kecuali AB-PRK-22 dan 32–34 (diuji di 2.4.2). Pemeriksaan akhir: tidak ada kode AB/UC/KF/KNF atau sitasi dari versi sebelum diringkas yang hilang. Yang sengaja tetap tidak dipakai karena tidak ada di proposal Febriyan: *expanded use case* dan *conceptual model*.
+
+- Tab baru: "DAFTAR PUSTAKA" (`t.5tto5e6iwszb`, 19 entri) dan "Lampiran" (`t.kp7equg1mj4o`). Isinya dicocokkan persis dengan sumber sebelum salinan di Tab 9 dihapus.
+- Lampiran 1 kini transkrip lengkap (10 pertanyaan umum dan P1–P19), disalin apa adanya dari `docs/Wawancara_FIKLAB_Compliance_draft_terisi.xlsx` tanpa nama narasumber; status persetujuan KaLab tetap OD-01.
+- Suntingan manual yang dipertahankan: isi Tabel 1.1 (Gantt seperti proposal Febriyan; hanya huruf dan jaraknya dirapikan) dan teks "Lembar wawancara KaLab x" di Tabel 2.1.
+- Dokumen Google Docs Febriyan hanya dibaca (tidak ada akses tulis).
+
+**Penyelarasan susunan dengan proposal Febriyan (24 November 2026, siang):** Tab 9 disusun ulang mengikuti urutan subbab, tabel, dan diagram proposal Febriyan; hasilnya 16 tabel (termasuk Tabel 1.1) dan 26 gambar, 47 halaman. Nomor gambar dan tabel pada bagian 1–7 dokumen ini memakai penomoran lama; penomoran yang berlaku ada di [penyelarasan-febriyan-praktikum.md](../penulisan-skripsi/draft/penyelarasan-febriyan-praktikum.md). Status VK, VL, VP, VG, dan VD tidak berubah. Huruf "x" setelah "Lembar wawancara KaLab" di Tabel 2.1 dihapus 25 November 2026.

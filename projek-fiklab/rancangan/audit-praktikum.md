@@ -278,3 +278,44 @@ Rancangan Langkah 0–10 lengkap dan saling terlacak. Setiap kriteria instrumen 
 Domain aset baru di kontrak Core sudah dicocokkan (G.2): Bahan sesuai, Alat dibaca sebagai Pelengkap tanpa menambah tabel atau dependensi.
 
 Status belum READY karena: (1) tiga penyesuaian kontrak Core dan dua penyesuaian kontrak SDM masih harus dilakukan pemiliknya (I.1, I.2); (2) master Bahan Core belum disetujui kelompok (I.3); (3) wawancara KaLab belum dilakukan, sehingga beberapa aktor dan wewenang masih **[ASUMSI]** (I.4); (4) cakupan dan dua aturan skor belum dikonfirmasi pembimbing (I.5). Untuk sementara semuanya dijalankan dengan asumsi di I.7. Tidak satu pun yang menghalangi penulisan proposal. Butir (1) dan (3) perlu selesai sebelum kode `labfik_core` ditulis.
+
+---
+
+## L. Pemeriksaan ulang 24 November 2026 (sebelum naskah final)
+
+**Snapshot (tanpa *pull*, *checkout*, atau perubahan branch lain):** `herrens-skripsi` `adf62b2`, `origin/main` `108accd`, `origin/febriyan-skripsi` `99d29a8`, `origin/zahir-skripsi` `ec80ce9`.
+
+| Hal | Temuan | Tindakan |
+|---|---|---|
+| Kontrak Core (`kontrak-core.md`, `model-core.drawio`) | Identik dengan `main`; perubahan `main` sejak `36659ea` hanya CLAUDE.md, gaya diagram bersama, dan berkas wawancara | Tidak ada |
+| Tata Kelola (`99d29a8`) | DCD menambah kelas view, agregasi, dan mixin pencatat mewarisi `mail.thread`; tidak ada perubahan pada `approval.mixin`, `evidence.mixin`, atau `criteria.mixin` yang dipakai Praktikum. Brief mencatat bimbingan 19 Nov 2026 (wireframe; kanban, pivot, tree, Gantt) dan metode Water-Scrum-Fall | Naskah memuat 2.3.7 Desain Antarmuka dan kelas view; Gantt diganti kalender (tidak ada di Community); metode diselaraskan (OD-07) |
+| SDM (`ec80ce9`) | `kontrak-core-sdm.md` versi 3 sudah memakai `labfik.sesi.state` tiga nilai dan arah `labfik_praktikum → labfik_sdm` wajib; DCD SDM memakai `approval.mixin` dan `evidence.mixin` Core; penyebut PKG-04 = sesi `terlaksana` | Konflik I.2 lama selesai di pihak Zahir. Tetap sampaikan bahwa sesi menjadi `terlaksana` saat jurnal **diverifikasi** (OD-08) |
+| Lembar wawancara | Versi `febriyan-skripsi` sama isinya dengan versi Herrens/`main` (beda spasi, NIM dihapus, nama narasumber ditambah) | Rekonsiliasi R1–R15 tetap berlaku |
+| Gambar di tab `proposal` lama | Enam gambar masih versi 18 Nov (act2, act4, act5, sm2, sm3, uc1) dan DCD tanpa kelas view | Semua diagram diekspor ulang sebagai `-v3` dan dipakai di Tab 9 |
+| Naskah lama | Menyebut "Google Form digantikan" (bertentangan dengan batasan rekap honor dan OD-06); merujuk lampiran yang tidak ada; kalimat pembuka mirip naskah Febriyan (risiko kemiripan, batas 25% pedoman) | Diperbaiki di Tab 9: Google Form tetap untuk honor, lampiran 1–3 dibuat, kalimat yang mirip ditulis ulang |
+| Daftar pustaka Febriyan | Nama penulis Setyoko et al. (2024) salah tulis | Disampaikan lewat OD (tidak mengubah branch Febriyan) |
+
+Rancangan (proses bisnis, *use case*, CM, DCD) tidak berubah pada pemeriksaan ini: A3, S1, DCD-4, dan screenshot jurnal sudah sesuai R2 (verifikasi jurnal oleh dosen kelas), dan tidak ditemukan konflik baru yang menuntut perubahan diagram.
+
+---
+
+## M. Penyelarasan dengan proposal Febriyan (24 November 2026)
+
+**Snapshot (hanya dibaca):** `origin/main` `108accd`, `origin/febriyan-skripsi` `99d29a8`, `origin/zahir-skripsi` `ec80ce9`; ketiganya sama dengan bagian L.
+
+| Hal | Temuan | Tindakan |
+|---|---|---|
+| Dependensi addon | `labfik_core` → `hr`, `mail`; `labfik_sdm` → `labfik_core`; `labfik_praktikum` → `labfik_core`, `labfik_sdm`, `survey` (kontrak Core I-7) | Digambar di `package-praktikum.drawio` (Gambar 2.1) |
+| Status sesi, pengajuan, jurnal, survei | Sama di naskah, DCD, dan kontrak Core | Tidak ada |
+| Kriteria → KF | Tabel 2.7 naskah disusun dari kolom kriteria `kebutuhan-praktikum.md`; pada PKG-18, KF-PRK-29 tidak dicantumkan karena hanya pemantauan | Tidak ada perubahan KF |
+| Analisis PKG-18 C1 | Masih menulis jurnal *terkirim*, padahal sejak 20 November 2026 sesi terlaksana bila jurnal *diverifikasi* | `analisis-data-proses-18.md` C1 diperbarui |
+| Label diagram | Di S1 label "verifikasi jurnal" terpotong label lain; di S2, A1–A4 beberapa label menutupi panah; di A5 label ⧗ menulis "dianalisis" dan melewati lajur | `activity_state.py` dan `activity-state-praktikum.drawio` diperbaiki (tata letak dan satu kata; alur, transisi, dan guard tetap), `validate.py` OK, dirender ulang |
+| Label use case dan DCD (25 Nov 2026) | UC-1 garis menindih nama paket; DCD-2 garis «view» menumpuk pewarisan dan label `sesi_pengganti_id` menimpa kotak; DCD-3, 4, 5 label menimpa kotak atau garis | Tata letak di `use_case.py`, `design_class.py`, `tambah_kelas_view.py` diperbaiki; isi kelas, atribut, method, dan relasi tetap |
+| Diagram baru | `package-praktikum.drawio`, `metode-praktikum.drawio` (`tools/drawio/praktikum/package_metode.py`) | `validate.py` OK; dirender dan diperiksa |
+| Wawancara KaLab | Pernyataan "gangguan teknis" di Bab 1 diubah menjadi kendala yang *disebut* KaLab dan masih perlu divalidasi | Naskah saja |
+
+Tidak ada konflik baru antar-branch. Konflik yang tetap butuh keputusan kelompok: nama proyek (VG-05), penempatan master di Core (VG-01, OD-08), dan metode pengembangan (OD-07). Rincian pemetaan ada di [penyelarasan-febriyan-praktikum.md](../penulisan-skripsi/draft/penyelarasan-febriyan-praktikum.md).
+
+## Audit 25 November 2026 (logika dan screenshot)
+
+Pemeriksaan sebelumnya menilai format dan keterlacakan, belum isi screenshot terhadap aturan. Temuan dan perbaikannya dicatat di [penyelarasan-febriyan-praktikum.md](../penulisan-skripsi/draft/penyelarasan-febriyan-praktikum.md) bagian 6 dan [design-class-praktikum.md](design-class-praktikum.md) bagian 8. Aturan kini dapat diperiksa ulang dengan [cek_logika.py](../tools/praktikum/cek_logika.py) setiap kali ada perubahan.
