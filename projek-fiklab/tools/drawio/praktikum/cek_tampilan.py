@@ -66,7 +66,7 @@ def main(path):
             nx, ny = style_val(st, "entryX"), style_val(st, "entryY")
             p0 = (S[0] + S[2] * (ex if ex is not None else 0.5), S[1] + S[3] * (ey if ey is not None else 0.5))
             p1 = (T[0] + T[2] * (nx if nx is not None else 0.5), T[1] + T[3] * (ny if ny is not None else 0.5))
-            pts = [(float(m.getAttribute("x")), float(m.getAttribute("y"))) for m in c.getElementsByTagName("mxPoint")]
+            pts = [(float(m.getAttribute("x")), float(m.getAttribute("y"))) for m in c.getElementsByTagName("mxPoint") if m.getAttribute("as") != "offset"]
             ortho = "orthogonalEdgeStyle" in st
             variants = []
             if pts or not ortho:

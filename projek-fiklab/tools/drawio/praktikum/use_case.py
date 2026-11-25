@@ -12,7 +12,7 @@ def esc(s): return escape(s, {'"': "&quot;"})
 FONT = "fontFamily=Times New Roman;"
 BOUND = "rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;spacingTop=8;fillColor=#FFFFFF;strokeColor=#000000;" + FONT
 PKG = ("shape=folder;tabWidth=270;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;"
-       "spacingLeft=8;spacingTop=2;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;" + FONT)
+       "spacingLeft=8;spacingTop=-5;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;" + FONT)
 ELL = "ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" + FONT
 ACT = "shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" + FONT
 ACT_ABS = ACT + "fontStyle=2;"   # aktor abstrak: nama miring (notasi UML)
@@ -100,23 +100,24 @@ p = Page(1, "UC TO-BE (1-3) - Jadwal, Modul, dan Pemakaian Lab")
 judul = "Use case TO-BE 1/3 · Jadwal, Modul, dan Pemakaian Lab (PKG-15)"
 p.v("sys", SYS, BOUND, 380, 60, 880, 740)
 p.pkg("p1", "Jadwal (PKG-15)", 410, 100, 380, [1, 2, 3, 4, 10], 470)
-p.pkg("p2", "Pemakaian Lab (PKG-15)", 410, 520, 380, [7, 8, 9], 470)
+p.pkg("p2", "Pemakaian Lab (PKG-15)", 410, 520, 380, [8, 7, 9], 470)
 p.pkg("p3", "Modul (PKG-15, dipakai 16, 17, 19)", 850, 100, 380, [5, 6], 910)
 _n.append("<b>Pengesahan jadwal</b> memakai use case milik <b>Tata Kelola</b>, tidak dibuat ulang: "
     "<i>Ajukan Dokumen</i> (UC-01), <i>Terbitkan Dokumen Resmi</i> (UC-02), <i>Unggah Dokumen Bertanda Tangan</i> (UC-03), "
     "<i>Kembalikan Dokumen</i> (UC-04), <i>Sahkan Dokumen</i> (UC-05), dan <i>Cabut Dokumen</i> (UC-06) oleh KaLab, "
     "lewat <code>labfik.approval.mixin</code>. UC-PRK-04 menyiapkan dokumennya.")
-p.actor("lab", "Laboran", 150, 180)
-p.actor("kal", "KaLab", 150, 420)
-p.actor("dos", "Dosen", 1330, 130)
-p.actor("ptg", "Petugas Praktikum", 1330, 520, "a")
-p.links({"lab": [1, 2, 3, 4, 7, 10], "kal": [8, 10], "dos": [5], "ptg": [6, 9, 10]})
+p.actor("lab", "Laboran", 150, 238)
+p.actor("kal", "KaLab", 150, 483)
+p.actor("la2", "Laboran", 150, 623)
+p.actor("dos", "Dosen", 1330, 133)
+p.actor("ptg", "Petugas Praktikum", 1330, 440, "a")
+p.links({"lab": [1, 2, 3, 4], "la2": [7], "kal": [8, 10], "dos": [5], "ptg": [6, 9, 10]})
 _n.append("<b>Cara baca</b><br>• <i>Petugas Praktikum</i> = asisten, dosen, atau laboran yang bertugas di sesi (hierarki di halaman 2/3).<br>"
     "• UC-PRK-03: berkas jadwal dari tim jadwal fakultas (pola mingguan per kelas); sistem membangkitkan 16 sesi per kelas, "
     "memeriksa bentrok dan kapasitas <b>[ASUMSI: impor berkas, tanpa API]</b>.<br>"
     "• UC-PRK-10: jadwal terpadu (sesi + pemakaian disetujui) dan rekaman konflik.<br>"
     "• UC-PRK-07: pengguna lab tidak punya akun; laboran mencatat permintaannya. UC-PRK-09: menarik pengajuan sebelum diputuskan "
-    "(laboran turunan Petugas Praktikum).")
+    "(laboran turunan Petugas Praktikum). Laboran digambar dua kali hanya agar garis tidak menyilang nama paket.")
 _n.append("<b>Bukan aktor</b>: pengguna lab di luar praktikum (tanpa akun; dicatat laboran), tim jadwal fakultas (berkasnya diimpor laboran), Dekan, penilai monev (menerima PDF), pihak eksternal. "
     + SRC)
 notes.append((judul, _n)); pages.append(p)
@@ -125,23 +126,24 @@ notes.append((judul, _n)); pages.append(p)
 _n = []
 p = Page(2, "UC TO-BE (2-3) - Pelaksanaan Sesi")
 judul = "Use case TO-BE 2/3 · Kesiapan (PKG-16, 17) dan Pelaksanaan Sesi (PKG-18), dengan hierarki aktor"
-p.v("sys", SYS, BOUND, 380, 60, 880, 560)
+p.v("sys", SYS, BOUND, 380, 60, 880, 460)
 p.pkg("p1", "Pelaksanaan Sesi (PKG-18)", 410, 100, 380, [13, 29, 14, 15, 16], 470)
 p.pkg("p2", "Kesiapan Alat, Software, Bahan (PKG-16, 17)", 850, 300, 380, [11, 12], 910)
-p.actor("kal", "KaLab", 150, 340)
-p.actor("ds1", "Dosen", 150, 150)
-p.actor("ptg", "Petugas Praktikum", 1330, 140, "a")
-p.actor("lab", "Laboran", 1330, 310)
-p.actor("dos", "Dosen", 1330, 420)
+p.actor("kal", "KaLab", 150, 378)
+p.actor("ds1", "Dosen", 150, 203)
+p.actor("ptg", "Petugas Praktikum", 1330, 203, "a")
+p.actor("lab", "Laboran", 1330, 318)
+p.actor("dos", "Dosen", 1330, 418)
 p.links({"kal": [15, 16], "ds1": [29], "ptg": [13, 14], "lab": [11], "dos": [12]})
 # hierarki aktor digambar terpisah agar panah generalisasi tidak menyilang garis asosiasi
-p.v("hbox", "<b>Hierarki aktor</b> (§4.2): turunan mewarisi use case <i>Petugas Praktikum</i>", FRAME, 1290, 520, 330, 300)
-p.actor("ptg2", "Petugas Praktikum", 1440, 580, "as")
-p.actor("asi2", "Asisten", 1320, 720)
-p.actor("dos2", "Dosen", 1440, 720)
-p.actor("lab2", "Laboran", 1560, 720)
-for c, ex in (("asi2", 0.1), ("dos2", 0.5), ("lab2", 0.9)):
-    p.e(f"g-{c}-ptg2", c, "ptg2", GEN + f"exitX=0.5;exitY=0;entryX={ex};entryY=1;")
+p.v("hbox", "<b>Hierarki aktor</b>: turunan mewarisi use case <i>Petugas Praktikum</i>", FRAME, 600, 545, 440, 235)
+p.actor("ptg2", "Petugas Praktikum", 805, 580, "as")
+p.actor("asi2", "Asisten", 660, 690)
+p.actor("dos2", "Dosen", 805, 690)
+p.actor("lab2", "Laboran", 950, 690)
+# generalisasi bentuk pohon: tiga turunan bertemu di satu segitiga
+for c in ("asi2", "dos2", "lab2"):
+    p.e(f"g-{c}-ptg2", c, "ptg2", GEN + "edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;")
 _n.append("<b>Cara baca</b><br>• UC-PRK-13 dalam satu sesi kerja: isi jurnal, presensi petugas (merujuk <code>hr.employee</code>), "
     "<i>log book</i>, lalu kirim; sistem memvalidasi dan menandai petugas yang tidak sesuai penugasan SDM.<br>"
     "• UC-PRK-29: dosen kelas memverifikasi jurnal (Sesi menjadi <i>terlaksana</i>) atau mengembalikannya dengan alasan (wawancara KaLab P11). "
@@ -161,11 +163,11 @@ p.v("sys", SYS, BOUND, 380, 60, 880, 620)
 p.pkg("p1", "Penilaian Individual (PKG-19)", 410, 100, 380, [17], 470)
 p.pkg("p2", "Status Monev", 410, 280, 380, [26, 27, 28], 470)
 p.pkg("p3", "Kepuasan Pengguna (PKG-20)", 850, 100, 380, [19, 20, 21, 23, 24, 25, 22], 910)
-p.actor("dos", "Dosen", 150, 110)
-p.actor("lab", "Laboran", 150, 230)
-p.actor("kal", "KaLab", 150, 420)
-p.actor("ka2", "KaLab", 1330, 220)
-p.actor("res", "Responden<br>(praktikan, dosen, asisten,<br>pengguna ruang)", 1330, 555)
+p.actor("dos", "Dosen", 150, 83)
+p.actor("lab", "Laboran", 150, 183)
+p.actor("kal", "KaLab", 150, 383)
+p.actor("ka2", "KaLab", 1330, 308)
+p.actor("res", "Responden<br>(praktikan, dosen, asisten,<br>pengguna ruang)", 1330, 553)
 p.links({"dos": [17], "lab": [17], "kal": [26, 27, 28], "ka2": [19, 20, 21, 23, 24, 25], "res": [22]})
 _n.append("• KaLab digambar dua kali hanya agar garis tidak menyilang")
 _n.append("<b>Cara baca</b><br>• UC-PRK-17: tautan penilaian LeADS per kelas (Inti) dan rekap kelengkapan per kelas tanpa data per praktikan (Pelengkap). "

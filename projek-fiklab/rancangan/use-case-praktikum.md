@@ -57,7 +57,7 @@ Kolom **Lapis**: W = Inti, O = Pelengkap. Lapis hanya dicatat di tabel ini; diag
 | UC-PRK-02 | Kelola Kelas | «CRUDL» | Laboran | KF (master Core, §3.4) | 01 | W |
 | UC-PRK-03 | Impor Jadwal Kelas | — | Laboran | A1 *Impor jadwal kelas* (+ «service» bangkitkan sesi, periksa bentrok, periksa kapasitas); S1 *bangkitkan*, *hapus* | 02, 03, 04, 05 | W |
 | UC-PRK-04 | Susun Penetapan Jadwal | — | Laboran | A1 *Susun penetapan jadwal* | 06 | W |
-| UC-PRK-10 | Lihat Laporan Jadwal | «report» | Laboran, KaLab, Petugas Praktikum | KF | 10, 11 | W |
+| UC-PRK-10 | Lihat Laporan Jadwal | «report» | KaLab, Petugas Praktikum (termasuk Laboran) | KF | 10, 11 | W |
 | (Tata Kelola) UC-01, 02, 03, 05 | Ajukan / Terbitkan Dokumen Resmi / Unggah Dokumen Bertanda Tangan / Sahkan Dokumen | — | Laboran, KaLab | A1 «call behavior» *Sahkan dokumen* | 06, 07 | W |
 | (Tata Kelola) UC-04, 06 | Kembalikan Dokumen / Cabut Dokumen | — | KaLab | S1 Tata Kelola *kembalikan*, *cabut* (berlaku untuk semua dokumen `approval.mixin`) | 06, 45 | W |
 | **Paket Modul (PKG-15, dipakai 16, 17, 19)** (halaman 1/3) | | | | | | |
@@ -74,7 +74,7 @@ Kolom **Lapis**: W = Inti, O = Pelengkap. Lapis hanya dicatat di tabel ini; diag
 | UC-PRK-13 | Kirim Jurnal Sesi | — | Petugas Praktikum | A3 *Isi jurnal*, *Catat presensi*, *Catat log book*, *Kirim*, *Perbaiki* (+ «service» validasi; ubah status bila pengisi dosen kelas) | 22, 23, 24, 25, 30, 51 | W |
 | UC-PRK-29 | Verifikasi Jurnal Sesi | — | Dosen | A3 *Periksa jurnal sesi*, *Kembalikan jurnal sesi* (+ «service» ubah status sesi); S1 *verifikasi jurnal* (ditambahkan 20 Nov 2026, wawancara P11) | 26, 53, 54 | W |
 | UC-PRK-14 | Ajukan Perubahan Sesi | — | Petugas Praktikum | A4 *Ajukan perubahan sesi*; A3 «call» A4; S2 *ajukan* | 27, 49 | W |
-| UC-PRK-15 | Putuskan Perubahan Sesi | — | KaLab | A4 *Tinjau*, *Setujui/Tolak*, *Tentukan waktu pengganti lain* (+ «service» periksa bentrok, bangkitkan pengganti, ubah status asal); S1 *perubahan disetujui*, *bangkitkan pengganti*; S2 *setujui*, *tolak* | 04, 26, 28, 49 | W |
+| UC-PRK-15 | Putuskan Perubahan Sesi | — | KaLab | A4 *Tinjau*, *Setujui/Tolak*, *Tentukan waktu pengganti lain* (+ «service» periksa bentrok, bangkitkan pengganti, perbarui sesi asal); S1 *perubahan disetujui*, *bangkitkan pengganti*; S2 *setujui*, *tolak* | 04, 26, 28, 49 | W |
 | UC-PRK-16 | Lihat Laporan Pelaksanaan | «report» | KaLab | KF | 21, 29 | O |
 | **Paket Penilaian Individual (PKG-19)** (halaman 3/3) | | | | | | |
 | UC-PRK-17 | Catat Penilaian Kelas | — | Dosen, Laboran | KF (satu aktor, tidak digambar di activity, §3.4); rekap kelengkapan per kelas sebagai varian Pelengkap | 31, 55 | W |

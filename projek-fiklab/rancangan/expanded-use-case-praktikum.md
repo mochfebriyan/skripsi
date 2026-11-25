@@ -33,11 +33,11 @@ Kode AB-PRK dipakai oleh eksepsi di bagian 3–5. **Lapis**: W = Inti, O = Pelen
 
 | AB | Aturan | Sumber | UC | Lapis |
 |---|---|---|---|---|
-| AB-PRK-01 | **Tidak boleh bentrok:** dua Sesi berstatus `terjadwal` bermoda **luring**, atau Sesi seperti itu dan pemakaian lab berstatus Disetujui, tidak boleh memakai ruang yang sama pada waktu yang tumpang tindih. Sesi daring tidak memakai ruang (diperjelas saat audit 16 Nov 2026) | PKG-15 C2; KF-PRK-04 | UC-PRK-03, 07, 08, 15 | W |
+| AB-PRK-01 | **Tidak boleh bentrok:** Sesi **luring** yang tidak `batal` dan pemakaian lab berstatus Disetujui tidak boleh memakai ruang yang sama pada waktu yang tumpang tindih, baik antarsesi, antarpemakaian, maupun antara keduanya (diperjelas 25 Nov 2026). Sesi daring tidak memakai ruang (diperjelas saat audit 16 Nov 2026) | PKG-15 C2; KF-PRK-04 | UC-PRK-03, 07, 08, 15 | W |
 | AB-PRK-02 | **Satu Sesi asli per (kelas, pertemuan ke-).** Setiap kelas dibangkitkan 16 pertemuan dari pola mingguan; pertemuan 8 berjenis UTS, 16 berjenis UAS, sisanya praktikum | Kontrak Core C-9; keterangan Herrens 14 Nov 2026 | UC-PRK-03 | W |
 | AB-PRK-03 | **Kapasitas:** bila jumlah mahasiswa kelas > kapasitas ruang, sistem memperingatkan; Sesi tetap tersimpan tetapi tidak memenuhi C3. Peringatan yang sama berlaku bila **jumlah peserta** pemakaian lab > kapasitas ruang (wawancara P3; hanya peringatan) | PKG-15 C3; KF-PRK-05, 08 | UC-PRK-03, 07, 26 | W |
-| AB-PRK-04 | **Impor jadwal** suatu periode (termasuk kelas baru) hanya dapat dilakukan selama periode itu **tidak** punya Penetapan Jadwal berstatus Diajukan atau Disahkan; Sesi kelas yang sudah punya jurnal tidak diganti. Di luar itu, perubahan hanya lewat Perubahan Sesi. Dengan begitu setiap Sesi asli yang terbaca terpublikasi pasti tercantum di jadwal yang ditandatangani (diperketat saat audit 16 Nov 2026) | Kontrak Core C-9 (aturan pakai bersama); S1 *hapus*; PKG-15 C1; AB-01 Tata Kelola (isi dokumen hanya berubah saat Draf) | UC-PRK-03 | W |
-| AB-PRK-05 | **Satu Penetapan Jadwal aktif per periode:** paling banyak satu yang berstatus Draf, Diajukan, atau Disahkan; yang Dicabut tidak dihitung, sehingga jadwal yang dicabut dapat disusun ulang (diperjelas saat audit 16 Nov 2026). Dapat diajukan hanya bila setiap kelas periode itu punya Sesi. Pengesahan memakai wewenang (`mengesahkan`, `jadwal_praktikum`) dan berkas bertanda tangan (AB-04, AB-05 Tata Kelola) | PKG-15 C1; kontrak Core I-4; KF-PRK-45 | UC-PRK-04 + UC-01–06 Tata Kelola | W |
+| AB-PRK-04 | **Impor jadwal** suatu periode (termasuk kelas baru) hanya dapat dilakukan selama periode itu **tidak** punya Penetapan Jadwal berstatus Diajukan atau Disahkan; Sesi yang sudah **dirujuk** jurnal, pemeriksaan kesiapan, atau perubahan sesi (termasuk sebagai pengganti) tidak diganti maupun digandakan (25 Nov 2026). Di luar itu, perubahan hanya lewat Perubahan Sesi. Dengan begitu setiap Sesi asli yang terbaca terpublikasi pasti tercantum di jadwal yang ditandatangani (diperketat saat audit 16 Nov 2026) | Kontrak Core C-9 (aturan pakai bersama); S1 *hapus*; PKG-15 C1; AB-01 Tata Kelola (isi dokumen hanya berubah saat Draf) | UC-PRK-03 | W |
+| AB-PRK-05 | **Satu Penetapan Jadwal aktif per periode:** paling banyak satu yang berstatus Draf, Diajukan, atau Disahkan; yang Dicabut tidak dihitung, sehingga jadwal yang dicabut dapat disusun ulang (diperjelas saat audit 16 Nov 2026). Dapat diajukan hanya bila setiap kelas periode itu punya Sesi, **jumlah mahasiswa**, dan **dosen kelas** (25 Nov 2026: tanpa dosen kelas jurnal tidak bisa diverifikasi). Pengesahan memakai wewenang (`mengesahkan`, `jadwal_praktikum`) dan berkas bertanda tangan (AB-04, AB-05 Tata Kelola) | PKG-15 C1; kontrak Core I-4; KF-PRK-45 | UC-PRK-04 + UC-01–06 Tata Kelola | W |
 | AB-PRK-06 | `is_terpublikasi` Sesi = Penetapan Jadwal periodenya berstatus Disahkan; **tanggal publikasi** = tanggal sah. Bila jadwal dicabut, Sesi terbaca belum terpublikasi | PKG-15 C1, bukti 4; KF-PRK-06, 45 | (hitung) | W |
 
 ### 2.2 Versi Modul (PKG-15, dipakai 16, 17, 19)
@@ -54,15 +54,15 @@ Kode AB-PRK dipakai oleh eksepsi di bagian 3–5. **Lapis**: W = Inti, O = Pelen
 |---|---|---|---|---|
 | AB-PRK-10 | Pengajuan diputuskan oleh pemegang wewenang (`mengesahkan`, `pemakaian_lab` / `perubahan_sesi`), yaitu **KaLab**. Penolakan wajib disertai **alasan** | Keputusan 14 Nov 2026; kontrak Core I-4; S2 | UC-PRK-08, 15 | W |
 | AB-PRK-11 | Pengajuan hanya dapat **ditarik** oleh pengaju (atau laboran yang mencatatnya) selama berstatus Diajukan | S2 *tarik kembali*; KF-PRK-47 | UC-PRK-09 | O |
-| AB-PRK-12 | **Perubahan Sesi** hanya untuk Sesi `terjadwal`. Jenis: pindah jadwal atau ruang (wajib usulan tanggal, jam, ruang pengganti), daring, batal. Pengganti dibangkitkan dengan `sesi_asal_id` dan harus memenuhi AB-PRK-01 | PKG-18 bukti 6–7; S1 | UC-PRK-14, 15 | W |
+| AB-PRK-12 | **Perubahan Sesi** hanya untuk Sesi `terjadwal` yang **belum memiliki jurnal**, diperiksa saat diajukan dan saat diputuskan (25 Nov 2026). Jenis: pindah jadwal atau ruang (wajib usulan tanggal, jam, ruang pengganti), daring, batal. Pengganti dibangkitkan dengan `sesi_asal_id` dan harus memenuhi AB-PRK-01 | PKG-18 bukti 6–7; S1 | UC-PRK-14, 15 | W |
 
 ### 2.4 Kesiapan (PKG-16, 17)
 
 | AB | Aturan | Sumber | UC | Lapis |
 |---|---|---|---|---|
-| AB-PRK-13 | **Satu Pemeriksaan Kesiapan per Sesi**, untuk Sesi yang terpublikasi. Pemeriksaan yang waktu periksanya ≥ jam mulai Sesi tetap tersimpan tetapi tidak memenuhi S1 | PKG-16 S1 | UC-PRK-11 | W |
-| AB-PRK-14 | Butir *software* dan bahan dibentuk dari **Versi Modul berlaku** pada tanggal Sesi; butir kategori tetap (PC, jaringan, listrik, proyektor) selalu ada. *Software* berbayar wajib bertanda **lisensi sah** agar butirnya berhasil baik. Data master Alat (Core C-10) di ruang Sesi **hanya dibaca** lewat `check_ketersediaan_sesi()`: menjadi peringatan dan isian awal, bukan hasil butir; hasil tetap ditetapkan laboran, dan Praktikum tidak mengubah status alat (kontrak Core I-13). Bagian Alat ini lapis Pelengkap (KF-PRK-52) | PKG-16 S2–S3; PKG-17 B1 | UC-PRK-11 | W (bagian Alat: O) |
-| AB-PRK-15 | Keputusan **siap** hanya bila tidak ada butir *bermasalah*; butir yang sudah diperbaiki sebelum sesi menghasilkan *siap setelah perbaikan*; selain itu keputusan **tunda** | PKG-16 S4 | UC-PRK-11 | W |
+| AB-PRK-13 | **Satu Pemeriksaan Kesiapan per Sesi luring**, untuk Sesi yang terpublikasi; sesi daring tidak memakai ruang lab sehingga tidak diperiksa (25 Nov 2026, OD-16). Pemeriksaan yang waktu periksanya ≥ jam mulai Sesi tetap tersimpan tetapi tidak memenuhi S1. Bila penundaan ditolak KaLab, pemeriksaan yang sama diperbarui | PKG-16 S1 | UC-PRK-11 | W |
+| AB-PRK-14 | Butir *software* dan bahan dibentuk dari **Versi Modul berlaku** pada tanggal Sesi; butir bahan hanya dari bahan yang tercantum untuk **pertemuan ke-** Sesi itu (25 Nov 2026); butir kategori tetap (PC, jaringan, listrik, proyektor) selalu ada. *Software* berbayar wajib bertanda **lisensi sah** agar butirnya berhasil baik. Data master Alat (Core C-10) di ruang Sesi **hanya dibaca** lewat `check_ketersediaan_sesi()`: menjadi peringatan dan isian awal, bukan hasil butir; hasil tetap ditetapkan laboran, dan Praktikum tidak mengubah status alat (kontrak Core I-13). Bagian Alat ini lapis Pelengkap (KF-PRK-52) | PKG-16 S2–S3; PKG-17 B1 | UC-PRK-11 | W (bagian Alat: O) |
+| AB-PRK-15 | Keputusan **siap** hanya bila tidak ada butir *bermasalah*; butir yang sudah diperbaiki sebelum sesi menghasilkan *siap setelah perbaikan*; selain itu keputusan **tunda**. Selama substitusi bahan menunggu persetujuan, keputusan siap belum dapat ditetapkan (pemeriksaan tersimpan tanpa keputusan) | PKG-16 S4 | UC-PRK-11 | W |
 | AB-PRK-16 | **Substitusi bahan** wajib mencatat bahan pengganti dan alasan, dan baru sah setelah **disetujui dosen kelas** Sesi itu | PKG-17 B3 | UC-PRK-11, 12 | W |
 
 ### 2.5 Pelaksanaan Sesi (PKG-18)
@@ -71,11 +71,11 @@ Kode AB-PRK dipakai oleh eksepsi di bagian 3–5. **Lapis**: W = Inti, O = Pelen
 |---|---|---|---|---|
 | AB-PRK-17 | Jurnal hanya untuk Sesi `terjadwal` yang **terpublikasi** dan tanggalnya ≤ hari ini. **Satu jurnal per Sesi**; jurnal yang dikembalikan diperbaiki, bukan dibuat baru | PKG-18 C1; S1; studi dokumen A17 (laporan ganda) | UC-PRK-13 | W |
 | AB-PRK-18 | Jam selesai aktual **>** jam mulai aktual | PKG-18 C3; studi dokumen A17 (durasi tidak valid) | UC-PRK-13 | W |
-| AB-PRK-19 | Jurnal hanya dapat dikirim bila ada **presensi dosen dan laboran**, **jumlah praktikan hadir**, **Versi Modul** yang dipakai, dan minimal **satu entri *log book***. Presensi asisten wajib bila Sesi berasisten | PKG-18 C4–C5 | UC-PRK-13 | W |
+| AB-PRK-19 | Jurnal hanya dapat dikirim bila ada **presensi dosen**, **presensi laboran** untuk sesi luring (25 Nov 2026, OD-16), **jumlah praktikan hadir**, **topik**, **Versi Modul** yang dipakai, dan minimal **satu entri *log book***. Presensi asisten wajib bila Sesi berasisten | PKG-18 C4–C5 | UC-PRK-13 | W |
 | AB-PRK-20 | Presensi petugas merujuk `hr.employee`. Petugas hadir yang tidak ada di penugasan SDM, atau ditugaskan tetapi tidak hadir, hanya **ditandai** (tidak menolak jurnal) | Kontrak Core I-7, I-8; KF-PRK-51 | UC-PRK-13 | O |
 | AB-PRK-21 | Jurnal **terlambat** bila dikirim lebih dari batas hari (pengaturan) setelah tanggal Sesi; hanya penanda | ISO 7.5.1; KF-PRK-30 | UC-PRK-13 | O |
 | AB-PRK-35 | **Verifikasi jurnal** (wawancara P11, P13): jurnal Terkirim diverifikasi atau dikembalikan oleh **dosen kelas** Sesi itu. Pengembalian wajib **alasan**; jurnal kembali ke Draf, tidak dihapus, dan riwayatnya tercatat. Bila pengisi jurnal adalah dosen kelas itu sendiri, jurnal langsung Diverifikasi saat dikirim. Sesi menjadi `terlaksana` hanya saat jurnal Diverifikasi | Wawancara P11, P13, P19; S1; studi dokumen A17 | UC-PRK-13, 29 | W |
-| AB-PRK-22 | **Memenuhi PKG-18:** durasi aktual ≥ ambang (pengaturan) × durasi rencana; sesi daring hanya sah bila pengaturan mengizinkan; Sesi `batal` dengan pengganti dihitung memenuhi bila pengganti terlaksana sebelum **tanggal selesai periode** | PKG-18 C2–C3, catatan sesi tertunda | UC-PRK-26 | W |
+| AB-PRK-22 | **Memenuhi PKG-18:** durasi aktual ≥ ambang (pengaturan) × durasi rencana; sesi daring hanya sah bila pengaturan mengizinkan; Sesi `batal` dengan pengganti **dinilai dari penggantinya** (C1–C5), yang harus terlaksana sebelum **tanggal selesai periode** | PKG-18 C2–C3, catatan sesi tertunda | UC-PRK-26 | W |
 
 ### 2.6 Penilaian Individual (PKG-19)
 
@@ -92,18 +92,18 @@ Kode AB-PRK dipakai oleh eksepsi di bagian 3–5. **Lapis**: W = Inti, O = Pelen
 |---|---|---|---|---|
 | AB-PRK-26 | Survei hanya dapat **ditetapkan** bila: keenam aspek (alat, bahan, layanan, keselamatan, akses, pengalaman belajar) masing-masing punya ≥ 1 butir skala; ada ≥ 1 butir terbuka; populasi > 0; target *response rate* terisi; tanggal buka > tanggal penetapan; tanggal tutup > tanggal buka; penetap berwenang (`mengesahkan`, `survei_kepuasan`) | PKG-20 K1–K2; kontrak Core I-4 | UC-PRK-20 | W |
 | AB-PRK-27 | Penetapan hanya dapat **dibatalkan** sebelum tanggal buka | S3 | UC-PRK-21 | O |
-| AB-PRK-28 | Respons **anonim** dan hanya diterima selama survei **dibuka** (antara tanggal buka dan tutup) | KNF-PRK-04; S3 | UC-PRK-22 | W |
-| AB-PRK-29 | **Evaluasi** hanya dicatat setelah tanggal tutup; satu evaluasi per survei; setiap RTL wajib aspek, tindakan, PIC (`hr.employee`), dan tenggat | PKG-20 K3–K4 | UC-PRK-23 | W |
+| AB-PRK-28 | Respons **anonim** dan hanya diterima selama survei **dibuka** (antara tanggal buka dan tutup); pengisian dari akun Odoo yang sedang masuk **ditolak**, karena Odoo menyimpan partner, email, dan pembuat rekaman (dibuktikan 25 Nov 2026) | KNF-PRK-04; S3 | UC-PRK-22 | W |
+| AB-PRK-29 | **Evaluasi** hanya dicatat setelah tanggal tutup **dan ada respons**; satu evaluasi per survei, memuat kesimpulan **keenam aspek** (25 Nov 2026; instrumen bukti 4 "analisis per aspek"); **minimal satu RTL**; setiap RTL wajib aspek, **prioritas**, tindakan, PIC (`hr.employee`), dan tenggat | PKG-20 K3–K4 | UC-PRK-23 | W |
 | AB-PRK-30 | **Efektivitas** RTL hanya dinilai bila survei periode berikutnya sudah dievaluasi; sistem menampilkan rerata aspek RTL itu pada kedua periode sebagai dasar | PKG-20 K4 | UC-PRK-24 | W |
 
 ### 2.8 Umum dan status monev
 
 | AB | Aturan | Sumber | UC | Lapis |
 |---|---|---|---|---|
-| AB-PRK-31 | **Rekaman bukti** (Pemeriksaan Kesiapan, Jurnal Sesi terkirim, Penilaian Kelas, Evaluasi Survei) tidak dapat dihapus; hanya dikoreksi, dan setiap koreksi terlacak. **Master** (Mata Kuliah, Kelas) hanya dapat dihapus bila belum dirujuk Sesi | KNF-PRK-07; matriks CRUDL | Semua | W |
-| AB-PRK-32 | **Persentase PKG-15, 16, 17, 18** per periode = unit memenuhi ÷ unit pembagi, dengan pembagi dan cek dari analisis PKG (15: Sesi rencana, C1–C4; 16: Sesi terlaksana, S1–S4; 17: Sesi berbahan, B1–B3, N/A bila nol; 18: Sesi rencana, C1–C5 + AB-PRK-22). Ditampilkan beserta daftar unit tidak memenuhi dan cek yang gagal | Analisis PKG-15–18; KF-PRK-39 | UC-PRK-26 | W |
+| AB-PRK-31 | **Rekaman bukti** (Pemeriksaan Kesiapan, Jurnal Sesi terkirim, Penilaian Kelas, Evaluasi Survei) tidak dapat dihapus; hanya dikoreksi, dan setiap koreksi terlacak; jurnal hanya dikoreksi selama Draf, sehingga jurnal Diverifikasi final. Versi Modul terbit, pengajuan, dan survei yang sudah ditetapkan juga tidak dapat dihapus. **Master** (Mata Kuliah, Kelas) hanya dapat dihapus bila belum dirujuk Sesi | KNF-PRK-07; matriks CRUDL | Semua | W |
+| AB-PRK-32 | **Persentase PKG-15, 16, 17, 18** per periode = unit memenuhi ÷ unit pembagi **sampai tanggal acuan**, dengan pembagi dan cek dari analisis PKG (15: Sesi rencana tanpa sesi pengganti, C1–C4; 16: Sesi luring terlaksana, S1–S4, S2 tanpa butir bahan; 17: pembagi PKG-16 yang modulnya mencantumkan bahan untuk pertemuan itu, B1–B3, N/A bila nol; 18: Sesi rencana tanpa sesi pengganti, C1–C5 + AB-PRK-22). Sesi daring dan Batal tidak memakai ruang sehingga lolos C2 (diperjelas 25 Nov 2026). Ditampilkan beserta daftar unit tidak memenuhi dan cek yang gagal serta jumlah sesi daring yang tidak dihitung (OD-16) | Analisis PKG-15–18; KF-PRK-39 | UC-PRK-26 | W |
 | AB-PRK-33 | **PKG-19:** persentase kelas berbukti = kelas dengan tautan LeADS dan rubrik ÷ seluruh kelas periode; bila ada rekap kelengkapan, juga persentase indikatif praktikan lengkap (Σ jumlah lengkap ÷ Σ jumlah mahasiswa kelas berrekap; AB-PRK-36). Skor ditetapkan penilai | Analisis PKG-19; KF-PRK-40 | UC-PRK-26 | W |
-| AB-PRK-34 | **PKG-20:** kriteria tertinggi K1–K4 dihitung `labfik.criteria.mixin` (`kriteria_tertinggi`, `get_kriteria(tanggal_acuan)`): K1 survei ditetapkan; K2 lolos AB-PRK-26; K3 ada respons, *response rate* terhitung, evaluasi tercatat; K4 setiap RTL dinilai efektivitasnya. Skor akhir ditetapkan penilai | Analisis PKG-20; KF-PRK-41 | UC-PRK-26 | W |
+| AB-PRK-34 | **PKG-20:** kriteria tertinggi K1–K4 dihitung `labfik.criteria.mixin` (`kriteria_tertinggi`, `get_kriteria(tanggal_acuan)`): K1 survei ditetapkan; K2 lolos AB-PRK-26; K3 ada respons, *response rate* terhitung, evaluasi dengan kesimpulan keenam aspek tercatat; K4 setiap RTL dinilai efektivitasnya. Dihitung **per survei**; laporan suatu periode menampilkan survei periode itu dan periode sebelumnya, karena K4 baru dapat lengkap pada periode berikutnya (25 Nov 2026). Skor akhir ditetapkan penilai | Analisis PKG-20; KF-PRK-41 | UC-PRK-26 | W |
 
 ---
 
@@ -172,7 +172,7 @@ Catatan: peringatan kapasitas (AB-PRK-03) tidak menggagalkan impor.
 8. Sistem menampilkan pemeriksaan tercatat dengan waktu periksa dan keputusan. [E4]
 
 **Varian**
-- **V1 Substitusi bahan.** V1.1 Laboran menyerahkan bahan pengganti dan alasannya pada butir bahan. V1.2 Sistem menampilkan butir menunggu persetujuan dosen (UC-PRK-12). V1.3 Kembali ke langkah 5.
+- **V1 Substitusi bahan.** V1.1 Laboran menyerahkan bahan pengganti dan alasannya pada butir bahan. V1.2 Sistem menyimpan pemeriksaan tanpa keputusan dan menampilkan butir menunggu persetujuan dosen (UC-PRK-12). V1.3 Kembali ke langkah 5; setelah disetujui, laboran melanjutkan ke langkah 6 pada pemeriksaan yang sama.
 
 **Eksepsi**
 - **E1 Sesi sudah punya pemeriksaan (AB-PRK-13).** E1.1 Sistem menampilkan pemeriksaan yang ada. E1.2 Laboran mengoreksinya; kembali ke langkah 5.
