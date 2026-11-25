@@ -1,793 +1,955 @@
+<!-- Salinan teks dari Google Docs "Pendahuluan Skripsi Herrens" (sumber yang berlaku): tab "Tab 9" (Bab 1–2), "DAFTAR PUSTAKA", dan "Lampiran". Sampul (nama dan NIM) sengaja tidak disalin. Gambar tidak ikut; [gambar] menandai tempatnya dan sumbernya ada di pemetaan-gambar-bab-ii-praktikum.md. -->
+
 # Naskah Proposal Bab I dan Bab II (Modul Pelaksanaan Praktikum)
 
-20 November 2026 · Herrens · PKG-15, 16, 17, 18, 19, 20
-**Status: DRAF.** Masuk proposal. Gabungan [bab-1-praktikum-revisi.md](bab-1-praktikum-revisi.md) dan [bab-2-praktikum.md](bab-2-praktikum.md) setelah rekonsiliasi wawancara KaLab ([rekonsiliasi-wawancara-kalab-praktikum.md](../../analisis/rekonsiliasi-wawancara-kalab-praktikum.md)). *Sequence diagram* tidak dipakai (keputusan kelompok, 19 November 2026), sehingga subbab SSD dihapus dan nomor subbab, gambar, serta tabel sesudahnya digeser. Naskah ini disalin ke Google Doc tab proposal. Keputusan yang masih terbuka ada di [final-open-decisions.md](../../skripsi/final-open-decisions.md).
+25 November 2026 · Herrens · PKG-15, 16, 17, 18, 19, 20
+**Status: DRAF.** Masuk proposal. Susunan subbab, tabel, dan diagram mengikuti proposal Febriyan, dengan 2.1 Observasi yang memuat kondisi berjalan (*as-is*); pemetaannya ada di [penyelarasan-febriyan-praktikum.md](penyelarasan-febriyan-praktikum.md). Daftar pustaka dan lampiran berada di tab terpisah. Hasil render: Tab 9 48 halaman (bagian awal 4, Bab 1 5, Bab 2 39), daftar pustaka 2, lampiran 9. Hal yang masih menunggu keputusan dicatat di [final-open-decisions.md](../../skripsi/final-open-decisions.md).
 
-Judul usulan: Kustomisasi Modul Odoo untuk Pengelolaan Pelaksanaan Praktikum Berbasis Instrumen Monev Laboratorium (Studi Kasus: Laboratorium FIK UPN "Veteran" Jakarta) **[KONFIRMASI pembimbing]**
+---
 
-# BAB I PENDAHULUAN
+**ABSTRAK**  
+Laboratorium Fakultas Ilmu Komputer UPN "Veteran" Jakarta (LabFIK) dinilai menggunakan Instrumen Monev Laboratorium UPNVJ 2026 v1.1, yang menuntut setiap sesi praktikum memiliki bukti persiapan, pelaksanaan, dan evaluasi yang dapat ditelusuri. Studi dokumen dan wawancara dengan Kepala Laboratorium menunjukkan bahwa praktikum sudah berjalan, tetapi rekamannya tersebar: jadwal sesi bertanggal tidak dipegang laboratorium, modul tidak berversi, kesiapan sarana dicatat sesudah sesi, pelaksanaan hanya dilaporkan asisten untuk honor sehingga kelas tanpa asisten tidak terekam, serta bukti penilaian dan tindak lanjut survei kepuasan tidak tersedia. Penelitian ini merancang modul Odoo 17 Community untuk pelaksanaan praktikum yang mencakup enam indikator, yaitu jadwal dan modul, kesiapan alat dan perangkat lunak, bahan, keterlaksanaan sesi, penilaian individual, dan kepuasan pengguna. Modul dirancang dengan analisis dan perancangan berorientasi objek menggunakan UML, mulai dari proses bisnis, *use case*, dan aturan bisnis sampai *design class diagram* yang memanfaatkan pewarisan dari *mixin* bersama. Sesi bertanggal menjadi pusat pencatatan: jadwal yang disahkan membangkitkan sesi, laboran memeriksa kesiapannya, petugas yang hadir mengirim jurnal, dan dosen kelas memverifikasinya. Status setiap indikator dihitung atau ditunjukkan dari rekaman tersebut beserta buktinya, sedangkan skor akhir tetap ditetapkan penilai. Pengembangan direncanakan dengan metode *Water-Scrum-Fall* dan diuji melalui pengujian *black box*, pengujian kecocokan status monev, dan *user acceptance testing*.  
+**Kata Kunci:** Instrumen Monev, Odoo, Pelaksanaan Praktikum, Sesi Praktikum, UML
 
-## 1.1 Latar Belakang
+***ABSTRACT***  
+*The Laboratory of the Faculty of Computer Science, UPN "Veteran" Jakarta (LabFIK), is assessed with the UPNVJ 2026 Laboratory Monitoring and Evaluation Instrument v1.1, which requires every practicum session to have traceable evidence of preparation, execution, and evaluation. A document study and an interview with the Head of Laboratory show that practicums already run, but their records are scattered: the laboratory does not hold a dated session schedule, modules are not versioned, readiness is recorded after sessions, execution is reported only by assistants for honorarium, so classes without assistants are not recorded, and evidence of assessment and survey follow-up is unavailable. This research designs an Odoo 17 Community module for practicum execution covering six indicators: schedule and module, equipment and software readiness, materials, session completion, individual assessment, and user satisfaction. The module is designed with object-oriented analysis and design using UML, from business processes, use cases, and business rules to a design class diagram that uses inheritance from shared mixins. The dated session is the center of recording: an approved schedule generates sessions, laboratory staff check their readiness, attending staff submit session journals, and class lecturers verify them. The status of each indicator is calculated or shown from these records with its evidence, while the final score remains with the assessor. Development is planned with the Water-Scrum-Fall method and tested through black box testing, monitoring status matching tests, and user acceptance testing.*  
+***Keywords:** Monitoring and Evaluation Instrument, Odoo, Practicum Execution, Practicum Session, UML*  
+**DAFTAR ISI**  
+*Sisipkan daftar isi di sini melalui menu Sisipkan \> Daftar isi.*
 
-Laboratorium merupakan sarana utama perguruan tinggi untuk menunjang pelaksanaan tridharma, terutama pembelajaran praktik yang membentuk kompetensi mahasiswa. Mutu layanan laboratorium dijamin melalui Sistem Penjaminan Mutu Internal (SPMI), yang wajib dikembangkan setiap perguruan tinggi dan dijalankan dalam siklus penetapan, pelaksanaan, evaluasi, pengendalian, dan peningkatan standar (Kementerian Pendidikan Tinggi, Sains, dan Teknologi, 2025). Dalam siklus tersebut, evaluasi hanya dapat dilakukan bila pelaksanaan meninggalkan rekaman yang dapat diperiksa.
+# **DAFTAR GAMBAR**
 
-Mulai tahun 2026, laboratorium di lingkungan Universitas Pembangunan Nasional "Veteran" Jakarta (UPNVJ) dinilai menggunakan Instrumen Monev Laboratorium UPNVJ 2026 v1.1 (Universitas Pembangunan Nasional "Veteran" Jakarta, 2026). Instrumen ini antara lain mengacu pada SNI ISO/IEC 17025:2017 tentang persyaratan umum kompetensi laboratorium (Badan Standardisasi Nasional, 2018). Instrumen menilai 21 indikator pada aspek pengelolaan, pengembangan, persiapan, proses, dan evaluasi dengan skor 1 sampai 4 per indikator. Indikator yang buktinya tidak dapat diverifikasi diberi skor 1, walaupun kegiatannya telah dilakukan. Dengan demikian, pemenuhan indikator ditentukan oleh tersedianya bukti yang dapat ditelusuri, bukan hanya oleh terlaksananya kegiatan.
+Gambar 2.1 Diagram *Package* *Addon* Modul Pelaksanaan Praktikum  
+Gambar 2.2 Metode Pengembangan *Water-Scrum-Fall*  
+Gambar 2.3 *Activity Diagram* Persiapan Jadwal dan Modul  
+Gambar 2.4 *Activity Diagram* Pemakaian Laboratorium  
+Gambar 2.5 *Activity Diagram* Pelaksanaan Sesi  
+Gambar 2.6 *Activity Diagram* Perubahan Sesi  
+Gambar 2.7 *Activity Diagram* Survei Kepuasan  
+Gambar 2.8 *State Machine Diagram* Sesi  
+Gambar 2.9 *State Machine Diagram* Pengajuan  
+Gambar 2.10 *State Machine Diagram* Survei Kepuasan  
+Gambar 2.11 *Use Case Diagram* Jadwal, Modul, dan Pemakaian Laboratorium  
+Gambar 2.12 *Use Case Diagram* Kesiapan dan Pelaksanaan Sesi  
+Gambar 2.13 *Use Case Diagram* Penilaian, Kepuasan, dan Status Monev  
+Gambar 2.14 *Design Class Diagram* *Mixin* dan Pengajuan  
+Gambar 2.15 *Design Class Diagram* Jadwal dan Sesi  
+Gambar 2.16 *Design Class Diagram* Versi Modul dan Kesiapan  
+Gambar 2.17 *Design Class Diagram* Jurnal, Penilaian, dan Pengaturan  
+Gambar 2.18 *Design Class Diagram* Survei dan Status Monev  
+Gambar 2.19 Tampilan Daftar Kelas  
+Gambar 2.20 Tampilan *Kanban* Pemakaian Laboratorium  
+Gambar 2.21 Tampilan *Form* Pemeriksaan Kesiapan  
+Gambar 2.22 Tampilan *Form* Jurnal Sesi  
+Gambar 2.23 Tampilan *Form* Evaluasi Survei  
+Gambar 2.24 Tampilan Kalender Sesi  
+Gambar 2.25 Tampilan *Pivot* Laporan Pelaksanaan  
+Gambar 2.26 Tampilan Laporan Jadwal Terpadu  
+Gambar 2.27 Tampilan Laporan Status Monev
 
-Kegiatan praktikum dinilai melalui enam indikator, yang dalam penelitian ini diberi kode PKG-15 sampai PKG-20. PKG-15 (Persiapan 15) mensyaratkan jadwal penggunaan laboratorium dan modul praktikum tersedia sebelum setiap kegiatan. PKG-16 (Persiapan 16) mensyaratkan peralatan, perangkat lunak, dan utilitas dinyatakan siap sebelum setiap sesi, sedangkan PKG-17 (Persiapan 17) mensyaratkan bahan yang sesuai bagi praktikum yang memakai bahan fisik. PKG-18 (Proses 18) mensyaratkan sesi terlaksana sesuai jadwal, modul, dan waktu yang ditetapkan. PKG-19 (Evaluasi 19) mensyaratkan kompetensi praktikan dinilai secara individual dengan rubrik, dan PKG-20 (Evaluasi 20) mensyaratkan kepuasan pengguna diukur, dianalisis, dan dipakai untuk perbaikan layanan (Universitas Pembangunan Nasional "Veteran" Jakarta, 2026).
+# **DAFTAR TABEL**
 
-PKG-15 sampai PKG-19 dinilai dengan persentase unit yang memenuhi seluruh kriteria. Unitnya adalah sesi untuk PKG-15 sampai PKG-18 dan praktikan untuk PKG-19. Skor 4 diberikan bila 100% unit memenuhi, skor 3 untuk 90% sampai kurang dari 100%, skor 2 untuk 70% sampai kurang dari 90%, dan skor 1 di bawah 70%. PKG-20 dinilai dengan empat kriteria berurutan, mulai dari penetapan survei sampai pembandingan efektivitas perbaikan antarperiode (Universitas Pembangunan Nasional "Veteran" Jakarta, 2026). Artinya, setiap sesi dan setiap praktikan harus memiliki buktinya sendiri, dan bukti persiapan harus bertanggal sebelum sesi dimulai. Persyaratan ini sejalan dengan SNI ISO/IEC 17025:2017, yang mewajibkan verifikasi peralatan sebelum digunakan (klausul 6.4.4), rekaman teknis yang dibuat pada saat kegiatan dilakukan (klausul 7.5.1), serta umpan balik pelanggan yang dianalisis untuk perbaikan (klausul 8.6.2) (Badan Standardisasi Nasional, 2018).
+Tabel 1.1 Jadwal Kegiatan Penelitian  
+Tabel 2.1 Dokumen yang Dikaji  
+Tabel 2.2 Kesenjangan Kondisi Saat Ini terhadap Instrumen Monev  
+Tabel 2.3 Pihak yang Terlibat dalam Pengelolaan Praktikum  
+Tabel 2.4 Pemetaan Masalah, Tujuan, dan Fitur  
+Tabel 2.5 Ringkasan Kebutuhan Fungsional  
+Tabel 2.6 Kebutuhan Nonfungsional  
+Tabel 2.7 Pemetaan Kriteria Instrumen ke Kebutuhan Fungsional  
+Tabel 2.8 Status × Transisi Sesi  
+Tabel 2.9 Aktor Sistem  
+Tabel 2.10 Deskripsi *Use Case*  
+Tabel 2.11 Katalog Aturan Bisnis  
+Tabel 2.12 Pemeriksaan Kriteria Instrumen  
+Tabel 2.13 *Mixin* dan Model Turunannya  
+Tabel 2.14 Skenario Pengujian *Black Box*  
+Tabel 2.15 Skenario Pengujian Kecocokan Status Monev
 
-Laboratorium Fakultas Ilmu Komputer (LabFIK) UPN "Veteran" Jakarta, yang menurut situs resmi FIK membawahkan delapan laboratorium bidang **[VALIDASI]**, akan menjalani monev tersebut. Studi dokumen terhadap prosedur dan data praktikum LabFIK menunjukkan bahwa kegiatan praktikum sudah berjalan, tetapi rekamannya belum dapat dihitung per sesi. Prosedur Operasional Baku (POB) Manajemen Praktikum dan Asistensi sudah disusun, tetapi belum disahkan. Pada *sheet* alokasi pertemuan asisten, kolom hari dan jam kosong pada seluruh 222 baris kelas selama tiga periode **[KONFIRMASI: izin KaLab mengutip angka agregat]**, dan tidak ada kolom ruang maupun jumlah mahasiswa, sehingga laboratorium tidak memegang daftar sesi praktikum yang bertanggal. Pemakaian laboratorium di luar praktikum dan penyelesaian bentrok jadwal juga belum diatur dalam POB. Akibatnya, jadwal yang disahkan, pemeriksaan bentrok ruang, dan kesesuaian kapasitas yang diminta PKG-15 belum dapat dibuktikan. Kondisi ini umum terjadi: penjadwalan laboratorium yang disusun tanpa rujukan jadwal bersama baru menemukan bentrok pada rapat persiapan (Warsono & Mulyono, 2022), dan praktikum yang dikelola secara manual kerap berjalan di luar rencana serta saling tumpang tindih (Iswanto & Mulyono, 2021).
+# **DAFTAR LAMPIRAN**
 
-Pelaksanaan sesi dilaporkan asisten melalui Google Form "Pelaksanaan Asistensi Praktikum", dengan 1.147 laporan selama empat periode. Pelaporan ini dibuat untuk keperluan honor asisten, sehingga hanya 64–75% sesi berasisten yang terlaporkan, dan kelas tanpa asisten, yang mencapai 42–56% kelas per periode, tidak memiliki rekaman sama sekali. Laporan yang ada juga memuat laporan ganda, durasi yang tidak valid, dan pengisian yang terlambat. Modul tidak berversi dan diunggah ulang pada setiap laporan, kesiapan sarana dicatat asisten sesudah sesi tanpa keputusan tunda, dan jejak pemakaian bahan hampir tidak ada. Penilaian praktikan tersimpan di LeADS dan presensi rinci di SIMPEL, tanpa rubrik dan tanpa tautan ke sesi. Kuesioner kepuasan sudah dilampirkan pada POB dan situs FIK menyediakan formulir Survei Layanan Laboratorium **[VALIDASI]**, tetapi data respons dan tindak lanjutnya tidak ditemukan di laboratorium **[KONFIRMASI KaLab]**. Pencatatan pemakaian laboratorium komputer yang manual memang cenderung lambat dan kurang akurat (Damanik et al., 2026), padahal survei kepuasan diperlukan agar laboratorium mengetahui atribut layanan yang belum memuaskan (Cahyaningrum et al., 2024). Akibatnya, skor aspek persiapan, proses, dan evaluasi berisiko rendah bukan karena kegiatannya tidak dilakukan, melainkan karena buktinya tidak tersedia per sesi dan per praktikan.
+Lampiran 1 Transkrip Wawancara Kepala Laboratorium  
+Lampiran 2 Daftar Kebutuhan Fungsional  
+Lampiran 3 Surat Permohonan Riset
 
-Wawancara dengan Kepala Laboratorium (KaLab) FIK pada November 2026 sejalan dengan gambaran tersebut. KaLab mengidentifikasi kendala berupa data jadwal yang berasal dari banyak pihak, gangguan teknis perangkat dan jaringan, pencatatan yang tersebar, serta bukti yang tidak berada dalam satu repositori, dan menyatakan bahwa daftar kendala aktual tersebut masih perlu divalidasi. KaLab juga memberi arahan bagi rancangan: laporan sesi diperiksa dosen pengampu dan dikembalikan untuk diperbaiki, bukan dihapus, bila ganda atau tidak sesuai; modul diberi versi, tanggal, dan pihak yang menyetujuinya; serta nilai resmi praktikan tetap berada di sistem akademik dan nilai individu tidak disalin ke sistem laboratorium **[KONFIRMASI: persetujuan akhir lembar wawancara oleh KaLab]**.
+# **BAB 1\. PENDAHULUAN**
 
-Sejumlah penelitian telah memanfaatkan sistem informasi untuk mengelola praktikum. Aji (2024) membangun sistem penjadwalan praktikum berbasis Android untuk menyampaikan jadwal dan mencegah bentrok antarmata kuliah, dosen, dan rombongan belajar. Warsono dan Mulyono (2022) merancang prototipe penjadwalan yang menyediakan rujukan jadwal lintas program studi secara *real-time*. Hidayati et al. (2025) mengembangkan M-Room berbasis Google Spreadsheet untuk pemesanan ruang laboratorium, pengecekan ketersediaan ruang, dan rekap pemakaian bulanan. Damanik et al. (2026) mengembangkan sistem informasi pemakaian laboratorium komputer yang mencakup jadwal, peminjaman, serta pelaporan kerusakan dan pemeliharaan perangkat. Aditia et al. (2023) menerapkan sistem kehadiran praktikum berbasis *QR code* untuk menggantikan kartu kontrol kertas. Wijaya et al. (2022) menurunkan kebutuhan sistem informasi manajemen laboratorium dari klausul-klausul SNI ISO/IEC 17025:2017.
+## **1.1.	Latar Belakang**
 
-Penelitian-penelitian tersebut menangani penjadwalan, kondisi perangkat, atau kehadiran secara terpisah, dan tidak dirancang untuk menghasilkan bukti penilaian mutu. Belum ditemukan penelitian yang menautkan persiapan, pelaksanaan, dan evaluasi praktikum pada unit sesi yang sama, lalu menghitung pemenuhan setiap indikator monev beserta buktinya.
+Praktikum adalah bentuk pembelajaran yang paling bergantung pada laboratorium, karena keterampilan mahasiswa dibangun melalui sesi terjadwal yang membutuhkan ruang, perangkat, modul, dan petugas yang siap pada waktu yang sama. Mutu pembelajaran tersebut dijamin melalui Sistem Penjaminan Mutu Internal (SPMI), yang bekerja dalam siklus penetapan, pelaksanaan, evaluasi, pengendalian, dan peningkatan standar; tahap evaluasinya hanya dapat berjalan bila pelaksanaan meninggalkan rekaman yang dapat diperiksa (Kementerian Pendidikan Tinggi, Sains, dan Teknologi, 2025). Sejak 2026, Universitas Pembangunan Nasional "Veteran" Jakarta (UPNVJ) menilai laboratoriumnya dengan Instrumen Monev Laboratorium UPNVJ 2026 v1.1 yang memuat 21 indikator berskor 1 sampai 4 dan sebagian merujuk SNI ISO/IEC 17025:2017 (Universitas Pembangunan Nasional "Veteran" Jakarta, 2026; Badan Standardisasi Nasional, 2018). Indikator yang buktinya tidak dapat diverifikasi diberi skor 1 meskipun kegiatannya dilaksanakan, sehingga yang dinilai adalah bukti yang dapat ditelusuri.
 
-Permasalahan bukti tersebut tidak hanya terjadi pada praktikum, sehingga ditangani melalui proyek bersama LabFIK Compliance, yaitu sistem berbasis Odoo 17 Community yang mencakup 21 indikator instrumen dalam modul tata kelola dan dokumen, sumber daya manusia dan kompetensi, pelaksanaan praktikum, aset, serta keselamatan. Seluruh modul memakai data bersama, seperti personel, periode, ruang, dan sesi praktikum, sehingga satu fakta cukup dicatat sekali dan dapat menjadi bukti bagi lebih dari satu indikator; sistem yang dibangun terpisah per unit cenderung menghasilkan data ganda dan tidak sinkron (Ulya et al., 2024). Odoo dipilih karena *open source* serta dapat dikonfigurasi dan dikustomisasi sesuai kebutuhan organisasi (Nurrohmah & Wiratama, 2023), dan penerapannya di LabFIK telah dicontohkan oleh Anandar (2026) pada perencanaan asisten praktikum dengan OpenEduCat. Penelitian ini tidak memakai OpenEduCat; sesi praktikum dirancang sebagai data bersama milik proyek agar modul lain cukup bergantung pada addon bawaan Odoo.
+Laboratorium Fakultas Ilmu Komputer (LabFIK) UPN "Veteran" Jakarta, yang menurut situs resmi FIK terdiri atas delapan laboratorium bidang, termasuk unit yang dinilai. Praktikumnya sudah berjalan, tetapi informasinya tersimpan pada media yang terpisah: jadwal kelas disusun fakultas, alokasi asisten dan laporan pelaksanaan dicatat di laboratorium, nilai tersimpan di LeADS dan sistem akademik, dan presensi rinci di SIMPEL. Dalam wawancara tertulis pada November 2026, Kepala Laboratorium (KaLab) FIK menyebut data jadwal yang datang dari beberapa pihak, gangguan teknis perangkat dan jaringan, pencatatan yang tersebar, serta bukti yang tidak terkumpul dalam satu repositori sebagai kendala yang perlu diidentifikasi, dengan catatan bahwa daftar kendala aktualnya masih perlu divalidasi. Akibatnya, bukti monev harus dicocokkan secara manual dari beberapa media dan sulit ditelusuri ke sesi asalnya. Kondisi serupa dilaporkan di tempat lain: penjadwalan tanpa rujukan bersama baru menemukan bentrok pada rapat persiapan (Warsono & Mulyono, 2022), kegiatan praktikum sering tumpang tindih dan berjalan di luar perencanaan (Iswanto & Mulyono, 2021), dan administrasi laboratorium yang manual mengurangi akurasi data dan efisiensi waktu (Damanik et al., 2026).
 
-Penelitian ini menangani modul Pelaksanaan Praktikum, yang memegang PKG-15 sampai PKG-20 dan membangkitkan sesi bertanggal yang juga dipakai modul lain. Modul merekam persiapan (jadwal yang disahkan, pemakaian laboratorium, versi modul, dan kesiapan sarana per sesi), proses (jurnal sesi yang diverifikasi dosen kelas dan perubahan sesi yang disetujui), serta evaluasi (tautan bukti penilaian LeADS per kelas tanpa nilai individu, dan survei kepuasan beserta tindak lanjutnya). Status setiap indikator dihitung dari rekaman tersebut; untuk PKG-20, sistem hanya menunjukkan kriteria tertinggi yang datanya lengkap, sedangkan skor akhir tetap ditetapkan penilai. Sistem ini adalah alat pencatatan, pembuktian, dan pemantauan, dan tidak menjamin kenaikan skor monev, karena skor tetap bergantung pada terlaksananya kegiatan.
+Kebutuhan bukti yang tertelusur juga muncul pada bidang pengelolaan lain, sehingga LabFIK menanganinya melalui proyek bersama LabFIK Compliance, yaitu sistem berbasis Odoo 17 Community untuk 21 indikator yang dibagi ke dalam modul tata kelola dan dokumen, sumber daya manusia, pelaksanaan praktikum, aset, serta keselamatan. Data bersama, seperti personel, ruang, dan sesi, dicatat sekali dan dirujuk semua modul, karena sistem yang dibangun terpisah per unit cenderung menghasilkan data ganda yang tidak sinkron (Khair et al., 2022). Odoo dipilih karena kodenya terbuka dan dapat dikustomisasi (Nurrohmah & Wiratama, 2022), dan penerapannya di LabFIK telah dicontohkan Anandar (2026) dengan OpenEduCat; penelitian ini tidak memakai OpenEduCat agar modul lain cukup bergantung pada *addon* bawaan Odoo. Penelitian ini menangani modul pelaksanaan praktikum.
 
-## 1.2 Identifikasi Masalah
+Modul pelaksanaan praktikum mencakup enam indikator yang dalam penelitian ini diberi kode PKG-15 sampai PKG-20, yaitu jadwal dan modul tersedia sebelum kegiatan (PKG-15, Persiapan 15), peralatan, perangkat lunak, dan utilitas siap sebelum sesi (PKG-16, Persiapan 16), bahan sesuai bagi praktikum yang memakai bahan fisik (PKG-17, Persiapan 17), sesi terlaksana sesuai jadwal, modul, dan durasi (PKG-18, Proses 18), kompetensi praktikan dinilai secara individual dengan rubrik (PKG-19, Evaluasi 19), serta kepuasan pengguna diukur dan ditindaklanjuti (PKG-20, Evaluasi 20). PKG-15 sampai PKG-19 dinilai dari persentase unit yang memenuhi seluruh kriteria, yaitu sesi untuk PKG-15 sampai PKG-18 dan praktikan untuk PKG-19: skor 4 bila seluruh unit memenuhi, skor 3 untuk 90% sampai kurang dari 100%, skor 2 untuk 70% sampai kurang dari 90%, dan skor 1 di bawahnya. PKG-20 memakai empat kriteria berurutan, dari penetapan survei sampai pembandingan efektivitas perbaikan. Akibatnya, setiap sesi dan praktikan harus memiliki buktinya sendiri dan bukti persiapan harus bertanggal sebelum sesi, sejalan dengan klausul 6.4.4, 7.5.1, dan 8.6.2 SNI ISO/IEC 17025:2017 tentang verifikasi peralatan, rekaman teknis, dan umpan balik pelanggan (Badan Standardisasi Nasional, 2018).
 
-Berdasarkan latar belakang tersebut, masalah pada persiapan, proses, dan evaluasi praktikum di LabFIK diidentifikasi sebagai berikut:
+Studi dokumen menunjukkan bahwa rekaman praktikum di LabFIK belum dapat dihitung per sesi. Prosedur Operasional Baku (POB) Manajemen Praktikum dan Asistensi belum disahkan, dan lembar alokasi asisten tidak mencantumkan hari, jam, ruang, maupun jumlah mahasiswa pada seluruh 222 baris kelas selama tiga periode, sehingga jadwal yang disahkan, bebas bentrok, dan sesuai kapasitas belum dapat dibuktikan. POB juga belum mengatur pemakaian laboratorium di luar praktikum dan penyelesaian bentrok.
 
-1. Laboratorium tidak memegang jadwal sesi praktikum bertanggal yang disahkan, bentrok ruang dan kesesuaian kapasitas tidak diperiksa, dan pemakaian laboratorium di luar praktikum tidak tercatat. Akibatnya, kriteria jadwal pada PKG-15 tidak dapat dibuktikan.
-2. Modul praktikum tidak berversi dan tidak terbukti tersedia sebelum sesi. Akibatnya, kriteria modul berlaku pada PKG-15 tidak dapat dibuktikan.
-3. Kesiapan alat, perangkat lunak, dan utilitas dicatat asisten sesudah sesi dan tanpa keputusan tunda. Akibatnya, PKG-16 tidak dapat dihitung per sesi.
-4. Bahan untuk praktikum yang memakai bahan fisik tidak diperiksa sebelum sesi, dan penggantian bahan tidak tercatat. Akibatnya, PKG-17 tidak dapat dibuktikan untuk sesi yang mensyaratkannya.
-5. Pelaksanaan sesi hanya dilaporkan untuk keperluan honor asisten, kelas tanpa asisten tidak terekam, laporan tidak diperiksa sehingga laporan ganda dan durasi yang tidak valid ikut terhitung, dan perubahan sesi tidak tercatat persetujuannya. Akibatnya, PKG-18 tidak dapat dihitung terhadap seluruh sesi yang direncanakan.
-6. Bukti penilaian individual berada di LeADS tanpa tautan ke kelas di laboratorium, dan rubrik penilaian belum ada. Akibatnya, PKG-19 tidak dapat ditelusuri.
-7. Data respons survei kepuasan pengguna tidak ditemukan di laboratorium, kuesionernya belum mencakup seluruh aspek yang diminta instrumen, dan belum ditindaklanjuti dalam satu rangkaian. Akibatnya, kriteria berurutan PKG-20 tidak dapat dibuktikan.
-8. Pemenuhan keenam indikator dihitung manual menjelang monev dan tidak tertelusur ke sesi, kelas, atau survei asalnya. Akibatnya, pemenuhan indikator tidak dapat dipantau sepanjang periode penilaian.
+Pelaksanaan sesi dilaporkan asisten melalui Google Form untuk keperluan honor, dengan 1.147 laporan selama empat periode. Akibatnya, pada dua periode yang sudah selesai hanya 75% dan 64% pertemuan berasisten yang terlaporkan, kelas tanpa asisten (42–56% kelas per periode) tidak terekam, dan laporan yang ada memuat laporan ganda, durasi tidak valid, serta pengisian terlambat. Modul tidak berversi dan diunggah ulang pada setiap laporan, kesiapan sarana dicatat sesudah sesi tanpa keputusan tunda, dan jejak pemakaian bahan hampir tidak ada. Nilai praktikan tersimpan di LeADS dan sistem akademik, sedangkan presensi rinci di SIMPEL, tanpa rubrik dan tanpa tautan ke kelas di laboratorium. Kuesioner kepuasan sudah dilampirkan pada POB dan situs FIK menyediakan formulir Survei Layanan Laboratorium, tetapi data respons dan tindak lanjutnya tidak ditemukan di laboratorium. Padahal, survei kepuasan diperlukan untuk mengetahui atribut layanan yang belum memuaskan (Cahyaningrum et al., 2024). Skor aspek persiapan, proses, dan evaluasi pun berisiko rendah bukan karena kegiatannya tidak dilakukan, melainkan karena buktinya tidak tersedia per sesi dan per praktikan. KaLab mengarahkan agar catatan sesi diperiksa dosen pengampu dan dikembalikan, bukan dihapus, bila tidak sesuai; modul diberi versi dan pihak yang menyetujui; serta nilai individu tidak disalin ke sistem laboratorium.
 
-## 1.3 Batasan Masalah
+Sejumlah penelitian telah memanfaatkan sistem informasi untuk praktikum. Aji et al. (2024) membangun aplikasi penjadwalan praktikum berbasis Android untuk menyampaikan jadwal dan mencegah bentrok antarmata kuliah, dosen, dan rombongan belajar. Warsono dan Mulyono (2022) merancang prototipe penjadwalan yang menjadi rujukan jadwal lintas program studi secara langsung. Hidayati et al. (2025) mengembangkan M-Room berbasis Google Spreadsheet untuk pemesanan ruang laboratorium, pengecekan ketersediaan, dan rekap pemakaian bulanan. Damanik et al. (2026) mengembangkan sistem pemakaian laboratorium komputer yang mencakup jadwal, peminjaman, dan pelaporan kerusakan perangkat, sedangkan Aditia et al. (2023) mengganti kartu kendali kertas dengan presensi praktikum berbasis kode QR. Wijaya et al. (2022) memakai SNI ISO/IEC 17025:2017 sebagai sumber kebutuhan sistem informasi manajemen laboratorium. Penelitian-penelitian tersebut menangani penjadwalan, perangkat, kehadiran, atau standar laboratorium secara terpisah dan belum menghasilkan bukti mutu dari pelaksanaan praktikum. Belum ditemukan penelitian yang merangkai persiapan, pelaksanaan, dan evaluasi praktikum pada satuan sesi yang sama, lalu menghitung pemenuhan indikator monev dari rekaman tersebut.
 
-Agar penelitian lebih terarah, ruang lingkupnya dibatasi sebagai berikut:
+Penelitian ini mengembangkan modul Pelaksanaan Praktikum yang memegang PKG-15 sampai PKG-20 dan membangkitkan sesi bertanggal yang juga dirujuk modul lain. Modul merekam persiapan (jadwal yang disahkan, pemakaian laboratorium, versi modul, dan kesiapan sarana per sesi), pelaksanaan (jurnal sesi yang diverifikasi dosen kelas dan perubahan sesi yang disetujui), serta evaluasi (tautan bukti penilaian LeADS per kelas tanpa nilai individu, dan survei kepuasan beserta tindak lanjutnya). Persentase PKG-15 sampai PKG-18 dihitung dari rekaman tersebut, PKG-19 ditunjukkan sebagai persentase kelas yang bukti penilaiannya tertaut, dan PKG-20 ditunjukkan sebagai kriteria tertinggi yang datanya lengkap. Skor akhir tetap ditetapkan penilai, sehingga modul berfungsi sebagai sarana pencatatan, pembuktian, dan pemantauan yang tidak menjamin naiknya skor.
 
-1. Penelitian mencakup enam indikator Instrumen Monev Laboratorium UPNVJ 2026 v1.1, yaitu PKG-15 (jadwal dan modul), PKG-16 (kesiapan alat dan perangkat lunak), PKG-17 (bahan praktikum), PKG-18 (sesi terlaksana), PKG-19 (penilaian individual), dan PKG-20 (kepuasan pengguna). PKG-17 hanya diterapkan pada sesi yang modulnya mencantumkan bahan.
-2. Studi kasus dilakukan pada praktikum di Laboratorium FIK UPN "Veteran" Jakarta.
-3. Modul dikembangkan sebagai kustomisasi Odoo 17 Community tanpa OpenEduCat dan tanpa addon Enterprise, sebagai bagian dari proyek LabFIK Compliance.
-4. Data bersama, yaitu personel, jabatan, periode, ruang, mata kuliah, kelas, sesi, alat, dan bahan, ditempatkan di addon inti proyek. Penelitian ini mengisi mata kuliah, kelas, dan sesi, tetapi tidak mengembangkan master lain. Pengesahan dokumen memakai alur modul Tata Kelola, dan penugasan petugas dibaca dari modul SDM.
-5. Data alat hanya dibaca sebagai peringatan pada pemeriksaan kesiapan. Penelitian ini tidak mengelola kalibrasi, stok, inventaris, maupun pemeliharaan alat dan bahan.
-6. Jadwal kelas dari fakultas masuk melalui impor berkas. Penilaian praktikan tetap dilakukan di LeADS dan presensi rinci tetap dicatat di SIMPEL; modul hanya menyimpan tautan bukti penilaian, rubrik, dan rekap kelengkapan penilaian per kelas, serta tautan presensi pada jurnal sesi. Nilai individu, NIM, dan nama praktikan tidak disalin ke modul, tanpa integrasi langsung dengan SIAKAD, LeADS, maupun SIMPEL.
-7. Rancangan dibatasi pada fitur yang dibutuhkan untuk membuktikan kriteria instrumen. Penjadwalan otomatis, kalender libur, pengingat, pemeriksaan per unit komputer, rekap honor asisten, register insiden, survei pelaksanaan asisten, dan penyelarasan survei dengan EDOM tidak dirancang.
-8. Sistem menghitung persentase PKG-15 sampai PKG-18 dan persentase kelas berbukti PKG-19 dari rekaman yang tersimpan. Persentase praktikan yang dinilai lengkap pada PKG-19 hanya bersifat indikatif karena berasal dari rekap per kelas, sedangkan pemeriksaan per praktikan dilakukan penilai di LeADS. Untuk PKG-20, sistem hanya menunjukkan kriteria tertinggi yang datanya lengkap. Sistem tidak menjamin kenaikan skor monev dan tidak menggantikan penilaian oleh penilai.
-9. Data uji dan data demo bersifat fiktif; data nyata hanya dikutip sebagai angka agregat.
+## **1.2.	Identifikasi Masalah**
 
-## 1.4 Tujuan dan Manfaat
+Berdasarkan latar belakang tersebut, masalah pada persiapan, pelaksanaan, dan evaluasi praktikum di LabFIK diidentifikasi sebagai berikut:
 
-### 1.4.1 Tujuan
+1. Laboratorium tidak memegang jadwal sesi praktikum bertanggal yang disahkan, bentrok ruang dan kesesuaian kapasitas tidak diperiksa, dan pemakaian laboratorium di luar praktikum tidak tercatat, sehingga kriteria jadwal PKG-15 tidak dapat dibuktikan.  
+2. Modul praktikum tidak berversi dan tidak terbukti tersedia sebelum sesi, sehingga kriteria modul berlaku PKG-15 tidak dapat dibuktikan.  
+3. Kesiapan alat, perangkat lunak, dan utilitas dicatat asisten sesudah sesi tanpa keputusan tunda, sehingga PKG-16 tidak dapat dihitung per sesi.  
+4. Bahan untuk praktikum yang memakai bahan fisik tidak diperiksa sebelum sesi dan penggantiannya tidak tercatat, sehingga PKG-17 tidak dapat dibuktikan pada sesi yang mensyaratkannya.  
+5. Pelaksanaan sesi hanya dilaporkan untuk keperluan honor asisten, kelas tanpa asisten tidak terekam, laporan tidak diperiksa sehingga laporan ganda dan durasi tidak valid ikut terhitung, dan perubahan sesi tidak tercatat persetujuannya, sehingga PKG-18 tidak dapat dihitung terhadap seluruh sesi yang direncanakan.  
+6. Bukti penilaian individual berada di LeADS tanpa tautan ke kelas di laboratorium dan rubriknya belum ada, sehingga PKG-19 tidak dapat ditelusuri.  
+7. Data respons survei kepuasan tidak ditemukan di laboratorium, kuesionernya belum mencakup seluruh aspek yang diminta instrumen, dan hasilnya belum ditindaklanjuti dalam satu rangkaian, sehingga kriteria berurutan PKG-20 tidak dapat dibuktikan.  
+8. Pemenuhan keenam indikator dihitung manual menjelang monev dan tidak tertelusur ke sesi, kelas, atau survei asalnya, sehingga tidak dapat dipantau sepanjang periode penilaian.
 
-Tujuan penelitian ini adalah sebagai berikut:
+## **1.3.	Batasan Masalah**
 
-1. Menganalisis proses persiapan, pelaksanaan, dan evaluasi praktikum di LabFIK yang berjalan saat ini terhadap kriteria PKG-15 sampai PKG-20 pada Instrumen Monev Laboratorium UPNVJ 2026 v1.1.
-2. Merancang modul Odoo untuk pelaksanaan praktikum dengan pendekatan berorientasi objek, yang menautkan setiap rekaman persiapan, pelaksanaan, dan penilaian ke sesi atau kelas asalnya.
-3. Mengimplementasikan dan menguji modul tersebut sehingga pemenuhan keenam indikator dapat dihitung atau ditunjukkan dan dapat ditelusuri ke buktinya.
+Batasan masalah penelitian ini adalah sebagai berikut:
 
-### 1.4.2 Manfaat
+1. Penelitian mencakup PKG-15 sampai PKG-20 Instrumen Monev Laboratorium UPNVJ 2026 v1.1 pada praktikum di Laboratorium FIK UPN "Veteran" Jakarta; PKG-16 dan PKG-17 hanya diterapkan pada sesi luring, dan PKG-17 hanya pada sesi yang modulnya mencantumkan bahan.  
+2. Modul dikembangkan sebagai kustomisasi Odoo 17 Community tanpa OpenEduCat dan tanpa *addon* Enterprise, sebagai bagian dari proyek LabFIK Compliance.  
+3. Data bersama (personel, jabatan, periode, ruang, mata kuliah, kelas, sesi, alat, dan bahan) berada di *addon* inti; penelitian ini hanya mengisi mata kuliah, kelas, dan sesi, memakai alur pengesahan modul Tata Kelola, dan membaca penugasan dari modul SDM.  
+4. Data alat hanya dibaca sebagai peringatan pada pemeriksaan kesiapan; kalibrasi, stok, inventaris, dan pemeliharaan alat maupun bahan tidak dikelola modul ini.  
+5. Jadwal fakultas masuk melalui impor berkas, sedangkan penilaian (LeADS) dan presensi rinci (SIMPEL) hanya ditautkan. Modul cukup menyimpan tautan bukti penilaian, rubrik, rekap kelengkapan penilaian per kelas, dan tautan presensi; nilai individu, NIM, dan nama praktikan tidak disalin, dan tidak ada integrasi langsung dengan SIAKAD, LeADS, maupun SIMPEL.  
+6. Rancangan dibatasi pada fitur yang dibutuhkan untuk membuktikan kriteria instrumen. Penjadwalan otomatis, kalender libur, pengingat, pemeriksaan per unit komputer, register insiden, survei pelaksanaan asisten, penyelarasan survei dengan EDOM, dan rekap honor asisten tidak dirancang; formulir pelaporan asisten untuk honor tetap berjalan di luar sistem.  
+7. Sistem menghitung persentase PKG-15 sampai PKG-18 dan persentase kelas berbukti PKG-19 serta menunjukkan kriteria tertinggi PKG-20 yang lengkap; skor akhir ditetapkan penilai. Persentase praktikan yang dinilai lengkap hanya bersifat indikatif karena berasal dari rekap per kelas. Data uji bersifat fiktif, sedangkan data nyata hanya dikutip sebagai angka agregat tanpa identitas pribadi.
+
+## **1.4.	Tujuan dan Manfaat**
+
+Penelitian ini bertujuan mengembangkan modul Odoo Pelaksanaan Praktikum yang:
+
+1. Mencatat persiapan praktikum, yaitu jadwal sesi bertanggal yang disahkan dan bebas bentrok, versi modul yang berlaku sebelum sesi, serta pemeriksaan kesiapan alat, perangkat lunak, utilitas, dan bahan per sesi (masalah 1 sampai 4).  
+2. Merekam pelaksanaan setiap sesi melalui jurnal yang diisi petugas yang hadir dan diverifikasi dosen kelas, serta perubahan sesi yang disetujui, sehingga keterlaksanaan seluruh sesi terencana dapat dihitung (masalah 5).  
+3. Menautkan bukti penilaian individual per kelas serta mengelola survei kepuasan beserta evaluasi dan tindak lanjutnya (masalah 6 dan 7).  
+4. Menampilkan status pemenuhan PKG-15 sampai PKG-20 yang tertelusur ke rekaman asalnya dan teruji kesesuaiannya dengan hitungan manual (masalah 8).
 
 Manfaat penelitian ini adalah sebagai berikut:
 
-1. Bagi LabFIK: jadwal, kesiapan, pelaksanaan, penilaian, dan kepuasan pengguna tercatat pada sesi dan periode yang sama, sehingga bentrok dan ketidaksiapan dapat diketahui sebelum sesi dan bukti monev tidak perlu dikumpulkan manual.
-2. Bagi laboran, asisten, dan dosen: pemeriksaan kesiapan, penerbitan modul, jurnal sesi beserta verifikasinya, dan tautan penilaian dilakukan melalui alur yang sama untuk setiap sesi, tanpa bergantung pada pelaporan untuk honor.
-3. Bagi proyek LabFIK Compliance: sesi bertanggal yang dihasilkan modul ini menjadi dasar bagi indikator lain, seperti penugasan petugas pada modul SDM.
-4. Bagi penelitian selanjutnya: rancangan modul dapat dikembangkan untuk fitur yang dibatasi pada penelitian ini, seperti integrasi langsung dengan sistem universitas.
+1. Bagi LabFIK, jadwal, kesiapan, pelaksanaan, penilaian, dan kepuasan pengguna tercatat pada sesi dan periode yang sama, sehingga bentrok dan ketidaksiapan diketahui sebelum sesi dimulai dan bukti monev terhimpun tanpa pengumpulan manual menjelang penilaian.  
+2. Bagi laboran, asisten, dan dosen, pemeriksaan kesiapan, penerbitan modul, pengisian dan verifikasi jurnal, serta penautan penilaian dikerjakan melalui alur yang sama untuk setiap sesi, terpisah dari pelaporan honor.  
+3. Bagi proyek LabFIK Compliance, sesi bertanggal yang dibangkitkan modul ini menjadi rujukan indikator lain, misalnya penugasan petugas pada modul SDM.  
+4. Bagi pengembangan keilmuan, penelitian ini memberi contoh penurunan kriteria instrumen mutu menjadi rekaman per sesi pada kustomisasi Odoo dengan UML dan pewarisan, yang dapat dikembangkan untuk fitur yang dibatasi di sini, seperti integrasi langsung dengan sistem akademik universitas.
 
-## 1.5 Jadwal Kegiatan
+## **1.5.	Jadwal Kegiatan**
 
-Jadwal kegiatan penelitian ditunjukkan pada Tabel 1.1. Tanggal untuk kegiatan yang sudah selesai diambil dari riwayat dokumen rancangan; tanggal kegiatan berikutnya belum ditetapkan.
+Penelitian ini memakai metode pengembangan *Water-Scrum-Fall* yang diuraikan pada subbab 2.2.4. Tahap analisis dan perancangan dilaksanakan sebelum *sprint* dan menghasilkan rancangan pada Bab II, sedangkan pengembangan dibagi menjadi empat *sprint* berdurasi satu bulan. Setiap *sprint* memuat penyesuaian desain berdasarkan hasil *sprint review* sebelumnya, sehingga rancangan utama tidak disusun ulang. Penyusunan laporan dimulai sejak *sprint* ketiga dan diselesaikan setelah pengujian akhir. Jadwal kegiatan ditunjukkan pada Tabel 1.1; kegiatan yang belum berjalan masih berupa rencana, sedangkan persetujuan akhir lembar wawancara masih menunggu KaLab.
 
-Tabel 1.1 Jadwal Kegiatan
+Tabel 1.1 Jadwal Kegiatan Penelitian
 
-| No | Kegiatan | Waktu | Status |
-|---|---|---|---|
-| 1 | Analisis indikator PKG-15 sampai PKG-20 dan studi dokumen | 14–16 November 2026 | Selesai (draf) |
-| 2 | Kebutuhan sistem dan proses bisnis TO-BE | 14–18 November 2026 | Selesai (draf) |
-| 3 | *Use case*, *expanded use case*, *conceptual model*, dan *design class diagram* | 16–18 November 2026 | Selesai (draf) |
-| 4 | Wawancara KaLab | November 2026 | Selesai; persetujuan akhir lembar wawancara menunggu KaLab |
-| 5 | Penyesuaian rancangan dengan hasil wawancara | 20 November 2026 | Selesai (draf) |
-| 6 | Penyusunan proposal (Bab I dan Bab II) | November 2026 | Berjalan |
-| 7 | Wawancara laboran | [diisi] | Belum |
-| 8 | Bimbingan dan revisi rancangan | [diisi] | Belum |
-| 9 | Implementasi modul | [diisi] | Belum |
-| 10 | Pengujian *black box*, kecocokan status monev, dan UAT | [diisi] | Belum |
-| 11 | Penyusunan laporan akhir | [diisi] | Belum |
+| No | Kegiatan | Nov 2026 |  |  |  | Des 2026 |  |  |  | Jan 2027 |  |  |  | Feb 2027 |  |  |  | Mar 2027 |  |  |  | Apr 2027 |  |  |  | Mei 2027 |  |  |  |
+| :---: | ----- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+|  |  | **1** | **2** | **3** | **4** | **1** | **2** | **3** | **4** | **1** | **2** | **3** | **4** | **1** | **2** | **3** | **4** | **1** | **2** | **3** | **4** | **1** | **2** | **3** | **4** | **1** | **2** | **3** | **4** |
+| **Analisis dan Perancangan** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 1 | Identifikasi masalah |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2 | Pengumpulan data (wawancara dan studi dokumen) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 3 | Analisis kebutuhan sistem |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 4 | Perancangan sistem (UML dan *wireframe*) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 5 | Penyusunan *product backlog* |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Pelaksanaan *Sprint* (*Scrum*)** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 6 | *Sprint planning* |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 7 | Penyesuaian desain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 8 | Implementasi |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 9 | Pengujian *black box* |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 10 | *Sprint review* |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 11 | *Sprint retrospective* |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Penyelesaian** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 12 | Pengujian akhir (kecocokan status monev dan UAT) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 13 | Penyusunan laporan |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-# BAB II RANCANGAN PROYEK
+Keterangan: ■ *Sprint 1*   ■ *Sprint 2*   ■ *Sprint 3*   ■ *Sprint 4*   ■ Di luar *sprint*
 
-## 2.1 Observasi
+# **BAB 2\. RANCANGAN PROYEK**
 
-Observasi bertujuan memahami cara LabFIK mengelola pelaksanaan praktikum saat ini dan membandingkannya dengan kriteria Instrumen Monev Laboratorium UPNVJ 2026, sebagai dasar usulan solusi pada subbab 2.2.
+## **2.1.	Observasi Kondisi Berjalan (AS-IS)**
 
-### 2.1.1 Metode Observasi
+Observasi menggambarkan pengelolaan praktikum LabFIK yang berjalan saat ini (*as-is*) dan membandingkannya dengan kriteria Instrumen Monev. Observasi dilakukan melalui studi dokumen dan data, wawancara tertulis dengan KaLab, serta telaah Instrumen Monev dan SNI ISO/IEC 17025:2017. Hasilnya menjadi dasar masalah pada subbab 1.2 dan usulan solusi pada subbab 2.2.
 
-Observasi dilakukan dengan tiga cara: studi dokumen dan data yang dipakai LabFIK untuk mengelola praktikum; telaah Instrumen Monev untuk PKG-15 sampai PKG-20 beserta klausul SNI ISO/IEC 17025:2017 yang dirujuknya; serta wawancara dengan KaLab pada November 2026 memakai lembar berisi pertanyaan umum dan 19 pertanyaan pelaksanaan praktikum (P1–P19). Jawaban wawancara dibedakan menjadi fakta yang bersumber dari situs resmi FIK, yang dipakai sebagai kondisi saat ini; usulan tata kelola, yang dipakai sebagai arahan rancangan dan tidak dianggap praktik yang sudah berjalan; serta hal yang masih perlu dikonfirmasi **[KONFIRMASI: persetujuan akhir lembar wawancara oleh KaLab]**. Wawancara dengan laboran belum dilaksanakan.
+### **2.1.1.	Metode Observasi**
 
-Dokumen yang dikaji ditunjukkan pada Tabel 2.1. Draf hanya dipakai sebagai pembanding format, bukan bukti kondisi laboratorium.
+Studi dokumen dan data dilakukan terhadap enam sumber yang berkaitan dengan pengelolaan praktikum LabFIK, seperti pada Tabel 2.1. Setiap sumber dibedakan menjadi dokumen atau data nyata dan draf. Dokumen berstatus draf hanya dipakai sebagai pembanding format, bukan sebagai bukti kondisi laboratorium. D2 dan D3 memuat data pribadi asisten dan dosen, sehingga yang diambil hanya struktur kolom dan angka agregat.
 
 Tabel 2.1 Dokumen yang Dikaji
 
-| No | Dokumen | Sifat | Periode | Indikator |
-|---|---|---|---|---|
-| D1 | Prosedur Operasional Baku (POB) Manajemen Praktikum dan Asistensi FIK, 17 langkah dan 10 lampiran | Nyata, belum disahkan | 2025 | PKG-15–20 |
-| D2 | *Sheet* Alokasi Pertemuan Asisten Praktikum | Data nyata | 2025/2026 Ganjil s.d. 2026/2027 Ganjil (3 periode) | PKG-15, 18 |
-| D3 | Google Form Pelaksanaan Asistensi Praktikum beserta *sheet* responsnya (1.147 laporan) | Data nyata | 2024/2025 Genap s.d. 2026/2027 Ganjil (4 periode) | PKG-15, 16, 18 |
-| D4 | Paket dokumen manajemen praktikum 2026 (23 dokumen) | Draf **[VALIDASI ke KaLab]** | 2026 | PKG-15–20 |
-| D5 | Paket dokumen monev laboratorium | Draf | 2026 | PKG-15–20 |
-| D6 | Lembar wawancara KaLab beserta panduan validasinya | Data primer; jawaban berupa fakta situs FIK, usulan tata kelola, atau hal yang perlu dikonfirmasi | November 2026 | PKG-15–20 |
+| Kode | Dokumen | Sifat dan Periode | Indikator |
+| :---- | :---- | :---- | :---- |
+| D1 | Prosedur Operasional Baku (POB) Manajemen Praktikum dan Asistensi FIK, 17 langkah dan 10 lampiran | Dokumen nyata, belum disahkan; 2025 | PKG-15–20 |
+| D2 | Lembar Alokasi Pertemuan Asisten Praktikum | Data nyata; 2025/2026 Ganjil sampai 2026/2027 Ganjil (3 periode) | PKG-15, 18 |
+| D3 | Google Form Pelaksanaan Asistensi Praktikum beserta lembar responsnya (1.147 laporan) | Data nyata; 2024/2025 Genap sampai 2026/2027 Ganjil (4 periode) | PKG-15–19 |
+| D4 | Paket dokumen manajemen praktikum 2026 (23 dokumen) | Draf yang belum divalidasi; 2026 | PKG-15–20 |
+| D5 | Paket dokumen monev laboratorium | Draf; 2026 | PKG-15–20 |
+| D6 | Lembar wawancara KaLab | Data primer; November 2026 | PKG-15–20 |
 
-D2 dan D3 memuat data pribadi asisten dan dosen, sehingga yang diambil hanya struktur kolom dan angka agregat. Dokumen nyata tidak ditemukan untuk jadwal kuliah praktikum bertanggal, daftar perangkat lunak dan lisensinya, stok bahan, rubrik penilaian, rekap nilai, dan hasil survei kepuasan.
+Dokumen nyata tidak ditemukan untuk jadwal kuliah praktikum bertanggal, daftar perangkat lunak beserta lisensinya, stok bahan, rubrik penilaian, rekap nilai, maupun hasil survei kepuasan.
 
-### 2.1.2 Kondisi Saat Ini
+Wawancara tertulis dengan KaLab dilakukan pada November 2026 dan memuat pertanyaan umum serta 19 pertanyaan pelaksanaan praktikum (P1–P19). Daftar pertanyaan dan jawabannya dimuat pada Lampiran 1\. Sesuai panduan validasi pada lembar wawancara, jawaban dibedakan menjadi tiga jenis: fakta yang bersumber dari situs resmi FIK, yang dipakai sebagai kondisi saat ini; usulan tata kelola, yang dipakai sebagai arahan rancangan dan tidak dianggap praktik yang sudah berjalan; serta hal yang masih perlu dikonfirmasi kepada pemilik dokumen. Wawancara dengan laboran belum dilaksanakan, sehingga kondisi saat ini terutama bersumber dari dokumen dan data. Kriteria PKG-15 sampai PKG-20 beserta klausul SNI ISO/IEC 17025:2017 yang dirujuknya dipakai sebagai patokan untuk menilai kesenjangan.
 
-Angka pada subbab ini adalah olahan penulis atas D2 dan D3 dan hanya dikutip sebagai angka agregat **[KONFIRMASI: izin KaLab mengutip angka agregat]**.
+### **2.1.2.	Kondisi Saat Ini**
 
-**Prosedur.** POB Manajemen Praktikum dan Asistensi (D1) sudah disusun dalam lima kelompok tahap, yaitu perencanaan, pelaksanaan, evaluasi, pengendalian, dan peningkatan, tetapi belum disahkan: nomor dokumen, tanggal efektif, dan lembar pengesahan masih kosong.
+Kondisi saat ini diuraikan mengikuti urutan pengelolaan praktikum dalam satu semester, mulai dari penyusunan jadwal sampai evaluasi. Angka pada subbab ini adalah olahan penulis atas D2 dan D3.
 
-**Jadwal dan ruang.** POB menyebut asisten berkoordinasi dengan dosen berdasarkan tabel jadwal kelas, tetapi tabel tersebut tidak dilampirkan dan berada di luar laboratorium. Pada D2, kolom hari, jam mulai, dan jam selesai kosong di seluruh 222 baris kelas selama tiga periode, dan tidak ada kolom ruang maupun jumlah mahasiswa. Laboratorium tidak memegang daftar sesi bertanggal, sehingga jumlah sesi yang seharusnya terlaksana tidak dapat dihitung dan bentrok ruang tidak dapat diperiksa sebelum semester. POB juga tidak mengatur pemakaian laboratorium di luar praktikum maupun penyelesaian bentrok. Menurut KaLab, yang merujuk situs resmi FIK, pemakaian ruang di luar praktikum diajukan melalui formulir daring peminjaman ruang yang memuat pemohon, tujuan, waktu, jumlah peserta, ruang, dan kebutuhan fasilitas **[VALIDASI]**, tetapi rekaman keputusan dan pemeriksaan bentroknya tidak ditemukan.
+Pada sisi prosedur, POB Manajemen Praktikum dan Asistensi (D1) sudah disusun dalam lima kelompok tahap, yaitu perencanaan, pelaksanaan, evaluasi, pengendalian, dan peningkatan, tetapi belum disahkan: nomor dokumen, tanggal efektif, dan lembar pengesahannya masih kosong.
 
-**Modul.** Template modul pada lampiran POB memiliki kolom penyusun, pereviu, dan pengesah, tetapi tanpa nomor versi. Dalam praktik, asisten mengunggah ulang modul pada setiap laporan: dari 1.064 laporan yang memuat modul, terdapat 1.062 berkas berbeda, sehingga tidak ada modul acuan yang dapat dibuktikan tersedia sebelum sesi.
+Pada jadwal dan ruang, POB menyebut asisten berkoordinasi dengan dosen berdasarkan tabel jadwal kelas, tetapi tabel tersebut tidak dilampirkan dan dipegang di luar laboratorium. Pada D2, kolom hari, jam mulai, dan jam selesai kosong di seluruh 222 baris kelas selama tiga periode, dan tidak ada kolom ruang maupun jumlah mahasiswa. Laboratorium tidak memegang daftar sesi bertanggal, sehingga jumlah seluruh sesi yang seharusnya terlaksana, termasuk pada kelas tanpa asisten, tidak dapat dihitung dan bentrok ruang tidak dapat diperiksa sebelum semester. POB juga tidak mengatur pemakaian laboratorium di luar praktikum maupun penyelesaian bentrok. Menurut KaLab, situs resmi FIK menyediakan formulir daring peminjaman ruang laboratorium, tetapi rekaman keputusan dan pemeriksaan bentroknya tidak ditemukan.
 
-**Kesiapan sarana dan bahan.** POB merancang pemantauan kesiapan oleh laboran per kelas dan per ruang, tetapi dalam praktik kesiapan dicatat asisten melalui D3 sesudah sesi. Sebanyak 104 laporan menyatakan "Siap" sekaligus mencatat kendala, dan 11 sesi "Belum Siap" tetap dilaksanakan tanpa keputusan tunda. Kendala sarana muncul pada sekitar 14% laporan, terutama komputer (31 laporan), jaringan (27), perangkat lunak (22), proyektor dan audio (16), serta jumlah komputer yang kurang (8). Jejak bahan habis pakai hanya ada pada tiga laporan (praktik *crimping* kabel jaringan), sejalan dengan keterangan KaLab bahwa hanya sebagian kegiatan yang memakai bahan fisik, seperti sensor, mikrokontroler, dan filamen.
+Pada modul praktikum, templat modul pada lampiran POB memiliki kolom penyusun, pereviu, dan pengesah, tetapi tanpa nomor versi. Dalam praktik, asisten mengunggah ulang modul pada setiap laporan: dari 1.064 laporan yang memuat modul terdapat 1.062 berkas berbeda, sehingga tidak ada modul acuan yang dapat dibuktikan tersedia sebelum sesi.
 
-**Pelaksanaan sesi.** D3 hanya diisi asisten dan direkap per asisten untuk keperluan honor, bukan sebagai bukti mutu. Akibatnya, kelas tanpa asisten, yaitu 56%, 42%, dan 56% dari seluruh kelas pada tiga periode, tidak memiliki rekaman, dan pada kelas berasisten pun laporan hanya mencakup 75% dan 64% sesi. Terdapat 62 laporan ganda, 148 laporan (13%) dengan durasi tidak valid, median keterlambatan pelaporan hingga 29,5 hari pada periode terburuk, 55 sesi daring tanpa persetujuan tercatat, dan 70 laporan dengan asisten yang berbeda dari rencana. Presensi laboran tidak dicatat, presensi praktikan hanya berupa jumlah, penyesuaian jadwal diserahkan kepada asisten tanpa formulir yang dilampirkan, dan tidak ada pemeriksaan laporan sebelum direkap.
+Pada kesiapan sarana dan bahan, POB merancang pemantauan kesiapan oleh laboran per kelas dan per ruang, tetapi dalam praktik kesiapan dicatat asisten melalui D3 sesudah sesi. Sebanyak 104 laporan menyatakan "Siap" sekaligus mencatat kendala, dan 11 sesi berstatus "Belum Siap" tetap dilaksanakan tanpa keputusan tunda. Kendala sarana muncul pada sekitar 14% laporan, terutama komputer (31 laporan), jaringan (27), perangkat lunak (22), proyektor dan audio (16), serta jumlah komputer yang kurang (8). Jejak bahan habis pakai hanya ada pada tiga laporan, yaitu praktik *crimping* kabel jaringan, sejalan dengan keterangan KaLab bahwa kegiatan tertentu dapat memakai bahan fisik, seperti sensor, mikrokontroler, dan filamen, yang jenisnya masih perlu dipastikan per mata kuliah.
 
-**Penilaian.** Penilaian praktikan dikerjakan dosen di LeADS UPNVJ. Formulir laporan dan lembar asistensi tidak memiliki kolom nilai, rubrik, atau umpan balik, dan template modul hanya mencantumkan bobot nilai, sehingga laboratorium tidak memegang bukti penilaian individual.
+Pada pelaksanaan sesi, D3 hanya diisi asisten dan direkap per asisten untuk keperluan honor, bukan sebagai bukti mutu. Akibatnya, kelas tanpa asisten, yaitu 56%, 42%, dan 56% dari seluruh kelas pada tiga periode, tidak memiliki rekaman, dan pada kelas berasisten pun laporan hanya mencakup 258 dari 344 pertemuan (75%) pada 2025/2026 Ganjil dan 415 dari 644 pertemuan (64%) pada 2025/2026 Genap. Terdapat 62 laporan ganda, 148 laporan (13%) dengan durasi tidak valid, median keterlambatan pelaporan hingga 29,5 hari pada periode terburuk, 55 sesi daring tanpa persetujuan tercatat, dan 70 laporan dengan asisten yang berbeda dari rencana. Presensi laboran tidak dicatat, presensi praktikan hanya berupa jumlah, penyesuaian jadwal diserahkan kepada asisten tanpa formulir, dan laporan tidak diperiksa sebelum direkap.
 
-**Kepuasan pengguna.** Kuesioner peserta pada lampiran POB berisi 15 butir skala 1–5 dan satu butir saran, meminta nama praktikan, tidak memuat butir keselamatan dan akses, serta tidak menetapkan populasi dan target responden. Menurut KaLab, situs FIK juga menyediakan formulir Survei Layanan Laboratorium dan survei pelaksanaan asisten **[VALIDASI]**, tetapi data respons dan tindak lanjutnya tidak ditemukan **[KONFIRMASI: lokasi data respons]**. POB sudah memiliki lembar evaluasi kendala dengan pola penyebab, solusi, penanggung jawab, dan tenggat yang dapat dijadikan dasar rencana tindak lanjut.
+Pada penilaian, nilai dikerjakan dosen di luar laboratorium, yaitu pada LMS UPNVJ (LeADS) dan sistem akademik (D6). Formulir laporan dan lembar asistensi tidak memiliki kolom nilai, rubrik, atau umpan balik, dan templat modul hanya mencantumkan bobot nilai, sehingga laboratorium tidak memegang bukti penilaian individual.
 
-**Aliran informasi.** Dari struktur D1–D3, informasi praktikum mengalir melalui media terpisah: jadwal kelas dari fakultas, alokasi asisten di D2, laporan sesi di D3 yang direkap untuk honor, modul sebagai lampiran laporan, nilai di LeADS, dan presensi rinci di SIMPEL. Tidak ada data yang menghubungkan rencana sesi, kesiapan, pelaksanaan, dan penilaian, sehingga satu indikator monev harus dijawab dengan mencocokkan beberapa media secara manual. KaLab mengidentifikasi kendala yang sejalan, yaitu data jadwal dari banyak pihak, pencatatan yang tersebar, dan bukti yang tidak berada dalam satu repositori, dengan catatan bahwa daftar kendala aktual masih perlu divalidasi.
+Pada kepuasan pengguna, kuesioner peserta pada lampiran POB berisi 15 butir skala 1–5 dan satu butir saran, meminta nama praktikan, tidak memuat butir keselamatan dan akses, serta tidak menetapkan populasi dan target responden. Menurut KaLab, situs FIK juga menyediakan formulir Survei Layanan Laboratorium dan survei pelaksanaan asisten, tetapi data respons dan tindak lanjutnya tidak ditemukan. POB sudah memiliki lembar evaluasi kendala dengan pola penyebab, solusi, penanggung jawab, dan tenggat yang dapat dijadikan dasar rencana tindak lanjut.
 
-**Arahan KaLab untuk rancangan.** KaLab juga memberi arahan tata kelola yang dipakai pada subbab 2.3 dan, karena berupa usulan, tidak dimasukkan ke kondisi saat ini: (1) laboratorium memetakan kelas ke ruang berdasarkan kapasitas dan spesifikasi, dan pejabat pengesah jadwal perlu ditetapkan; (2) modul disusun dosen pengampu atau koordinator mata kuliah, diberi versi, tanggal, dan pihak yang menyetujui, dan perubahan mendadak wajib disertai catatan revisi; (3) kesiapan diperiksa dengan daftar periksa singkat sebelum setiap sesi; (4) catatan sesi diisi asisten atau dosen yang hadir, diperiksa dosen pengampu, dan laporan ganda atau tidak sesuai dikembalikan untuk diperbaiki, bukan dihapus; (5) nilai resmi tetap di sistem akademik, dan laboratorium cukup menyimpan rubrik, tautan, serta rekap kelengkapan penilaian per kelas; (6) survei dilaksanakan di akhir semester untuk mahasiswa, dosen, asisten, dan pengguna ruang, lalu ditindaklanjuti dengan penanggung jawab dan tenggat; serta (7) hak akses berbasis peran, dengan admin atau sekretariat laboratorium mengelola formulir dan jadwal.
+Dari sisi alur informasi, struktur D1 sampai D3 menunjukkan bahwa informasi praktikum mengalir melalui media yang terpisah: jadwal kelas dari fakultas, alokasi asisten di D2, laporan sesi di D3 yang direkap untuk honor, modul sebagai lampiran laporan, nilai di LeADS, dan presensi rinci di SIMPEL. Tidak ada data yang menghubungkan rencana sesi, kesiapan, pelaksanaan, dan penilaian, sehingga satu indikator monev harus dijawab dengan mencocokkan beberapa media secara manual. KaLab mengidentifikasi kendala yang sejalan, yaitu data jadwal dari banyak pihak, pencatatan yang tersebar, dan bukti yang tidak berada dalam satu repositori, dengan catatan bahwa daftar kendala aktual masih perlu divalidasi.
 
-### 2.1.3 Kesenjangan terhadap Instrumen
+KaLab juga memberikan arahan tata kelola yang dipakai pada subbab 2.3. Karena berupa usulan, arahan ini tidak dimasukkan ke kondisi saat ini: (1) laboratorium memetakan kelas ke ruang berdasarkan kapasitas dan spesifikasi, dan pejabat pengesah jadwal perlu ditetapkan, sedangkan pemakaian di luar praktikum diajukan dengan mencantumkan pemohon, tujuan, waktu, jumlah peserta, ruang, dan kebutuhan fasilitas; (2) modul disusun dosen pengampu atau koordinator mata kuliah, diberi versi, tanggal, dan pihak yang menyetujui, dan perubahan mendadak wajib disertai catatan revisi; (3) kesiapan diperiksa dengan daftar periksa singkat sebelum setiap sesi, dan status siap atau tunda ditetapkan KaLab atau petugas yang diberi kewenangan; (4) catatan sesi diisi asisten atau dosen yang hadir, diperiksa dosen pengampu, dan laporan ganda atau tidak sesuai dikembalikan untuk diperbaiki, bukan dihapus; (5) nilai resmi tetap di sistem akademik, sedangkan laboratorium cukup menyimpan rubrik, tautan, dan rekap kelengkapan penilaian per kelas; (6) survei dilaksanakan di akhir semester untuk mahasiswa, dosen, asisten, dan pengguna ruang, lalu ditindaklanjuti dengan penanggung jawab dan tenggat; serta (7) hak akses berbasis peran, dengan admin atau sekretariat laboratorium mengelola formulir dan jadwal.
 
-Perbandingan kriteria setiap indikator dengan kondisi saat ini, beserta sumber datanya, ditunjukkan pada Tabel 2.2.
+### **2.1.3.	Kesenjangan terhadap Instrumen**
+
+Perbandingan kriteria setiap indikator dengan kondisi saat ini ditunjukkan pada Tabel 2.2.
 
 Tabel 2.2 Kesenjangan Kondisi Saat Ini terhadap Instrumen Monev
 
-| Indikator | Kriteria instrumen (ringkas) | Kondisi saat ini (sumber) | Kesenjangan |
-|---|---|---|---|
-| PKG-15 Jadwal dan modul tersedia sebelum kegiatan | C1 jadwal sah dan dipublikasikan sebelum sesi; C2 tanpa bentrok ruang; C3 sesuai kapasitas ruang; C4 modul berlaku tersedia sebelum sesi | Hari dan jam kosong di 222 baris kelas, tanpa ruang dan jumlah mahasiswa; bentrok dan pemakaian lab lain tidak diatur POB; keputusan peminjaman ruang tidak terekam; modul tanpa versi (1.062 berkas berbeda dari 1.064 laporan) (D1, D2, D3, D6) | Belum ada jadwal sesi yang disahkan, pemeriksaan bentrok dan kapasitas, serta modul berversi |
-| PKG-16 Alat dan perangkat lunak siap sebelum sesi | S1 diperiksa sebelum sesi; S2 semua butir wajib siap; S3 perangkat lunak sesuai modul dan berlisensi; S4 keputusan siap atau tunda tercatat | Dicatat asisten sesudah sesi; 104 laporan "Siap" dengan kendala; 11 sesi "Belum Siap" tetap berjalan (D3) | Belum ada pemeriksaan oleh laboran sebelum sesi dengan keputusan yang tercatat |
-| PKG-17 Bahan sesuai sebelum sesi (bersyarat) | B1 bahan diperiksa sebelum sesi; B2 jumlah, mutu, dan label sesuai; B3 penggantian bahan disetujui | Jejak bahan hanya pada 3 laporan (D3) | Belum ada daftar bahan per modul dan pemeriksaannya |
-| PKG-18 Sesi terlaksana sesuai jadwal | C1 terlaksana; C2 sesuai jadwal atau perubahan disetujui; C3 durasi memenuhi; C4 sesuai modul; C5 presensi dan *log book* lengkap | Pencatatan untuk honor dan tidak diperiksa; 42–56% kelas tanpa rekaman; cakupan laporan 64–75%; laporan ganda, durasi tidak valid, terlambat; perubahan sesi tanpa persetujuan (D2, D3) | Belum ada satu jurnal per sesi untuk semua kelas yang diperiksa penanggung jawab kelas, dan belum ada perubahan sesi yang disetujui |
-| PKG-19 Penilaian individual | P1 bukti unjuk kerja individual; P2 rubrik; P3 umpan balik; P4 remediasi | Penilaian di LeADS; laboratorium tidak memegang bukti; rubrik belum ada (D1, D3) | Belum ada tautan bukti penilaian per kelas dan rubrik pada modul |
-| PKG-20 Kepuasan pengguna | K1 survei ditetapkan; K2 mencakup enam aspek dan target respons; K3 dilaksanakan dan dianalisis; K4 ditindaklanjuti dan dibandingkan antarperiode | Kuesioner POB dan formulir survei situs FIK ada, tetapi data respons dan tindak lanjut tidak ditemukan; kuesioner POB belum mencakup keselamatan dan akses (D1, D6) | Belum ada survei per periode yang ditetapkan, dianalisis, dan ditindaklanjuti |
-
-Kesenjangan ini menunjukkan bahwa masalah utamanya bukan ketiadaan kegiatan, melainkan ketiadaan rekaman yang dibuat pada saat kegiatan oleh orang yang bertanggung jawab, sehingga kegiatan tidak dapat dibuktikan saat monev.
-
-### 2.1.4 Pelaku dan Perannya Saat Ini
-
-Pelaku pengelolaan praktikum menurut POB dan data yang dikaji, beserta posisinya terhadap sistem usulan, ditunjukkan pada Tabel 2.3.
-
-Tabel 2.3 Pelaku Pengelolaan Praktikum
-
-| No | Pelaku | Peran saat ini | Posisi terhadap sistem usulan |
-|---|---|---|---|
-| 1 | Kepala Laboratorium | Mengelola praktikum, meninjau alokasi, mengevaluasi kendala dan kuesioner | Pengguna sistem |
-| 2 | Laboran dan teknisi (termasuk admin atau sekretariat laboratorium bila ada) | Menyiapkan sarana, memantau alokasi dan kesiapan secara manual | Pengguna sistem dengan hak akses laboran **[KONFIRMASI: peran admin]** |
-| 3 | Asisten praktikum | Membantu sesi, melaporkan sesi melalui Google Form untuk honor | Pengguna sistem |
-| 4 | Dosen | Memberi materi, memperbarui modul, menilai di LeADS | Pengguna sistem; menerbitkan modul (koordinator mata kuliah) dan memverifikasi jurnal sesi kelasnya |
-| 5 | Praktikan dan pengguna ruang | Mengikuti praktikum atau memakai ruang, mengisi kuesioner dan formulir peminjaman | Mengisi survei tanpa akun; permintaan peminjaman dicatat laboran |
-| 6 | Tim jadwal fakultas | Menyusun jadwal kelas praktikum | Di luar sistem; berkasnya diimpor laboran setelah kelas dipetakan ke ruang oleh laboratorium |
-| 7 | Koordinator Program Studi, Wakil Dekan, Dekan, Tata Usaha | Mengajukan dan menyetujui alokasi, mengesahkan POB, mengurus honor | Di luar sistem |
-| 8 | LeADS, SIMPEL, Google Form | Penilaian, presensi rinci, laporan sesi | LeADS dan SIMPEL ditautkan; Google Form digantikan |
-
-## 2.2 Usulan Solusi
-
-### 2.2.1 Gambaran Solusi
-
-Solusi yang diusulkan adalah modul Pelaksanaan Praktikum di atas Odoo 17 Community sebagai bagian dari sistem LabFIK Compliance, yang memegang PKG-15 sampai PKG-20 dan membangkitkan Sesi praktikum yang juga dipakai modul lain. Benang merahnya, setiap sesi dapat ditelusuri dari rencana, kesiapan, pelaksanaan, sampai penilaian, dan direkam saat kegiatan terjadi oleh orang yang bertugas. Sesi bertanggal menjadi tulang punggung: jadwal membangkitkan sesi, laboran memeriksa kesiapannya, petugas mengirim jurnalnya, dan dosen kelas memverifikasinya. Versi modul menjadi daftar kebutuhan, karena perangkat lunak, bahan, dan rubrik yang tercantum di dalamnya menjadi acuan pemeriksaan kesiapan dan penilaian. Status indikator tidak diisi manual, tetapi dihitung dari rekaman tersebut. Susunan addon dan pembagian tanggung jawab antarmodul dijelaskan pada subbab 2.3.1.
-
-### 2.2.2 Fitur Utama
-
-Rancangan dibatasi dengan prinsip titik tengah (*sweet spot*): setiap kriteria instrumen harus dapat dibuktikan, tetapi fitur yang tidak dibutuhkan untuk itu dan menambah kerumitan tidak dirancang. Lapis Inti adalah fitur yang bila tidak ada membuat suatu kriteria tidak terbukti, sedangkan lapis Pelengkap memperkuat rancangan dengan biaya kecil. Fitur per area ditunjukkan pada Tabel 2.4, sedangkan fitur yang tidak dirancang sesuai dengan batasan masalah pada subbab 1.3.
-
-Tabel 2.4 Fitur Utama per Area
-
-| Area | Inti | Pelengkap |
-|---|---|---|
-| Jadwal dan modul (PKG-15) | Impor jadwal kelas dan pembangkitan sesi bertanggal; pemeriksaan bentrok ruang dan kapasitas; penetapan jadwal yang disahkan dan ditandatangani; pengajuan pemakaian laboratorium dengan persetujuan; versi modul berisi berkas, perangkat lunak, bahan, dan rubrik yang disetujui dosen koordinator mata kuliah; jadwal terpadu dan rekaman konflik | Impor mata kuliah dan kelas dari *sheet* alokasi; penarikan pengajuan; notifikasi pengajuan dan keputusan |
-| Kesiapan (PKG-16, 17) | Pemeriksaan kesiapan per sesi dengan butir per kategori dan keputusan siap atau tunda; butir bahan dengan persetujuan penggantian | Rekap kesiapan per ruang; peringatan alat yang tidak tersedia dari master alat bersama |
-| Pelaksanaan (PKG-18) | Jurnal sesi berisi jam aktual, modul yang dipakai, presensi petugas, jumlah praktikan hadir, dan *log book*; verifikasi jurnal oleh dosen kelas dengan pengembalian beralasan; perubahan sesi dengan persetujuan dan sesi pengganti | Rekap keterlaksanaan per kelas; penanda jurnal terlambat; penanda petugas yang tidak sesuai penugasan |
-| Penilaian (PKG-19) | Tautan bukti penilaian LeADS per kelas; rubrik pada versi modul | Rekap kelengkapan penilaian per kelas berupa berkas rekap dan jumlah praktikan yang dinilai lengkap, tanpa data per praktikan |
-| Kepuasan (PKG-20) | Survei per periode dengan enam aspek, populasi, dan target respons; respons anonim; evaluasi dan rencana tindak lanjut; penilaian efektivitas | Pembatalan penetapan survei sebelum dibuka |
-| Status monev | Persentase PKG-15–18, persentase kelas berbukti PKG-19 (ditambah persentase indikatif praktikan lengkap bila ada rekap), kriteria tertinggi PKG-20, laporan bukti untuk penilai | — |
-
-Hubungan masalah M1–M8 (butir 1–8 subbab 1.2) dengan kebutuhan, usulan solusi, dan kriteria yang dibuktikan ditunjukkan pada Tabel 2.5.
-
-Tabel 2.5 Matriks Masalah, Kebutuhan, dan Usulan Solusi
-
-| Masalah | Kebutuhan | Usulan solusi (fitur) | Kriteria |
-|---|---|---|---|
-| M1. Jadwal sesi bertanggal yang disahkan tidak ada; bentrok dan kapasitas tidak diperiksa; pemakaian lab lain tidak tercatat | KF-PRK-01–11, 45, 47, 49 | Sesi dibangkitkan dari jadwal kelas, diperiksa bentrok dan kapasitasnya, lalu disahkan; pemakaian lab diajukan dan diputuskan (impor jadwal, penetapan jadwal, pemakaian laboratorium, laporan jadwal) | PKG-15 C1–C3 |
-| M2. Modul tidak berversi dan tidak terbukti tersedia sebelum sesi | KF-PRK-12–14 | Satu versi modul berlaku per mata kuliah per periode, disetujui dosen koordinator, berisi berkas, rubrik, perangkat lunak, dan bahan (versi modul) | PKG-15 C4 |
-| M3. Kesiapan dicatat asisten sesudah sesi, tanpa keputusan tunda | KF-PRK-15–18, 21, 52 | Pemeriksaan oleh laboran sebelum sesi dengan butir dari modul dan keputusan siap atau tunda (pemeriksaan kesiapan) | PKG-16 S1–S4 |
-| M4. Bahan tidak diperiksa dan penggantiannya tidak tercatat | KF-PRK-19, 20 | Butir bahan dari daftar bahan modul; penggantian disetujui dosen kelas (butir bahan, persetujuan substitusi) | PKG-17 B1–B3 (bersyarat) |
-| M5. Pelaksanaan dicatat untuk honor; kelas tanpa asisten tidak terekam; laporan tidak diperiksa; perubahan sesi tanpa persetujuan | KF-PRK-22–30, 46, 47, 49, 51, 53, 54 | Satu jurnal per sesi untuk semua kelas, diverifikasi dosen kelas; perubahan sesi diputuskan KaLab (jurnal sesi, verifikasi jurnal, perubahan sesi, laporan pelaksanaan) | PKG-18 C1–C5 |
-| M6. Bukti penilaian individual dan rubrik tidak ada di laboratorium | KF-PRK-31, 32, 55 | Tautan bukti penilaian LeADS per kelas, rubrik pada versi modul, dan rekap kelengkapan sebagai pelengkap (penilaian kelas) | PKG-19 P1–P4 |
-| M7. Survei tanpa data respons, belum mencakup seluruh aspek, dan tidak ditindaklanjuti | KF-PRK-33–38, 48 | Survei per periode yang ditetapkan, diisi anonim, dievaluasi, dan dinilai efektivitas tindak lanjutnya (survei, evaluasi survei, laporan survei) | PKG-20 K1–K4 |
-| M8. Status indikator dihitung manual dan tidak tertelusur | KF-PRK-39–44 | Status dihitung dari rekaman dan setiap angka tertaut ke sumbernya (status monev, laporan bukti) | PKG-15–20 |
-
-### 2.2.3 Kebutuhan Sistem
-
-Kebutuhan fungsional dibedakan menjadi kebutuhan tampak (*evident*), yang dikerjakan pengguna melalui sistem, dan tersembunyi (*hidden*), yang dikerjakan sistem tanpa diminta (Wazlawick, 2024, hlm. 51). Modul ini memiliki 54 kebutuhan fungsional, yaitu 43 lapis Inti dan 11 lapis Pelengkap. KF-PRK-53 sampai 55 ditambahkan dari hasil wawancara KaLab, dan kebutuhan impor nilai (KF-PRK-50) dihapus tanpa memakai ulang nomornya. Ringkasannya ditunjukkan pada Tabel 2.6; rinciannya dimuat di lampiran.
-
-Tabel 2.6 Ringkasan Kebutuhan Fungsional
-
-| Kelompok | Kode | Isi ringkas | Inti | Pelengkap |
-|---|---|---|---|---|
-| A. Jadwal dan sesi | KF-PRK-01–11 | Mengelola mata kuliah dan kelas, impor jadwal dan pembangkitan sesi, penolakan bentrok, peringatan kapasitas, penetapan jadwal, pemakaian laboratorium, jadwal terpadu, rekaman konflik | 10 | 1 |
-| B. Versi modul | KF-PRK-12–14 | Menerbitkan versi modul, menjaga satu versi berlaku, membaca modul berlaku | 3 | 0 |
-| C. Kesiapan | KF-PRK-15–21 | Pemeriksaan kesiapan, butir otomatis dari modul, lisensi, keputusan, butir bahan, persetujuan penggantian, rekap kesiapan | 6 | 1 |
-| D. Pelaksanaan sesi | KF-PRK-22–30 | Jurnal sesi, presensi petugas, *log book*, pengiriman jurnal, status sesi, perubahan sesi, rekap keterlaksanaan, penanda terlambat | 7 | 2 |
-| E. Penilaian | KF-PRK-31–32 | Penilaian kelas dengan tautan LeADS, daftar belum lengkap | 1 | 1 |
-| F. Kepuasan | KF-PRK-33–38 | Menyusun dan menetapkan survei, mengisi survei, evaluasi dan tindak lanjut, efektivitas, rekap per aspek | 6 | 0 |
-| G. Status monev | KF-PRK-39–44 | Persentase dan kriteria tertinggi, laporan bukti, pengaturan modul, jejak audit | 6 | 0 |
-| H. Temuan tabel status × transisi | KF-PRK-45–52 | Pencabutan jadwal, penolakan perubahan, penarikan pengajuan, pembatalan penetapan survei, notifikasi, penanda penugasan, pembacaan master alat (KF-PRK-50 dihapus) | 2 | 5 |
-| I. Hasil wawancara KaLab | KF-PRK-53–55 | Verifikasi jurnal oleh dosen kelas, pengembalian jurnal beralasan, rekap kelengkapan penilaian per kelas | 2 | 1 |
-| **Jumlah** | | | **43** | **11** |
-
-Kebutuhan nonfungsional dikelompokkan menurut karakteristik mutu ISO/IEC 25010 (International Organization for Standardization, 2011) dan hanya diisi untuk karakteristik yang dibutuhkan (Wazlawick, 2024, hlm. 51), seperti pada Tabel 2.7.
+| Indikator | Kriteria Instrumen | Kondisi Saat Ini (Sumber) | Kesenjangan |
+| :---- | :---- | :---- | :---- |
+| PKG-15 | C1 jadwal sah dan dipublikasikan sebelum sesi; C2 tanpa bentrok ruang; C3 sesuai kapasitas ruang; C4 modul berlaku tersedia sebelum sesi | Hari dan jam kosong di 222 baris kelas, tanpa ruang dan jumlah mahasiswa; bentrok dan pemakaian lab lain tidak diatur POB; keputusan peminjaman ruang tidak terekam; modul tanpa versi (D1, D2, D3, D6) | Belum ada jadwal sesi yang disahkan, pemeriksaan bentrok dan kapasitas, serta modul berversi |
+| PKG-16 | S1 diperiksa sebelum sesi; S2 semua butir wajib siap; S3 perangkat lunak sesuai modul dan berlisensi; S4 keputusan siap atau tunda tercatat | Dicatat asisten sesudah sesi; 104 laporan "Siap" dengan kendala; 11 sesi "Belum Siap" tetap berjalan (D3) | Belum ada pemeriksaan oleh laboran sebelum sesi dengan keputusan yang tercatat |
+| PKG-17 | B1 bahan diperiksa sebelum sesi; B2 jumlah, mutu, dan label sesuai; B3 penggantian bahan disetujui | Jejak bahan hanya pada 3 laporan (D3) | Belum ada daftar bahan per modul dan pemeriksaannya |
+| PKG-18 | C1 terlaksana; C2 sesuai jadwal atau perubahan disetujui; C3 durasi memenuhi; C4 sesuai modul; C5 presensi lengkap dan *log book* | Pencatatan untuk honor dan tidak diperiksa; 42–56% kelas tanpa rekaman; cakupan laporan 64–75%; laporan ganda, durasi tidak valid, dan terlambat; perubahan sesi tanpa persetujuan (D2, D3) | Belum ada satu jurnal per sesi untuk semua kelas yang diperiksa penanggung jawab kelas, dan belum ada perubahan sesi yang disetujui |
+| PKG-19 | P1 bukti unjuk kerja individual; P2 rubrik; P3 umpan balik; P4 remediasi | Penilaian di LeADS; laboratorium tidak memegang bukti; rubrik belum ada (D1, D3) | Belum ada tautan bukti penilaian per kelas dan rubrik pada modul |
+| PKG-20 | K1 survei ditetapkan; K2 mencakup enam aspek dan target respons; K3 dilaksanakan dan dianalisis; K4 ditindaklanjuti dan dibandingkan antarperiode | Kuesioner POB dan formulir survei situs FIK ada, tetapi data respons dan tindak lanjut tidak ditemukan; kuesioner POB belum mencakup keselamatan dan akses (D1, D6) | Belum ada survei per periode yang ditetapkan, dianalisis, dan ditindaklanjuti |
 
-Tabel 2.7 Kebutuhan Nonfungsional
-
-| Kode | Kebutuhan | Karakteristik |
-|---|---|---|
-| KNF-PRK-01 | Berjalan di Odoo 17 Community tanpa OpenEduCat dan tanpa addon Enterprise | *Compatibility* |
-| KNF-PRK-02 | Hak akses berbasis grup pengguna; dosen dan asisten hanya mengakses data kelasnya | *Security* |
-| KNF-PRK-03 | Data per praktikan tidak disimpan: presensi berupa jumlah; penilaian berupa tautan dan rekap kelengkapan per kelas; tanpa NIM, nama, atau nilai individu | *Security* |
-| KNF-PRK-04 | Respons survei anonim | *Security* |
-| KNF-PRK-05 | Identitas sesi tidak diketik ulang oleh pengisi jurnal | *Usability* |
-| KNF-PRK-06 | Validasi masukan mencegah jam tidak valid dan laporan ganda | *Usability* |
-| KNF-PRK-07 | Rekaman bukti tidak dapat dihapus; setiap koreksi tercatat | *Security* |
-| KNF-PRK-08 | Model memakai pewarisan (*inheritance*) dari *mixin* bersama dan addon bawaan | *Maintainability* |
-| KNF-PRK-09 | Modul lain dapat merujuk Sesi tanpa menambah *field* ke Sesi | *Maintainability* |
-| KNF-PRK-10 | Tanpa integrasi langsung dengan SIAKAD, LeADS, dan SIMPEL; data masuk lewat impor berkas dan tautan | *Compatibility* |
-| KNF-PRK-11 | Antarmuka berbahasa Indonesia | *Usability* |
-| KNF-PRK-12 | Ambang durasi, batas hari pengisian jurnal, dan sah tidaknya sesi daring dapat diubah KaLab | *Portability* |
-| KNF-PRK-13 | Jadwal periode dan laporan bukti diterbitkan sebagai PDF | *Usability* |
-| KNF-PRK-14 | Jurnal sesi dapat diisi dari peramban ponsel | *Usability* |
-| KNF-PRK-15 | Data uji fiktif; data nyata hanya dikutip sebagai angka agregat | *Security* |
+Kesenjangan tersebut menunjukkan bahwa masalah utamanya bukan ketiadaan kegiatan, melainkan ketiadaan rekaman yang dibuat saat kegiatan berlangsung oleh orang yang bertanggung jawab.
 
-Setiap kriteria instrumen harus memiliki kebutuhan yang membuktikannya, seperti pada Tabel 2.8.
+### **2.1.4.	Pihak yang Terlibat**
 
-Tabel 2.8 Keterlacakan Kriteria Instrumen ke Kebutuhan
+Pihak yang terlibat dalam pengelolaan praktikum menurut POB dan data yang dikaji, beserta kebutuhannya terhadap sistem, ditunjukkan pada Tabel 2.3. Dari peran tersebut diturunkan aktor sistem (subbab 2.3.2.1).
 
-| Indikator | Kriteria | Kebutuhan (KF-PRK-) |
-|---|---|---|
-| PKG-15 | C1 jadwal sah dan dipublikasikan | 06, 07, 45 |
-| PKG-15 | C2 tanpa bentrok | 04, 08, 09, 10, 11 |
-| PKG-15 | C3 sesuai kapasitas | 01, 05 |
-| PKG-15 | C4 modul berlaku sebelum sesi | 12, 13, 14 |
-| PKG-16 | S1–S4 | 15, 16, 17, 18 |
-| PKG-17 | B1–B3 | 12, 16, 19, 20 |
-| PKG-18 | C1–C5 | 22–28, 43, 53, 54 |
-| PKG-19 | P1–P4 | 12, 31, 40, 55 |
-| PKG-20 | K1–K4 | 33–38, 41 |
-| Semua | Persentase, kriteria tertinggi, laporan bukti | 39–42, 44 |
+Tabel 2.3 Pihak yang Terlibat dalam Pengelolaan Praktikum
 
-### 2.2.4 Metode Pengembangan dan Perancangan
+| Pihak | Peran Saat Ini | Kebutuhan terhadap Sistem |
+| :---- | :---- | :---- |
+| Kepala Laboratorium | Mengelola praktikum, meninjau alokasi, serta mengevaluasi kendala dan kuesioner | Memutuskan pengajuan, mengelola survei, dan memantau status keenam indikator |
+| Laboran dan teknisi | Menyiapkan sarana serta memantau alokasi dan kesiapan secara manual | Mengimpor jadwal, mencatat pemakaian laboratorium, dan memeriksa kesiapan; aksesnya dapat diberikan kepada admin laboratorium |
+| Asisten praktikum | Membantu sesi dan melaporkannya melalui Google Form untuk honor | Mengisi jurnal sesi dan membaca modul berlaku; formulir honor tetap di luar sistem |
+| Dosen | Memberi materi, memperbarui modul, dan menilai di LeADS | Menerbitkan modul, memverifikasi jurnal kelasnya, dan menautkan bukti penilaian |
+| Praktikan dan pengguna ruang | Mengikuti praktikum atau memakai ruang | Mengisi survei tanpa akun; peminjaman dicatat laboran |
+| Fakultas, pimpinan, dan sistem lain | Tim jadwal menyusun jadwal kelas, pimpinan mengesahkan POB, tata usaha mengurus honor, serta LeADS dan SIMPEL menyimpan nilai dan presensi | Di luar sistem; jadwal diimpor, sedangkan LeADS dan SIMPEL ditautkan |
 
-Metode pengembangan sistem mengikuti kesepakatan kelompok dan arahan pembimbing. Naskah Bab I versi sebelumnya menyebut metode *agile*, tetapi metode ini belum ditetapkan bersama pembimbing **[KONFIRMASI pembimbing: metode pengembangan, seragam untuk satu kelompok]**. Penulis mengusulkan pengembangan bertahap per area, dimulai dari jadwal dan sesi karena Sesi menjadi dasar bagi area lain dan bagi modul anggota lain **[USULAN PENULIS]**.
+Temuan pada subbab 2.1 dirumuskan menjadi masalah M1 sampai M8 pada Tabel 2.4, yang sama dengan butir 1 sampai 8 pada subbab 1.2.
 
-Metode perancangan mengikuti analisis dan desain berorientasi objek Wazlawick (2024), yang memakai UML dan memisahkan pemahaman bisnis, kebutuhan, dan desain. Setiap langkah pada Tabel 2.9 memakai hasil langkah sebelumnya, sehingga setiap kelas pada rancangan akhir dapat ditelusuri ke proses bisnis dan kriteria instrumen. Operasi sistem yang diturunkan dari alur *use case* tetap disusun sebagai bahan kerja untuk menentukan *method*, tetapi *system sequence diagram* tidak disajikan sesuai kesepakatan kelompok.
+## **2.2.	Usulan Solusi**
 
-Tabel 2.9 Langkah Perancangan
+Subbab ini menjelaskan sistem yang diusulkan untuk menjawab masalah pada subbab 2.1, meliputi gambaran solusi, fitur utama, kebutuhan sistem, metode, dan platform.
 
-| No | Langkah | Hasil | Tempat |
-|---|---|---|---|
-| 1 | Analisis indikator | Kriteria, bukti, data, dan pembagi per PKG | Lampiran |
-| 2 | Studi dokumen | Temuan kondisi saat ini | 2.1 |
-| 3 | Kontrak data bersama | Master, Sesi, dan *mixin* yang dipakai bersama modul lain | 2.3.1 |
-| 4 | Kebutuhan sistem | Kebutuhan fungsional dan nonfungsional | 2.2.3 |
-| 5 | Proses bisnis | Diagram aktivitas dan diagram mesin status | 2.3.2 |
-| 6 | *Use case* | Diagram *use case* dan deskripsinya | 2.3.3 |
-| 7 | *Expanded use case* | Alur utama, varian, eksepsi, dan aturan bisnis | 2.3.4 |
-| 8 | *Conceptual model* | Konsep, atribut, dan asosiasi tanpa unsur teknologi | 2.3.5 |
-| 9 | *Design class diagram* | Model Odoo dengan *method*, tipe *field*, dan pewarisan | 2.3.6 |
+### **2.2.1.	Gambaran Solusi**
 
-### 2.2.5 Platform dan Modul yang Diperluas
+Solusi yang diusulkan adalah modul Pelaksanaan Praktikum di atas Odoo 17 Community sebagai bagian dari sistem LabFIK Compliance. Gagasan utamanya adalah menjadikan sesi bertanggal sebagai tulang punggung pencatatan: jadwal membangkitkan sesi, laboran memeriksa kesiapannya sebelum jam mulai, petugas yang hadir mengirim jurnalnya, dan dosen kelas memverifikasinya. Versi modul berfungsi sebagai daftar kebutuhan, karena perangkat lunak, bahan, dan rubrik yang tercantum di dalamnya menjadi acuan pemeriksaan kesiapan dan penilaian. Setiap rekaman dibuat saat kegiatan terjadi oleh orang yang bertugas, sehingga status indikator dapat dihitung dari rekaman tersebut tanpa diisi manual.
 
-Sistem dibangun di atas Odoo 17 Community berlisensi LGPL-3 dan memperluas tiga addon bawaan: `hr` untuk data pegawai dan jabatan, sehingga dosen, laboran, dan asisten dicatat sebagai pegawai dan hak memutuskan ditentukan oleh jabatan; `mail` untuk riwayat perubahan dan notifikasi; serta `survey` untuk survei kepuasan, karena sudah menyediakan formulir publik, respons anonim, dan rekap jawaban, sehingga modul ini cukup menambahkan aspek, populasi, target respons, dan penetapan. OpenEduCat tidak dipakai agar addon inti cukup bergantung pada `hr` dan `mail` dan data mahasiswa tidak perlu disimpan di sistem laboratorium.
+Modul ini diwujudkan sebagai *addon* labfik\_praktikum dalam susunan *addon* proyek LabFIK Compliance. Setiap anggota kelompok memegang satu modul fungsional yang diwujudkan sebagai satu *addon*, yaitu paket modul Odoo yang dapat dipasang secara terpisah, sedangkan data yang dipakai lebih dari satu modul ditempatkan di *addon* inti labfik\_core. Susunan *addon* yang berkaitan dengan modul ini ditunjukkan pada Gambar 2.1.
 
-## 2.3 Rancangan Proyek
+[gambar]
 
-Rancangan disusun dengan pendekatan berorientasi objek menggunakan *Unified Modeling Language* (UML) mengikuti urutan pada Tabel 2.9, diawali arsitektur dan batas modul, sehingga setiap elemen rancangan dapat ditelusuri kembali ke proses dan kriteria Instrumen Monev yang menjadi dasarnya.
+Gambar 2.1 Diagram *Package* *Addon* Modul Pelaksanaan Praktikum
 
-### 2.3.1 Arsitektur dan Batas Modul
+Berdasarkan Gambar 2.1, labfik\_core bergantung pada *addon* bawaan hr dan mail. *Addon* ini berisi data bersama, yaitu periode, ruang, personel, jabatan, alat, dan bahan, serta *mixin* bersama yang dirancang dalam modul Tata Kelola, di antaranya *mixin* pengesahan, rekaman bukti, dan kriteria. Mata Kuliah, Kelas, dan Sesi diusulkan penulis ke *addon* ini: modul Praktikum mengisi mata kuliah dan kelas, membangkitkan sesi, mengubah statusnya, dan memperluasnya dengan *field* hitung, sedangkan data inti lainnya hanya dibaca. *Addon* labfik\_praktikum memuat Penetapan Jadwal, Pengajuan, Versi Modul, Pemeriksaan Kesiapan, Jurnal Sesi, Penilaian Kelas, Survei, Evaluasi Survei, dan status monev. *Addon* ini bergantung pada labfik\_core, pada labfik\_sdm untuk membaca penugasan asisten per kelas dan laboran per ruang, serta pada *addon* bawaan survey yang diperluas untuk survei kepuasan. Penetapan Jadwal mewarisi *mixin* pengesahan, sehingga diajukan dan disahkan melalui *use case* pengesahan modul Tata Kelola. Modul ini hanya mengubah data miliknya sendiri; perubahan pada *addon* inti diajukan sebagai usulan kepada pemiliknya.
 
-Setiap anggota kelompok memegang satu modul fungsional yang diwujudkan sebagai satu addon Odoo, sedangkan data yang dipakai lebih dari satu modul ditempatkan di addon inti `labfik_core`. Penulis memegang modul Pelaksanaan Praktikum (`labfik_praktikum`). Addon inti dan *mixin* bersama dirancang dalam modul Tata Kelola, sedangkan Mata Kuliah, Kelas, dan Sesi diusulkan penulis ke addon inti **[KONFIRMASI kelompok: penempatan `labfik_core`]**. Modul ini hanya mengubah data miliknya sendiri; data addon inti atau modul lain hanya dibaca, dan perubahan pada addon inti diajukan sebagai usulan kepada pemiliknya. Susunan addon dan pembagian tanggung jawab data ditunjukkan pada Tabel 2.10.
+Sesi menjadi titik temu antarmodul: modul ini membangkitkannya, sedangkan modul lain merujuknya tanpa menambahkan *field* (KNF-PRK-09). Modul SDM, misalnya, membaca sesi berstatus Terlaksana sebagai pembagi indikator penugasan petugas. Jadwal fakultas, LeADS, dan SIMPEL tidak diintegrasikan langsung; jadwal masuk melalui impor berkas, sedangkan penilaian dan presensi rinci masuk sebagai tautan (KNF-PRK-10).
 
-Tabel 2.10 Susunan Addon dan Pembagian Tanggung Jawab Data
+### **2.2.2.	Fitur Utama**
 
-| Addon (pemilik; bergantung pada) | Data | Peran modul ini |
-|---|---|---|
-| `hr`, `mail` (Odoo 17 Community) | Data pegawai dan jabatan, riwayat perubahan, notifikasi | Memakai melalui addon inti |
-| `survey` (Odoo 17 Community) | Formulir survei publik, respons anonim, rekap jawaban | Memperluas |
-| `labfik_core` (bersama; `hr`, `mail`) | Periode, Ruang Lab, Personel (`hr.employee`), Jabatan (`hr.job`) | Membaca |
-| | Mata Kuliah, Kelas (diusulkan penulis) | Mengisi melalui impor jadwal dan «CRUDL» |
-| | Sesi (diusulkan penulis) | Membangkitkan, mengubah status, dan memperluas dengan *field* hitung |
-| | Bahan, Alat (Alat diisi modul Aset, kelompok lain) | Membaca untuk butir bahan dan peringatan alat |
-| | *Mixin* pengesahan, rekaman bukti, dan kriteria (dirancang modul Tata Kelola) | Mewarisi |
-| Modul Tata Kelola | Pengesahan dokumen dan riwayatnya | Memakai alurnya untuk Penetapan Jadwal |
-| `labfik_sdm` (modul SDM, anggota lain; `labfik_core`) | Penugasan asisten per kelas dan laboran per ruang | Membaca untuk penanda petugas |
-| `labfik_praktikum` (modul ini; `labfik_core`, `labfik_sdm`, `survey`) | Penetapan Jadwal, Pengajuan, Versi Modul, Pemeriksaan Kesiapan, Jurnal Sesi, Penilaian Kelas, Survei, Evaluasi Survei, status monev | Membuat, mengubah, dan membaca |
+Keenam indikator memakai tiga pola pembuktian. PKG-15 sampai PKG-18 dinilai dari persentase sesi yang memenuhi seluruh kriterianya, sehingga setiap sesi harus memiliki jadwal, modul, dan jurnalnya sendiri, ditambah pemeriksaan kesiapan bagi sesi luring. PKG-19 menuntut bukti penilaian setiap praktikan, yang tetap berada di LeADS dan dirujuk per kelas melalui tautan dan rubrik. PKG-20 memakai empat kriteria berurutan, yaitu survei ditetapkan (K1), mencakup enam aspek dan target respons (K2), dilaksanakan dan dianalisis (K3), serta ditindaklanjuti dan dibandingkan antarperiode (K4). Karena itu, fitur dikelompokkan menjadi jadwal dan sesi, versi modul, pemeriksaan kesiapan, jurnal dan perubahan sesi, penilaian kelas, survei kepuasan, serta status monev.
 
-Sesi menjadi titik temu antarmodul: modul ini membangkitkannya, sedangkan modul lain merujuknya tanpa menambahkan *field* (KNF-PRK-09). Jadwal fakultas, LeADS, dan SIMPEL tidak diintegrasikan langsung; jadwal masuk melalui impor berkas, sedangkan penilaian dan presensi rinci masuk sebagai tautan (KNF-PRK-10).
+Seluruh fitur memakai sesi bertanggal sebagai rujukan. Impor jadwal membangkitkan sesi, dan penetapan jadwalnya disahkan melalui mekanisme pengesahan modul Tata Kelola. Pemakaian laboratorium dan perubahan sesi memakai satu pola pengajuan yang diputuskan KaLab dan memeriksa bentrok dengan cara yang sama. Pemeriksaan kesiapan, jurnal sesi, dan survei kepuasan berturut-turut sejalan dengan klausul 6.4.4, 7.5.1, dan 8.6.2 SNI ISO/IEC 17025:2017 tentang verifikasi peralatan, rekaman teknis, dan umpan balik pelanggan (Badan Standardisasi Nasional, 2018). Status monev menghitung persentase PKG-15 sampai PKG-18 dan persentase kelas berbukti PKG-19 serta menunjukkan kriteria tertinggi PKG-20 yang lengkap secara data, sedangkan skor akhirnya tetap ditetapkan penilai.
 
-### 2.3.2 Proses Bisnis
+Rancangan dibatasi dengan prinsip titik tengah (*sweet spot*): setiap kriteria instrumen harus dapat dibuktikan, tetapi fitur yang tidak dibutuhkan untuk itu dan menambah kerumitan tidak dirancang. Fitur dibagi menjadi lapis Inti, yaitu fitur yang bila tidak ada membuat suatu kriteria tidak terbukti, dan lapis Pelengkap, yang memperkuat rancangan dengan biaya kecil. Keterkaitan masalah, tujuan, dan fitur ditunjukkan pada Tabel 2.4, dengan T1 sampai T4 sebagai butir tujuan pada subbab 1.4. Masalah pada tabel tersebut dirumuskan dari temuan studi dokumen dan wawancara pada subbab 2.1, sedangkan fitur yang tidak dirancang tercantum pada batasan masalah subbab 1.3.
 
-Pemodelan proses bisnis bertujuan memahami lingkungan tempat sistem dipakai, masalahnya, dan perbaikan yang dapat diberikan sistem, sehingga kebutuhan dapat diturunkan darinya (Wazlawick, 2024, hlm. 27). Diagram aktivitas UML dipakai untuk proses yang melibatkan lebih dari satu aktor dan bercabang (Wazlawick, 2024, hlm. 26), dengan satu lajur (*swimlane*) per aktor ditambah lajur Sistem. Tugas dibedakan menjadi «user» yang dikerjakan aktor dengan sistem, «service» yang dikerjakan sistem secara otomatis, dan «manual» yang dikerjakan di luar sistem (Wazlawick, 2024, hlm. 29–30); tugas yang memanggil diagram aktivitas lain diberi stereotipe «call behavior», kondisi percabangan ditulis dalam kurung siku, dan simbol jam pasir menandai tugas yang menunggu waktu.
+Tabel 2.4 Pemetaan Masalah, Tujuan, dan Fitur
 
-Diagram mesin status menggambarkan status sebuah objek bisnis dan peristiwa yang memindahkannya (Wazlawick, 2024, hlm. 36), dengan transisi berpola `peristiwa [kondisi] / efek` (Wazlawick, 2024, hlm. 36–37). Keadaan yang dapat dihitung dari data lain, misalnya "sudah dipublikasikan" atau "terlewat", diperlakukan sebagai atribut turunan yang hanya dapat dibaca, bukan status tersendiri (Wazlawick, 2024, hlm. 126), sehingga jumlah status tetap sedikit dan sama dengan yang dipakai modul lain.
+| Masalah | Tujuan | Fitur |
+| :---- | :---- | :---- |
+| M1. Jadwal sesi bertanggal yang disahkan tidak ada; bentrok dan kapasitas tidak diperiksa; pemakaian laboratorium lain tidak tercatat | T1. Mencatat jadwal sesi bertanggal yang disahkan dan bebas bentrok | Inti: impor jadwal dan pembangkitan sesi, pemeriksaan bentrok dan kapasitas, penetapan jadwal yang disahkan, pengajuan pemakaian laboratorium, serta jadwal terpadu dan rekaman konflik. Pelengkap: impor mata kuliah dan kelas, penarikan pengajuan, notifikasi (KF-PRK-01–11, 45, 47, 49\) |
+| M2. Modul tidak berversi dan tidak terbukti tersedia sebelum sesi | T1. Mencatat versi modul yang berlaku sebelum sesi | Inti: versi modul berisi berkas, rubrik, perangkat lunak, dan bahan yang diterbitkan dosen koordinator mata kuliah, dengan satu versi berlaku (KF-PRK-12–14) |
+| M3. Kesiapan dicatat asisten sesudah sesi tanpa keputusan tunda | T1. Mencatat pemeriksaan kesiapan alat, perangkat lunak, dan utilitas per sesi | Inti: pemeriksaan kesiapan per sesi luring oleh laboran dengan butir dari modul dan keputusan siap atau tunda. Pelengkap: rekap kesiapan per ruang, peringatan dari data alat bersama (KF-PRK-15–18, 21, 52\) |
+| M4. Bahan tidak diperiksa dan penggantiannya tidak tercatat | T1. Mencatat pemeriksaan bahan per sesi | Inti: butir bahan dari daftar bahan modul per pertemuan dan persetujuan substitusi oleh dosen kelas (KF-PRK-16, 19, 20\) |
+| M5. Pelaksanaan dicatat untuk honor; kelas tanpa asisten tidak terekam; laporan tidak diperiksa; perubahan sesi tanpa persetujuan | T2. Merekam pelaksanaan setiap sesi melalui jurnal yang diverifikasi dan perubahan sesi yang disetujui | Inti: satu jurnal per sesi untuk semua kelas, verifikasi dan pengembalian jurnal oleh dosen kelas, perubahan sesi yang diputuskan KaLab. Pelengkap: rekap keterlaksanaan, penanda jurnal terlambat, penanda petugas (KF-PRK-22–30, 46, 51, 53, 54\) |
+| M6. Bukti penilaian individual dan rubrik tidak ada di laboratorium | T3. Menautkan bukti penilaian individual per kelas | Inti: tautan bukti penilaian LeADS per kelas dan rubrik pada versi modul. Pelengkap: rekap kelengkapan penilaian per kelas, daftar kelas yang belum lengkap (KF-PRK-12, 31, 32, 55\) |
+| M7. Survei tanpa data respons, belum mencakup seluruh aspek, dan tidak ditindaklanjuti | T3. Mengelola survei kepuasan beserta evaluasi dan tindak lanjutnya | Inti: survei per periode dengan enam aspek, populasi, dan target respons; respons anonim; evaluasi, rencana tindak lanjut, dan penilaian efektivitas. Pelengkap: pembatalan penetapan survei (KF-PRK-33–38, 48\) |
+| M8. Status indikator dihitung manual dan tidak tertelusur | T4. Menampilkan status pemenuhan keenam indikator yang tertelusur ke rekaman asalnya | Inti: status monev yang dihitung dari rekaman dan laporan bukti untuk penilai (KF-PRK-39–44) |
 
-Modul ini memiliki lima diagram aktivitas, yaitu A1 persiapan jadwal dan modul, A2 pemakaian laboratorium, A3 pelaksanaan sesi, A4 perubahan sesi, dan A5 survei kepuasan, serta tiga diagram mesin status, yaitu S1 sesi, S2 pengajuan, dan S3 survei kepuasan. Data yang hanya dikelola tanpa alur bertahap, seperti mata kuliah dan kelas, tidak digambarkan. Penilaian individual (PKG-19) juga tidak memiliki diagram aktivitas, karena penilaian dikerjakan dosen di LeADS dan sistem hanya mencatat tautan bukti dan rekap kelengkapan per kelas dalam satu langkah.
+### **2.2.3.	Kebutuhan Sistem**
 
-#### 2.3.2.1 Diagram Aktivitas Persiapan Jadwal dan Modul
+Kebutuhan fungsional (KF) diturunkan dari kriteria dan bukti dukung instrumen, lalu dibedakan menjadi kebutuhan *evident*, yang dikerjakan pengguna melalui antarmuka, dan kebutuhan *hidden*, yang dikerjakan sistem sebagai akibat fungsi lain (Wazlawick, 2024). Contoh kebutuhan *hidden* adalah penolakan sesi yang bentrok dan perhitungan status monev. Modul ini memiliki 54 kebutuhan fungsional, terdiri atas 43 lapis Inti dan 11 lapis Pelengkap. Tiga kebutuhan, yaitu KF-PRK-53 sampai 55, ditambahkan dari hasil wawancara KaLab, sedangkan kebutuhan impor nilai per praktikan (KF-PRK-50) dihapus tanpa memakai ulang nomornya. Ringkasannya per area ditunjukkan pada Tabel 2.5, sedangkan daftar lengkapnya, beserta jenis dan lapisnya, dimuat pada Lampiran 2\.
 
-Sebelum semester dimulai, jadwal sesi praktikum disusun dan disahkan, dan modul praktikum yang berlaku diterbitkan, seperti pada Gambar 2.1.
+Tabel 2.5 Ringkasan Kebutuhan Fungsional
 
-> [Gambar 2.1 Diagram Aktivitas Persiapan Jadwal dan Modul] `activity-state-praktikum.drawio`, halaman "Activity TO-BE (1-5) - Persiapan Jadwal dan Modul"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+| Area | Kebutuhan Fungsional (KF-PRK) |
+| :---- | :---- |
+| Jadwal dan sesi (PKG-15) | Mengelola mata kuliah dan kelas (01) serta mengimpornya (02); mengimpor jadwal kelas dan membangkitkan sesi (03); menolak bentrok ruang (04); memperingatkan kelebihan kapasitas (05); menyusun dan mengesahkan penetapan jadwal (06) serta menerbitkannya sebagai PDF (07); membaca sesi belum terpublikasi saat penetapan dicabut (45); mencatat (08) dan memutuskan (09) pemakaian laboratorium; menarik pengajuan (47); memberi notifikasi (49); menampilkan jadwal terpadu (10) dan rekaman konflik (11) |
+| Versi modul (PKG-15) | Menerbitkan versi modul berisi berkas, rubrik, perangkat lunak, dan bahan per pertemuan (12); menjaga satu versi berlaku (13); membuka versi berlaku (14) |
+| Kesiapan sarana dan bahan (PKG-16, PKG-17) | Mencatat pemeriksaan kesiapan per sesi luring (15); membuat butir perangkat lunak dan bahan per pertemuan dari versi modul (16); mencatat lisensi (17) dan keputusan siap atau tunda (18); mencatat butir bahan dan substitusinya (19); menyetujui substitusi (20); menampilkan rekap kesiapan per ruang (21); membaca ketersediaan alat sebagai peringatan (52) |
+| Pelaksanaan sesi (PKG-18) | Mengisi jurnal sesi (22) beserta presensi petugas (23) dan *log book* (24); mengirim jurnal dengan validasi (25); memverifikasi (53) atau mengembalikan (54) jurnal; memperbarui status sesi (26); mengajukan (27) dan memutuskan (28) perubahan sesi; membaca sesi tidak lagi ditunda saat perubahan ditolak (46); menampilkan rekap keterlaksanaan (29); menandai jurnal terlambat (30) dan petugas di luar penugasan (51) |
+| Penilaian individual (PKG-19) | Mencatat tautan bukti penilaian kelas (31); menampilkan daftar kelas yang belum lengkap (32); melampirkan rekap kelengkapan penilaian per kelas (55) |
+| Kepuasan pengguna (PKG-20) | Menyusun (33) dan menetapkan (34) survei; mengisi survei tanpa nama (35); mencatat evaluasi dan rencana tindak lanjut (36); menilai efektivitas tindak lanjut (37); menampilkan hasil per aspek dan perbandingan antarperiode (38); membatalkan penetapan survei (48) |
+| Status monev dan bukti | Menghitung persentase PKG-15 sampai PKG-18 hingga tanggal acuan (39) dan persentase kelas berbukti PKG-19 (40); menampilkan kriteria tertinggi PKG-20 (41); menerbitkan laporan bukti (42); mengelola pengaturan modul (43); mencatat jejak audit dan menolak penghapusan bukti (44) |
 
-Persiapan berjalan dalam dua jalur paralel. Pada jalur pertama, Tim Jadwal Fakultas mengirimkan berkas jadwal kelas di luar sistem; laboran melengkapi kolom ruang sesuai pemetaan kelas ke ruang oleh laboratorium, lalu mengimpornya. Sistem membangkitkan sesi bertanggal dan memeriksa bentrok ruang; bila bentrok, laboran menyampaikannya kepada fakultas dan alur kembali ke penyusunan jadwal. Bila tidak, sistem memeriksa kapasitas ruang terhadap jumlah mahasiswa, lalu laboran menyusun penetapan jadwal periode yang disahkan KaLab **[ASUMSI: pejabat pengesah belum ditetapkan; dapat diganti melalui data wewenang tanpa mengubah rancangan]** melalui alur pengesahan modul Tata Kelola yang dipanggil dengan «call behavior». Setelah disahkan, sistem mencatat tanggal publikasi dan seluruh sesi periode itu terbaca sudah dipublikasikan. Pada jalur kedua, dosen koordinator mata kuliah menerbitkan versi modul berisi berkas, rubrik, daftar perangkat lunak, daftar bahan, dan catatan revisi untuk versi kedua dan seterusnya; penerbitan ini sekaligus persetujuan modul, dan versi sebelumnya ditandai diganti. Diagram ini menghasilkan bukti PKG-15: jadwal disahkan dan dipublikasikan sebelum sesi (C1), tanpa bentrok ruang (C2), sesuai kapasitas (C3), dan modul berlaku tersedia sebelum sesi (C4).
+Kebutuhan nonfungsional (KNF) pada Tabel 2.6 dikelompokkan menurut karakteristik mutu ISO/IEC 25010 (International Organization for Standardization, 2011\) dan dibatasi pada syarat yang mengikat modul secara keseluruhan; syarat per data atau per proses menjadi aturan bisnis (subbab 2.3.3).
 
-#### 2.3.2.2 Diagram Aktivitas Pemakaian Laboratorium
+Tabel 2.6 Kebutuhan Nonfungsional
 
-Pemakaian ruang laboratorium di luar praktikum terjadwal perlu tercatat dan disetujui agar tidak bentrok, seperti pada Gambar 2.2.
+| Kode | Kebutuhan Nonfungsional | Kategori |
+| :---- | :---- | :---- |
+| KNF-PRK-01 | Berjalan di Odoo 17 Community tanpa OpenEduCat dan tanpa *addon* Enterprise | Kompatibilitas |
+| KNF-PRK-02 | Hak akses diatur per grup pengguna, sehingga dosen dan asisten hanya mengakses data kelasnya dan responden mengisi survei tanpa akun | Keamanan |
+| KNF-PRK-03 | Data per praktikan tidak disimpan; presensi berupa jumlah, sedangkan penilaian berupa tautan dan rekap per kelas | Keamanan |
+| KNF-PRK-04 | Respons survei anonim | Keamanan |
+| KNF-PRK-05 | Identitas sesi tidak diketik ulang oleh pengisi jurnal | Kegunaan |
+| KNF-PRK-06 | Masukan divalidasi untuk mencegah jam tidak valid dan laporan ganda | Kegunaan |
+| KNF-PRK-07 | Rekaman bukti tidak dapat dihapus dan setiap koreksinya tercatat | Keamanan |
+| KNF-PRK-08 | Model memakai pewarisan dari *mixin* bersama dan *addon* bawaan | Pemeliharaan |
+| KNF-PRK-09 | Modul lain dapat merujuk sesi tanpa menambah *field* padanya | Pemeliharaan |
+| KNF-PRK-10 | Tidak terintegrasi langsung dengan SIAKAD, LeADS, dan SIMPEL; data masuk melalui impor berkas dan tautan | Kompatibilitas |
+| KNF-PRK-11 | Antarmuka berbahasa Indonesia | Kegunaan |
+| KNF-PRK-12 | Ambang durasi minimal, batas hari pengisian jurnal, dan sah tidaknya sesi daring berupa pengaturan yang dapat diubah KaLab tanpa mengubah program | Portabilitas |
+| KNF-PRK-13 | Jadwal periode dan laporan bukti dapat diterbitkan sebagai PDF | Kegunaan |
+| KNF-PRK-14 | Jurnal sesi dapat diisi dari peramban ponsel | Kegunaan |
+| KNF-PRK-15 | Data uji bersifat fiktif; data nyata hanya dikutip sebagai angka agregat | Keamanan |
 
-> [Gambar 2.2 Diagram Aktivitas Pemakaian Laboratorium] `activity-state-praktikum.drawio`, halaman "Activity TO-BE (2-5) - Pemakaian Lab"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+Kode kriteria pada Tabel 2.7 adalah penomoran penulis atas rumusan instrumen. Setiap kriteria yang diperiksa sistem berpasangan dengan kebutuhan yang mencatat buktinya dan kebutuhan yang memeriksa bukti itu, sedangkan status kalibrasi alat berada di luar modul ini (batasan 4) dan keamanan penggantian bahan dinilai dosen kelas saat menyetujuinya. Seluruh rekaman bukti juga dijaga oleh jejak audit (KF-PRK-44), dan hasilnya diterbitkan sebagai laporan bukti (KF-PRK-42).
 
-Pengguna laboratorium tanpa akun menyampaikan permintaan, misalnya melalui formulir peminjaman ruang di situs FIK, lalu laboran mencatatnya beserta jumlah peserta dan kebutuhan fasilitas. Kelebihan kapasitas hanya diberi peringatan. Sistem memeriksa bentrok dengan sesi praktikum dan pemakaian lain yang disetujui; bila bentrok, laboran mengubah waktunya, dan bila tidak, KaLab diberi notifikasi. KaLab menyetujui atau menolak; persetujuan disertai pemeriksaan bentrok ulang karena pengajuan lain mungkin sudah disetujui lebih dahulu, sedangkan penolakan wajib beralasan dan penolakan karena bentrok ditandai tersendiri. Bila disetujui, jadwal terpadu ruang diperbarui, lalu laboran menyampaikan keputusan kepada pengguna. Diagram ini mendukung PKG-15 C2: jadwal terpadu memuat praktikum dan kegiatan lain dalam satu tampilan (bukti 1 instrumen), dan penolakan karena bentrok menjadi rekaman konflik yang tertangani (bukti 5 instrumen).
+Tabel 2.7 Pemetaan Kriteria Instrumen ke Kebutuhan Fungsional
 
-#### 2.3.2.3 Diagram Aktivitas Pelaksanaan Sesi
+| Indikator | Kebutuhan Pencatatan per Kriteria (KF-PRK) | Kebutuhan Pengecekan (KF-PRK) |
+| :---- | :---- | :---- |
+| PKG-15 | C1: 03, 06, 07; C2: 08, 09, 10; C3: 01; C4: 12, 14 | 04, 05, 11, 13, 39 |
+| PKG-16 | S1 dan S2: 15; S3: 12, 16, 17; S4: 18 | 39 |
+| PKG-17 | B1: 12, 16; B2: 19; B3: 19, 20 | 39 |
+| PKG-18 | C1: 22, 53, 54; C2: 22, 27, 28; C3 dan C4: 22; C5: 23, 24 | 25, 26, 39, 43 |
+| PKG-19 | P1: 31; P2: 12, 31; P3 dan P4: 31 (tautan LeADS), 55 (indikatif) | 32, 40 |
+| PKG-20 | K1: 33, 34; K2: 33, 34; K3: 35, 36; K4: 36, 37 | 38, 41 |
 
-Satu sesi praktikum, mulai dari pemeriksaan kesiapan sampai pelaporan sesudah sesi, digambarkan pada Gambar 2.3.
+### **2.2.4.	Metode Pengembangan dan Perancangan**
 
-> [Gambar 2.3 Diagram Aktivitas Pelaksanaan Sesi] `activity-state-praktikum.drawio`, halaman "Activity TO-BE (3-5) - Pelaksanaan Sesi"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+Metode pengembangan yang digunakan adalah *Water-Scrum-Fall*, yaitu gabungan yang menyelesaikan analisis dan perancangan di depan seperti *waterfall*, pengembangan iteratif dengan *Scrum* di tengah, serta pengujian dan rilis di akhir (Setyoko et al., 2024). Urutan ini dipilih karena seminar proposal menilai kebutuhan dan rancangan sebelum program dibuat, sedangkan *Scrum*, yang membagi pengembangan menjadi siklus pendek bernama *sprint*, dipakai pada tahap pengembangan karena tiga alasan. Pertama, kriteria instrumen masih dapat ditafsirkan berbeda, sehingga hasil setiap *sprint* perlu segera ditunjukkan kepada KaLab. Kedua, modul ini dikembangkan bersamaan dengan modul anggota lain yang memakai *addon* inti yang sama, sehingga perubahan pada data dan *mixin* bersama perlu diselaraskan secara berkala dengan kelompok. Ketiga, pekerjaan dapat diurutkan menurut ketergantungan antarbagian, sehingga sesi yang dirujuk seluruh area lain dibangun lebih dahulu. Tahapan *Water-Scrum-Fall* yang dipakai ditunjukkan pada Gambar 2.2.
 
-Sebelum jam mulai, laboran memulai pemeriksaan kesiapan. Sistem membuat butir dari kategori tetap (stasiun kerja, jaringan, listrik, proyektor dan audio) dan dari kebutuhan perangkat lunak serta bahan pada versi modul yang berlaku; bila data alat ruang tersedia di master bersama, alat yang tidak tersedia ditampilkan sebagai peringatan dan jumlah komputer tersedia menjadi isian awal. Laboran mengisi hasil setiap butir; penggantian bahan disetujui dosen kelas terlebih dahulu. Bila keputusannya tunda, laboran mengajukan perubahan sesi dengan memanggil A4, dan penundaan berlaku setelah KaLab menyetujuinya. Bila siap, praktikum dilaksanakan di luar sistem.
+[gambar]
 
-Sesudah sesi, Pengisi Jurnal, yaitu aktor abstrak yang diperankan asisten atau dosen yang hadir, atau petugas yang ditunjuk untuk kelas tanpa asisten, mengisi jurnal, presensi petugas, dan *log book*, lalu mengirimkannya. Sistem memvalidasi jurnal, misalnya jam selesai setelah jam mulai dan satu jurnal per sesi. Dosen kelas memeriksa jurnal: bila sesuai, ia memverifikasinya dan sesi menjadi Terlaksana; bila ganda atau tidak sesuai, jurnal dikembalikan dengan alasan untuk diperbaiki dan dikirim ulang, tanpa dihapus dan dengan setiap pengembalian tercatat. Jurnal yang dikirim dosen kelas itu sendiri langsung terverifikasi. Diagram ini menghasilkan bukti PKG-16 S1–S4, PKG-17 B1–B3 (hanya untuk sesi yang modulnya memakai bahan), dan PKG-18 C1–C5.
+Gambar 2.2 Metode Pengembangan *Water-Scrum-Fall*
 
-#### 2.3.2.4 Diagram Aktivitas Perubahan Sesi
+Berdasarkan Gambar 2.2, *Water-Scrum-Fall* dijalankan dalam tiga tahap. Pada tahap *Water*, kebutuhan dianalisis dari instrumen, studi dokumen dan data, serta wawancara KaLab, lalu rancangan disusun pada subbab 2.2.3 dan 2.3. Hasilnya adalah *product backlog* yang disusun dari 54 kebutuhan fungsional pada Tabel 2.5, beserta jadwal kegiatan pada subbab 1.5. KaLab berperan sebagai *product owner* yang menentukan prioritas, sedangkan penulis berperan sebagai pengembang sekaligus *scrum master*.
 
-Jadwal sesi berlaku tetap kecuali ada perubahan yang diajukan dan disetujui, baik dari keputusan tunda pada pemeriksaan kesiapan maupun dari dosen pengampu yang memindahkan jadwal atau mengubah sesi menjadi daring, seperti pada Gambar 2.4.
+Tahap *Scrum* terdiri atas empat *sprint* berdurasi satu bulan. Setiap *sprint* diawali *sprint planning* untuk memilih pekerjaan dari *product backlog* menjadi *sprint backlog*, dilanjutkan penyesuaian desain bila perlu, implementasi, dan pengujian *black box*. Kemajuan dan hambatan dibahas dalam pertemuan rutin bersama anggota kelompok, terutama yang menyangkut *addon* inti. Setiap *sprint* diakhiri *sprint review* bersama KaLab atau laboran, yang masukannya dipakai untuk memperbarui *product backlog*, lalu *sprint retrospective* untuk mengevaluasi cara kerja sebelum *sprint* berikutnya dimulai.
 
-> [Gambar 2.4 Diagram Aktivitas Perubahan Sesi] `activity-state-praktikum.drawio`, halaman "Activity TO-BE (4-5) - Perubahan Sesi"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+Tahap *Fall* berupa pengujian akhir dan penyerahan. Setelah *sprint* keempat, seluruh modul diuji sesuai subbab 2.4 di lingkungan uji yang terpisah dari data operasional, lalu modul yang lolos pengujian diserahkan sebagai *addon* yang siap dipasang bersama laporan penelitian.
 
-Pengaju (dosen pengampu, Pengisi Jurnal, atau laboran) mengajukan perubahan, dan KaLab diberi notifikasi lalu menolak atau menyetujuinya. Untuk perubahan dengan sesi pengganti, sistem memeriksa bentrok pada waktu pengganti, KaLab menentukan waktu lain bila bentrok, lalu sistem membangkitkan sesi pengganti yang merujuk sesi asal. Untuk perubahan tanpa pengganti, sesi dibatalkan atau tetap dilaksanakan secara daring. Sistem lalu mengubah status sesi asal dan memberi tahu pengaju. Dengan alur ini, sesi yang diganti dapat ditelusuri ke penggantinya dan sesi yang dibatalkan memiliki keputusan tercatat, yang keduanya dibutuhkan untuk menghitung keterlaksanaan PKG-18.
+Pembagian *sprint* mengikuti ketergantungan antarbagian sistem. *Sprint* pertama membangun data bersama (mata kuliah, kelas, dan sesi), impor jadwal, dan penetapan jadwal, karena seluruh area lain bergantung pada sesi. *Sprint* kedua membangun pemakaian laboratorium, perubahan sesi, versi modul, dan pemeriksaan kesiapan. *Sprint* ketiga membangun jurnal sesi beserta verifikasinya dan penilaian kelas. *Sprint* keempat membangun survei kepuasan, evaluasinya, status monev, dan laporan bukti. Pada keempatnya, kebutuhan lapis Inti dikerjakan lebih dahulu dan kebutuhan lapis Pelengkap menyusul bila waktunya cukup, sehingga setiap kriteria instrumen tetap dapat dibuktikan.
 
-#### 2.3.2.5 Diagram Aktivitas Survei Kepuasan
+Rancangan proyek ini memakai pendekatan tidak terstruktur dengan *Unified Modeling Language* (UML), yang disusun dengan analisis dan desain berorientasi objek menurut Wazlawick (2024). Pendekatan ini dipilih karena Odoo menyusun data dan perilakunya sebagai kelas Python yang dapat diwarisi, sehingga model rancangan dapat diterjemahkan langsung menjadi model Odoo. Setiap langkah memakai hasil langkah sebelumnya: analisis kriteria setiap indikator dan studi dokumen, kebutuhan sistem, proses bisnis *to-be* dengan *activity diagram* dan *state machine diagram*, *use case* yang diturunkan dari tugas pengguna dan peristiwa perubahan status, rincian alur *use case* untuk menemukan aturan bisnis, *design class diagram* dengan *method*, arah asosiasi, tipe *field* Odoo, dan pewarisan, serta desain antarmuka yang diturunkan dari kelas *view*. Dengan urutan ini, setiap kelas pada rancangan akhir dapat ditelusuri kembali ke proses bisnis dan kriteria instrumen.
 
-Survei kepuasan dilaksanakan sekali setiap periode dan dilanjutkan dengan evaluasi serta rencana tindak lanjut, seperti pada Gambar 2.5.
+### **2.2.5.	Platform dan Modul yang Diperluas**
 
-> [Gambar 2.5 Diagram Aktivitas Survei Kepuasan] `activity-state-praktikum.drawio`, halaman "Activity TO-BE (5-5) - Survei Kepuasan"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+Sistem dibangun di atas Odoo 17 Community berlisensi LGPL-3 dengan mengutamakan perluasan *addon* bawaan sebelum membuat model baru. *Addon* hr diperluas untuk mencatat dosen, laboran, dan asisten sebagai pegawai, sehingga hak memutuskan dapat ditentukan oleh jabatan. *Addon* mail dipakai untuk riwayat perubahan dan notifikasi. *Addon* survey dipakai untuk survei kepuasan karena sudah menyediakan formulir publik tanpa akun dan rekap jawaban, sehingga modul ini cukup menambahkan aspek, populasi, target respons, dan penetapan survei. OpenEduCat tidak dipakai agar *addon* inti cukup bergantung pada hr dan mail dan data mahasiswa tidak perlu disimpan di sistem laboratorium. Tampilan Gantt hanya tersedia di Odoo Enterprise, sehingga jadwal ditampilkan dengan tampilan kalender.
 
-KaLab menyusun lalu menetapkan survei periode. Sistem memeriksa kelengkapannya, yaitu enam aspek instrumen, butir terbuka, dan target jumlah responden, dan mengembalikan survei yang belum lengkap. Survei yang ditetapkan menunggu tanggal buka, diisi responden selama dibuka, dan direkap per aspek setelah tanggal tutup. KaLab mencatat evaluasi dan rencana tindak lanjut sehingga kriteria K1–K3 diperbarui; pada periode berikutnya, setelah survei periode itu dianalisis, KaLab menilai efektivitas tindak lanjut sebelumnya sehingga K4 diperbarui. Sistem hanya menunjukkan kriteria tertinggi yang datanya lengkap; skor akhir tetap ditetapkan penilai monev.
+## **2.3.	Rancangan Proyek**
 
-#### 2.3.2.6 Diagram Mesin Status Sesi
+Rancangan disusun mengikuti urutan pada subbab 2.2.4, sehingga setiap elemen rancangan dapat ditelusuri kembali ke proses bisnis dan kriteria instrumen. Seluruh diagram digambar dengan notasi UML dalam gaya hitam-putih.
 
-Sesi adalah objek utama modul ini dan dipakai pula oleh modul lain, misalnya modul SDM untuk penugasan petugas per sesi. Statusnya digambarkan pada Gambar 2.6.
+### **2.3.1.	Proses Bisnis**
 
-> [Gambar 2.6 Diagram Mesin Status Sesi] `activity-state-praktikum.drawio`, halaman "State Machine TO-BE (1-3) - Sesi"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+Pemodelan proses bisnis bertujuan memahami lingkungan tempat sistem akan dipakai, sehingga kebutuhan dan *use case* dapat diturunkan darinya (Wazlawick, 2024). *Activity diagram* dipakai untuk proses yang melibatkan lebih dari satu aktor dan bercabang, dengan satu lajur (*swimlane*) per aktor ditambah lajur Sistem. Tugas dibedakan dengan *stereotype* «user» untuk tugas aktor dengan sistem, «service» untuk tugas otomatis oleh sistem, «manual» untuk tugas di luar sistem, dan «call behavior» untuk tugas yang memanggil *activity diagram* lain. *State machine diagram* menggambarkan status sebuah objek bisnis dan peristiwa yang memindahkannya dengan pola peristiwa \[kondisi\] / efek. Keadaan yang dapat dihitung dari data lain, seperti sudah dipublikasikan atau terlewat, diperlakukan sebagai atribut turunan, bukan status tersendiri, sehingga jumlah status tetap sedikit dan sama dengan yang dibaca modul lain.
 
-Sesi hanya memiliki tiga status, yaitu Terjadwal, Terlaksana, dan Batal, sesuai kontrak data bersama agar sama dengan status yang dibaca modul SDM. Sesi Terjadwal dibangkitkan dari jadwal kelas (A1) atau sebagai pengganti (A4). Sesi menjadi Terlaksana ketika jurnalnya diverifikasi dosen kelas, atau dikirim dosen kelas itu sendiri, dengan syarat jadwal periodenya sudah dipublikasikan; jurnal yang baru dikirim belum dihitung terlaksana. Sesi menjadi Batal ketika perubahan sesi disetujui, dengan maupun tanpa pengganti, sedangkan perubahan ke moda daring hanya memperbarui moda. Sesi Terjadwal hanya dapat dihapus melalui impor ulang, bila jadwal periodenya tidak sedang diajukan atau disahkan dan sesi belum memiliki jurnal.
+Modul ini memiliki lima *activity diagram* (A1–A5) dan tiga *state machine diagram* (S1–S3). Data yang hanya dikelola tanpa alur bertahap, seperti mata kuliah dan kelas, tidak digambarkan. Penilaian individual (PKG-19) juga tidak memiliki *activity diagram*, karena penilaian dikerjakan dosen di LeADS dan sistem hanya mencatat tautan bukti serta rekap kelengkapan per kelas dalam satu langkah.
 
-Keadaan lain dihitung dari data: sesi sudah dipublikasikan bila penetapan jadwalnya disahkan, ditunda bila ada pengajuan perubahan yang belum diputuskan, terlewat bila tanggalnya lewat tanpa jurnal, dan diganti bila dirujuk sesi lain sebagai sesi asal. Karena itu, pencabutan jadwal atau penolakan perubahan tidak perlu mengubah status sesi. Agar tidak ada perpindahan yang terlewat, setiap pasangan status diperiksa dalam tabel status × transisi (Wazlawick, 2024, hlm. 37–38) pada Tabel 2.11, dan setiap sel kosong ditanyakan apakah perpindahannya mungkin terjadi.
+#### **2.3.1.1.	Activity Diagram Persiapan Jadwal dan Modul**
 
-Tabel 2.11 Tabel Status × Transisi Sesi
+Sebelum semester dimulai, jadwal sesi disusun dan disahkan, dan modul yang berlaku diterbitkan, seperti pada Gambar 2.3.
 
-| Dari \ Ke | Terjadwal | Terlaksana | Batal |
-|---|---|---|---|
+[gambar]
+
+Gambar 2.3 *Activity Diagram* Persiapan Jadwal dan Modul
+
+Berdasarkan Gambar 2.3, persiapan berjalan dalam dua jalur paralel. Pada jalur pertama, laboran melengkapi kolom ruang pada berkas jadwal kelas dari fakultas sesuai pemetaan kelas ke ruang, lalu mengimpornya. Sistem membangkitkan sesi bertanggal dan memeriksa bentrok ruang; bila bentrok, laboran menyampaikannya kepada fakultas dan jadwal disusun ulang. Bila tidak, sistem memeriksa kapasitas ruang terhadap jumlah mahasiswa, lalu laboran menyusun penetapan jadwal periode yang disahkan pejabat berwenang melalui alur pengesahan modul Tata Kelola, yang dipanggil dengan «call behavior». Karena pejabat pengesah jadwal masih perlu dikonfirmasi, peran ini untuk sementara diberikan kepada KaLab dan dapat diganti melalui data wewenang jabatan tanpa mengubah rancangan. Setelah disahkan, seluruh sesi periode itu terbaca sudah dipublikasikan. Pada jalur kedua, dosen koordinator mata kuliah menerbitkan versi modul berisi berkas, rubrik, daftar perangkat lunak, daftar bahan per pertemuan, dan catatan revisi untuk versi kedua dan seterusnya; penerbitan ini sekaligus menjadi persetujuan modul. Diagram ini menghasilkan bukti PKG-15: jadwal disahkan dan dipublikasikan sebelum sesi (C1), tanpa bentrok (C2), sesuai kapasitas (C3), dan modul berlaku tersedia sebelum sesi (C4).
+
+#### **2.3.1.2.	Activity Diagram Pemakaian Laboratorium**
+
+Pemakaian ruang laboratorium di luar praktikum terjadwal perlu tercatat dan disetujui agar tidak bentrok, seperti pada Gambar 2.4.
+
+[gambar]
+
+Gambar 2.4 *Activity Diagram* Pemakaian Laboratorium
+
+Berdasarkan Gambar 2.4, pengguna laboratorium yang tidak memiliki akun menyampaikan permintaan, misalnya melalui formulir peminjaman ruang di situs FIK, lalu laboran mencatatnya beserta jumlah peserta dan kebutuhan fasilitas. Sistem memeriksa bentrok dengan sesi praktikum dan pemakaian lain yang sudah disetujui, sedangkan kelebihan kapasitas hanya diberi peringatan. KaLab menyetujui atau menolak pengajuan; persetujuan disertai pemeriksaan bentrok ulang, dan penolakan wajib beralasan. Bila disetujui, jadwal terpadu ruang diperbarui dan laboran menyampaikan keputusan kepada pemohon. Diagram ini mendukung PKG-15 C2, karena laporan jadwal memuat praktikum dan kegiatan lain dalam satu daftar dan penolakan karena bentrok menjadi rekaman konflik yang tertangani.
+
+#### **2.3.1.3.	Activity Diagram Pelaksanaan Sesi**
+
+Satu sesi praktikum, mulai dari pemeriksaan kesiapan sampai verifikasi jurnal, digambarkan pada Gambar 2.5.
+
+[gambar]
+
+Gambar 2.5 *Activity Diagram* Pelaksanaan Sesi
+
+Berdasarkan Gambar 2.5, sesi daring langsung menuju pelaksanaan karena tidak memakai ruang, sedangkan untuk sesi luring laboran memulai pemeriksaan kesiapan sebelum jam mulai. Sistem membuat butir dari kategori tetap (stasiun kerja, jaringan, listrik, proyektor dan audio) serta dari kebutuhan perangkat lunak dan bahan untuk pertemuan itu pada versi modul yang berlaku. Laboran, sebagai petugas yang diberi kewenangan, mengisi hasil setiap butir dan menetapkan keputusannya; penggantian bahan disetujui dosen kelas terlebih dahulu; selama persetujuan ditunggu, keputusan siap belum dapat ditetapkan. Bila keputusannya tunda, laboran mengajukan perubahan sesi dengan memanggil A4, dan penundaan baru berlaku setelah KaLab menyetujuinya; bila ditolak, laboran memperbarui pemeriksaan yang sama. Bila siap, praktikum dilaksanakan di luar sistem. Sesudah sesi, Pengisi Jurnal, yaitu asisten atau dosen yang hadir, atau petugas yang ditunjuk untuk kelas tanpa asisten, mengisi jurnal, presensi petugas, dan *log book*, lalu mengirimkannya. Sistem memvalidasi jurnal, kemudian dosen kelas memeriksanya: bila sesuai, jurnal diverifikasi dan sesi menjadi Terlaksana; bila tidak sesuai, jurnal dikembalikan dengan alasan untuk diperbaiki dan dikirim ulang tanpa dihapus. Jurnal yang dikirim dosen kelas itu sendiri langsung terverifikasi. Diagram ini menghasilkan bukti PKG-16 S1–S4 untuk sesi luring, PKG-17 B1–B3 untuk sesi luring yang modulnya mencantumkan bahan pada pertemuan itu, dan PKG-18 C1–C5.
+
+#### **2.3.1.4.	Activity Diagram Perubahan Sesi**
+
+Jadwal sesi berlaku tetap kecuali ada perubahan yang diajukan dan disetujui, baik dari keputusan tunda pada pemeriksaan kesiapan maupun dari dosen pengampu yang memindahkan jadwal atau mengubah sesi menjadi daring, seperti pada Gambar 2.6.
+
+[gambar]
+
+Gambar 2.6 *Activity Diagram* Perubahan Sesi
+
+Berdasarkan Gambar 2.6, pengaju, yaitu dosen pengampu, Pengisi Jurnal, atau laboran, mengajukan perubahan, lalu KaLab menyetujui atau menolaknya. Untuk perubahan dengan sesi pengganti, sistem memeriksa bentrok pada waktu pengganti dan membangkitkan sesi pengganti yang merujuk sesi asal. Untuk perubahan tanpa pengganti, sesi dibatalkan atau tetap dilaksanakan secara daring. Dengan alur ini, sesi yang diganti dapat ditelusuri ke penggantinya dan sesi yang dibatalkan memiliki keputusan tercatat, yang keduanya dibutuhkan untuk menghitung keterlaksanaan PKG-18.
+
+#### **2.3.1.5.	Activity Diagram Survei Kepuasan**
+
+Survei kepuasan dilaksanakan sekali setiap periode dan dilanjutkan dengan evaluasi serta rencana tindak lanjut, seperti pada Gambar 2.7.
+
+[gambar]
+
+Gambar 2.7 *Activity Diagram* Survei Kepuasan
+
+Berdasarkan Gambar 2.7, KaLab menyusun lalu menetapkan survei periode. Sistem memeriksa kelengkapannya, yaitu enam aspek instrumen, butir terbuka, populasi, dan target respons, dan menolak survei yang belum lengkap. Survei yang ditetapkan menunggu tanggal buka, diisi responden tanpa nama selama dibuka, dan direkap per aspek setelah ditutup. KaLab mencatat evaluasi yang memuat kesimpulan keenam aspek dan rencana tindak lanjut sehingga kriteria K1–K3 lengkap. Pada periode berikutnya, setelah survei periode itu dievaluasi, KaLab menilai efektivitas tindak lanjut sebelumnya sehingga K4 lengkap. Sistem hanya menunjukkan kriteria tertinggi yang datanya lengkap, sedangkan skor akhir ditetapkan penilai.
+
+#### **2.3.1.6.	State Machine Diagram Sesi**
+
+Sesi adalah objek utama modul ini dan juga dibaca modul lain. Statusnya digambarkan pada Gambar 2.8.
+
+[gambar]
+
+Gambar 2.8 *State Machine Diagram* Sesi
+
+Berdasarkan Gambar 2.8, sesi hanya memiliki tiga status, yaitu Terjadwal, Terlaksana, dan Batal, sesuai kontrak data bersama, yaitu kesepakatan kelompok tentang isi data inti yang dipakai semua modul. Sesi Terjadwal dibangkitkan dari jadwal kelas (A1) atau sebagai pengganti (A4). Sesi menjadi Terlaksana ketika jurnalnya diverifikasi dosen kelas, dengan syarat jadwal periodenya sudah dipublikasikan; jurnal yang baru dikirim belum dihitung terlaksana. Sesi menjadi Batal ketika perubahan sesi disetujui, baik dengan maupun tanpa pengganti, sedangkan perubahan ke moda daring hanya memperbarui moda. Keadaan lain dihitung dari data: sudah dipublikasikan bila penetapan jadwalnya disahkan, ditunda bila ada pengajuan perubahan yang belum diputuskan, terlewat bila tanggalnya lewat tanpa jurnal, dan diganti bila dirujuk sesi lain sebagai sesi asal. Karena itu, pencabutan jadwal atau penolakan perubahan tidak perlu mengubah status sesi. Sesi Terjadwal hanya dapat dihapus, misalnya saat jadwal diimpor ulang, selama penetapan jadwalnya belum diajukan atau disahkan dan sesi itu belum dirujuk jurnal, pemeriksaan kesiapan, atau perubahan sesi (AB-PRK-04). Agar tidak ada perpindahan yang terlewat, setiap pasangan status diperiksa dalam tabel status × transisi (Wazlawick, 2024\) pada Tabel 2.8.
+
+Tabel 2.8 Status × Transisi Sesi
+
+| Dari \\ Ke | Terjadwal | Terlaksana | Batal |
+| :---- | :---- | :---- | :---- |
 | (awal) | bangkitkan; bangkitkan pengganti | — | — |
-| Terjadwal | perubahan disetujui [daring] / ubah moda | verifikasi jurnal [jurnal valid ∧ sudah dipublikasikan] | perubahan disetujui [dengan pengganti atau batal] |
-| Terlaksana | tidak diizinkan: jurnal yang sudah diverifikasi hanya dikoreksi dengan jejak, tanpa mengubah status sesi | — | — |
-| Batal | tidak diizinkan: dibuat pengajuan baru untuk sesi pengganti | — | — |
+| Terjadwal | perubahan disetujui \[daring\] / ubah moda | verifikasi jurnal \[jurnal valid dan sudah dipublikasikan\] | perubahan disetujui \[dengan pengganti atau batal\] |
+| Terlaksana | Tidak diizinkan: jurnal yang sudah diverifikasi bersifat final | — | — |
+| Batal | Tidak diizinkan: perubahan berikutnya diajukan pada sesi penggantinya | — | — |
 
-#### 2.3.2.7 Diagram Mesin Status Pengajuan
+#### **2.3.1.7.	State Machine Diagram Pengajuan**
 
-Pengajuan pemakaian laboratorium (A2) dan perubahan sesi (A4) memiliki pola persetujuan yang sama, sehingga digambarkan dalam satu diagram pada Gambar 2.7.
+Pengajuan pemakaian laboratorium (A2) dan perubahan sesi (A4) memiliki pola persetujuan yang sama, sehingga digambarkan dalam satu diagram pada Gambar 2.9.
 
-> [Gambar 2.7 Diagram Mesin Status Pengajuan] `activity-state-praktikum.drawio`, halaman "State Machine TO-BE (2-3) - Pengajuan Pemakaian dan Perubahan"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+[gambar]
 
-Pengajuan dimulai dengan status Diajukan; pengajuan pemakaian laboratorium hanya dapat dibuat bila waktunya tidak bentrok. Pengajuan menjadi Disetujui bila disetujui KaLab sebagai pejabat berwenang dan tetap tidak bentrok saat diputuskan, dengan efek jadwal terpadu diperbarui atau sesi diubah sesuai Gambar 2.6; menjadi Ditolak bila ditolak dengan alasan; atau menjadi Ditarik bila pengaju menariknya sebelum diputuskan. Transisi tarik kembali ditemukan melalui tabel status × transisi dan ditandai bintang (\*). Ketiganya adalah status akhir; pengajuan yang ditolak tidak diajukan ulang, tetapi dibuat pengajuan baru agar riwayat penolakannya tetap ada. Diagram tunggal ini diwujudkan sebagai satu kelas induk bersama pada subbab 2.3.6, sehingga aturan persetujuan cukup ditulis sekali.
+Gambar 2.9 *State Machine Diagram* Pengajuan
 
-#### 2.3.2.8 Diagram Mesin Status Survei Kepuasan
+Berdasarkan Gambar 2.9, pengajuan dimulai dengan status Diajukan. Pengajuan menjadi Disetujui bila disetujui KaLab dan tetap tidak bentrok saat diputuskan, menjadi Ditolak bila ditolak KaLab dengan alasan, atau menjadi Ditarik bila pengaju menariknya sebelum diputuskan. Transisi tarik kembali ditemukan melalui tabel status × transisi. Ketiganya adalah status akhir; pengajuan yang ditolak tidak diajukan ulang, tetapi dibuat pengajuan baru agar riwayat penolakannya tetap ada. Diagram tunggal ini diwujudkan sebagai satu *mixin* pada subbab 2.3.4, sehingga aturan persetujuan cukup ditulis sekali.
 
-Status survei kepuasan berkaitan langsung dengan kriteria berurutan K1–K4 PKG-20, seperti pada Gambar 2.8.
+#### **2.3.1.8.	State Machine Diagram Survei Kepuasan**
 
-> [Gambar 2.8 Diagram Mesin Status Survei Kepuasan] `activity-state-praktikum.drawio`, halaman "State Machine TO-BE (3-3) - Survei Kepuasan"
->
-> Sumber: Rancangan penulis (2026), berkas `activity-state-praktikum.drawio`
+Status survei kepuasan berkaitan langsung dengan kriteria berurutan K1–K4 PKG-20, seperti pada Gambar 2.10.
 
-Survei dibuat berstatus Draf dan menjadi Ditetapkan bila mencakup enam aspek, memiliki butir terbuka dan target respons, serta ditetapkan pejabat berwenang; pada titik ini data K1 dan K2 lengkap. Sebelum tanggal buka, penetapan masih dapat dibatalkan sehingga survei kembali Draf (transisi bertanda bintang hasil tabel status × transisi). Setelah tanggal tutup, KaLab mencatat evaluasi dan rencana tindak lanjut sehingga survei menjadi Dievaluasi dan K3 lengkap. Survei menjadi Siklus Selesai setelah efektivitas seluruh tindak lanjutnya dinilai pada periode berikutnya, dan K4 lengkap. Keadaan belum dibuka, sedang dibuka, atau sudah ditutup dihitung dari tanggal buka dan tutup, bukan disimpan sebagai status.
+[gambar]
 
-### 2.3.3 *Use Case*
+Gambar 2.10 *State Machine Diagram* Survei Kepuasan
 
-*Use case* sistem adalah satu proses yang dikerjakan aktor dengan sistem dalam satu sesi kerja dan menghasilkan hasil yang utuh bagi aktor tersebut (Wazlawick, 2024, hlm. 43), sehingga langkah seperti "masuk ke sistem" bukan *use case*. *Use case* modul ini diturunkan dari tugas «user» pada diagram aktivitas (Wazlawick, 2024, hlm. 50) dan peristiwa pengubah status pada diagram mesin status (Wazlawick, 2024, hlm. 51). Tugas berurutan oleh satu aktor tanpa jeda digabung menjadi satu *use case*, sedangkan tugas yang dapat dikerjakan pada hari lain atau oleh aktor lain dipisah. *Use case* yang hanya mengelola data diberi stereotipe «CRUDL» (*create, retrieve, update, delete, list*) dan yang hanya menampilkan data diberi «report». Relasi «include» dan «extend» tidak dipakai, karena setiap *use case* berdiri sendiri dan urutannya sudah digambarkan pada diagram aktivitas.
+Berdasarkan Gambar 2.10, survei dibuat berstatus Draf dan menjadi Ditetapkan bila mencakup enam aspek, memiliki butir terbuka dan target respons, serta ditetapkan pejabat berwenang; pada titik ini data K1 dan K2 lengkap. Sebelum tanggal buka, penetapan masih dapat dibatalkan sehingga survei kembali ke Draf. Setelah tanggal tutup dan bila ada respons, evaluasi dan rencana tindak lanjut dicatat sehingga survei menjadi Dievaluasi dan K3 lengkap. Survei menjadi Siklus Selesai setelah efektivitas seluruh tindak lanjutnya dinilai pada periode berikutnya, dan K4 lengkap. Keadaan belum dibuka, sedang dibuka, atau sudah ditutup dihitung dari tanggal buka dan tutup.
 
-Aktor adalah peran yang berinteraksi langsung dengan sistem, bukan jabatan atau profil keamanan (Wazlawick, 2024, hlm. 42). Aktor modul ini ditunjukkan pada Tabel 2.12; *use case* yang dikerjakan setiap aktor terlihat pada Gambar 2.9–2.11 dan Tabel 2.13–2.14.
+### **2.3.2.	Use Case**
 
-Tabel 2.12 Deskripsi Aktor
+*Use case* adalah satu proses yang dikerjakan aktor bersama sistem dalam satu sesi kerja dan menghasilkan hasil yang utuh bagi aktor tersebut (Wazlawick, 2024), sehingga langkah seperti masuk ke sistem bukan *use case*. *Use case* modul ini diturunkan dari tugas «user» pada *activity diagram* dan peristiwa pengubah status pada *state machine diagram*. Tugas berurutan oleh satu aktor tanpa jeda digabung menjadi satu *use case*, sedangkan tugas yang dapat dikerjakan pada hari lain atau oleh aktor lain dipisah. *Use case* yang hanya mengelola data diberi *stereotype* «CRUDL» dan yang hanya menampilkan data diberi «report». Relasi «include» dan «extend» tidak dipakai karena setiap *use case* berdiri sendiri dan urutannya sudah digambarkan pada *activity diagram*.
 
-| No | Aktor | Deskripsi |
-|---|---|---|
-| 1 | *Petugas Praktikum* (aktor abstrak) | Orang yang bertugas pada satu sesi; diperankan Asisten, Dosen, atau Laboran |
-| 2 | Asisten | Asisten praktikum; mewarisi *use case* Petugas Praktikum untuk kelas yang diasistensi |
-| 3 | Dosen | Dosen koordinator mata kuliah atau dosen kelas; mewarisi *use case* Petugas Praktikum |
-| 4 | Laboran | Laboran atau teknisi; mewarisi *use case* Petugas Praktikum. Hak aksesnya dapat diberikan kepada admin atau sekretariat laboratorium **[KONFIRMASI]** |
-| 5 | KaLab | Kepala Laboratorium; pemegang wewenang keputusan, survei, dan status monev |
-| 6 | Responden | Praktikan, dosen, asisten, atau pengguna ruang yang menjadi sasaran survei; mengisi survei tanpa akun dan tanpa nama |
+#### **2.3.2.1.	Aktor**
 
-Pengguna laboratorium di luar praktikum bukan aktor karena tidak memiliki akun; permintaannya dicatat laboran. Tim jadwal fakultas, pejabat penanda tangan, penilai monev, serta LeADS, SIAKAD, dan SIMPEL juga bukan aktor karena tidak berinteraksi langsung dengan sistem. Tidak ada aktor penjadwal waktu, karena keadaan yang bergantung pada waktu, seperti sesi terlewat atau survei sedang dibuka, dihitung saat dibaca.
+Aktor adalah peran yang berinteraksi langsung dengan sistem, bukan jabatan. Aktor modul ini ditunjukkan pada Tabel 2.9.
 
-Diagram *use case* dibagi menjadi tiga halaman menurut area, dimulai dari Gambar 2.9.
+Tabel 2.9 Aktor Sistem
 
-> [Gambar 2.9 Diagram *Use Case* Jadwal, Modul, dan Pemakaian Laboratorium] `use-case-praktikum.drawio`, halaman "UC TO-BE (1-3) - Jadwal, Modul, dan Pemakaian Lab"
->
-> Sumber: Rancangan penulis (2026), berkas `use-case-praktikum.drawio`
+| Aktor | Jenis | Keterangan |
+| :---- | :---- | :---- |
+| Petugas Praktikum | Abstrak | Orang yang bertugas pada satu sesi: mengisi jurnal, mengajukan perubahan, dan membaca modul |
+| Asisten | Manusia, turunan Petugas Praktikum | Asisten praktikum yang bertugas pada kelas yang diasistensi |
+| Dosen | Manusia, turunan Petugas Praktikum | Dosen koordinator mata kuliah yang menerbitkan modul, atau dosen kelas yang menyetujui substitusi bahan, memverifikasi jurnal, dan menautkan bukti penilaian |
+| Laboran | Manusia, turunan Petugas Praktikum | Laboran atau teknisi yang mengimpor jadwal, mencatat pemakaian laboratorium, dan memeriksa kesiapan; hak aksesnya dapat diberikan kepada admin atau sekretariat laboratorium |
+| KaLab | Manusia | Kepala Laboratorium yang memutuskan pengajuan, mengelola survei dan pengaturan, serta membaca status monev |
+| Responden | Manusia, tanpa akun | Praktikan, dosen, asisten, atau pengguna ruang yang mengisi survei tanpa nama |
 
-Gambar 2.9 memuat paket Jadwal (UC-PRK-01–04 dan 10), Modul (UC-PRK-05–06), dan Pemakaian Lab (UC-PRK-07–09). Laboran mengelola mata kuliah dan kelas, mengimpor jadwal yang sekaligus membangkitkan sesi, dan menyusun penetapan jadwal; laporan jadwal yang memuat jadwal terpadu dan rekaman konflik dapat dilihat Laboran, KaLab, dan Petugas Praktikum. Pengajuan dan pengesahan penetapan jadwal memakai *use case* pengesahan dokumen modul Tata Kelola (Ajukan, Terbitkan Dokumen Resmi, Unggah Dokumen Bertanda Tangan, Kembalikan, Sahkan, dan Cabut Dokumen), sehingga tidak dibuat ulang.
+Petugas Praktikum adalah aktor abstrak yang diturunkan ke Asisten, Dosen, dan Laboran; pada *activity diagram* perannya ditulis sebagai Pengisi Jurnal dan Pengaju. Pengguna laboratorium di luar praktikum bukan aktor karena tidak memiliki akun; permintaannya dicatat laboran. Tim jadwal fakultas, pejabat penanda tangan, penilai monev, serta LeADS, SIAKAD, dan SIMPEL juga bukan aktor karena tidak berinteraksi langsung dengan sistem. Tidak ada aktor penjadwal waktu, karena keadaan yang bergantung pada waktu, seperti sesi terlewat atau survei sedang dibuka, dihitung saat dibaca. Diagram *use case* dibagi menjadi tiga gambar menurut area.
 
-> [Gambar 2.10 Diagram *Use Case* Kesiapan dan Pelaksanaan Sesi] `use-case-praktikum.drawio`, halaman "UC TO-BE (2-3) - Pelaksanaan Sesi"
->
-> Sumber: Rancangan penulis (2026), berkas `use-case-praktikum.drawio`
+#### **2.3.2.2.	Use Case Diagram Jadwal, Modul, dan Pemakaian Laboratorium**
 
-Gambar 2.10 memuat paket Kesiapan (UC-PRK-11–12) dan Pelaksanaan Sesi (UC-PRK-13–16 dan 29). Keputusan tunda pada pemeriksaan kesiapan tidak dihubungkan dengan «include», karena pengajuan perubahan (UC-PRK-14) adalah *use case* tersendiri yang juga dapat dilakukan tanpa pemeriksaan kesiapan. Bagian kanan diagram menunjukkan hierarki aktor: Asisten, Dosen, dan Laboran adalah turunan Petugas Praktikum, sehingga ketiganya dapat mengerjakan seluruh *use case* Petugas Praktikum.
+Paket Jadwal, Modul, dan Pemakaian Lab ditunjukkan pada Gambar 2.11.
 
-> [Gambar 2.11 Diagram *Use Case* Penilaian, Kepuasan, dan Status Monev] `use-case-praktikum.drawio`, halaman "UC TO-BE (3-3) - Penilaian, Kepuasan, dan Status Monev"
->
-> Sumber: Rancangan penulis (2026), berkas `use-case-praktikum.drawio`
+[gambar]
 
-Gambar 2.11 memuat paket Penilaian Individual (UC-PRK-17), Kepuasan Pengguna (UC-PRK-19–25), dan Status Monev (UC-PRK-26–28). Impor nilai per praktikan (UC-PRK-18) dihapus karena nilai individu tidak disalin ke sistem laboratorium, dan nomornya tidak dipakai ulang. Secara keseluruhan terdapat 28 *use case*: 25 lapis Inti dan 3 lapis Pelengkap (UC-PRK-09, 16, dan 21). Deskripsi *use case* selain «CRUDL» dan «report» ditunjukkan pada Tabel 2.13; kolom Aturan merujuk kode aturan bisnis pada subbab 2.3.4.
+Gambar 2.11 *Use Case Diagram* Jadwal, Modul, dan Pemakaian Laboratorium
 
-Tabel 2.13 Deskripsi *Use Case*
+Berdasarkan Gambar 2.11, laboran mengelola mata kuliah dan kelas, mengimpor jadwal yang sekaligus membangkitkan sesi, dan menyusun penetapan jadwal. Pengajuan dan pengesahan penetapan jadwal memakai *use case* pengesahan dokumen modul Tata Kelola, sehingga tidak dibuat ulang.
 
-| *Use case* | Tujuan | Aktor | Prakondisi | Pascakondisi | Aturan |
-|---|---|---|---|---|---|
-| UC-PRK-03 Impor Jadwal Kelas | Membangkitkan sesi bertanggal semua kelas satu periode dari berkas jadwal fakultas | Laboran | Periode, ruang, dan dosen terdaftar | Mata kuliah dan kelas baru tercatat; 16 sesi Terjadwal per kelas; peringatan kapasitas tercatat | AB-PRK-01–04 |
-| UC-PRK-04 Susun Penetapan Jadwal | Menyiapkan dokumen jadwal periode untuk disahkan | Laboran | Ada sesi untuk periode itu | Penetapan jadwal berstatus Draf; selanjutnya diajukan dan disahkan melalui *use case* Tata Kelola | AB-PRK-05 |
-| UC-PRK-05 Terbitkan Versi Modul | Menyediakan modul berlaku dan disetujui sebelum sesi | Dosen (koordinator mata kuliah) | Dosen menjadi koordinator mata kuliah itu pada periode tersebut | Versi baru berlaku; versi lama Diganti | AB-PRK-07–09 |
-| UC-PRK-06 Baca Modul Berlaku | Membaca modul berlaku untuk mata kuliah yang diampu atau diasistensi | Petugas Praktikum | — | Tidak ada perubahan data | — |
-| UC-PRK-07 Ajukan Pemakaian Lab | Mencatat permintaan pemakaian ruang di luar praktikum | Laboran | — | Pengajuan Diajukan; KaLab diberi tahu | AB-PRK-01 |
-| UC-PRK-08 Putuskan Pemakaian Lab | Menyetujui atau menolak pemakaian ruang | KaLab | Ada pengajuan Diajukan | Pengajuan Disetujui dan masuk jadwal terpadu, atau Ditolak dengan alasan | AB-PRK-01, 10 |
-| UC-PRK-09 Tarik Pengajuan | Membatalkan pengajuan sebelum diputuskan | Petugas Praktikum | Ada pengajuan Diajukan oleh aktor | Pengajuan Ditarik | AB-PRK-11 |
-| UC-PRK-11 Periksa Kesiapan Sesi | Menyatakan alat, perangkat lunak, utilitas, dan bahan siap sebelum sesi | Laboran | Ada sesi yang sudah dipublikasikan hari itu | Pemeriksaan tercatat dengan butir dan keputusan | AB-PRK-13–16 |
-| UC-PRK-12 Setujui Substitusi Bahan | Mengesahkan bahan pengganti | Dosen | Ada butir bahan yang diganti pada kelas yang diampu | Penggantian disetujui | AB-PRK-16 |
-| UC-PRK-13 Kirim Jurnal Sesi | Merekam pelaksanaan sesi | Petugas Praktikum | Ada sesi yang sudah dipublikasikan dan sudah berlangsung | Jurnal Terkirim dan menunggu verifikasi dosen kelas; bila pengisinya dosen kelas, jurnal langsung Diverifikasi dan sesi Terlaksana | AB-PRK-17–21, 35 |
-| UC-PRK-14 Ajukan Perubahan Sesi | Meminta sesi dipindah, dijadikan daring, atau dibatalkan | Petugas Praktikum | Ada sesi Terjadwal | Perubahan Diajukan; sesi terbaca ditunda; KaLab diberi tahu | AB-PRK-12 |
-| UC-PRK-15 Putuskan Perubahan Sesi | Memutuskan perubahan dan membangkitkan sesi pengganti | KaLab | Ada perubahan Diajukan | Perubahan Disetujui atau Ditolak; bila disetujui, sesi asal Batal dengan sesi pengganti, Batal tanpa pengganti, atau tetap Terjadwal bermoda daring | AB-PRK-01, 10, 12 |
-| UC-PRK-29 Verifikasi Jurnal Sesi | Memastikan jurnal sesuai pelaksanaan sebelum sesi dihitung terlaksana | Dosen (dosen kelas) | Ada jurnal Terkirim untuk sesi kelas yang diampu | Jurnal Diverifikasi dan sesi Terlaksana; atau jurnal dikembalikan ke Draf dengan alasan | AB-PRK-35 |
-| UC-PRK-17 Catat Penilaian Kelas | Menautkan bukti penilaian individual kelas; sebagai pelengkap, melampirkan rekap kelengkapan per kelas | Dosen, Laboran | Kelas terdaftar | Penilaian kelas tercatat dengan tautan LeADS, dan rekap kelengkapan bila ada | AB-PRK-23, 36 |
-| UC-PRK-19 Susun Survei Kepuasan | Menyusun survei periode | KaLab | Periode terdaftar | Survei Draf dengan butir beraspek | — |
-| UC-PRK-20 Tetapkan Survei Kepuasan | Menetapkan survei sebelum dibuka | KaLab | Ada survei Draf | Survei Ditetapkan; tautan pengisian tersedia | AB-PRK-26 |
-| UC-PRK-21 Batalkan Penetapan Survei | Mengembalikan survei ke Draf | KaLab | Survei Ditetapkan dan belum dibuka | Survei Draf | AB-PRK-27 |
-| UC-PRK-22 Isi Survei Kepuasan | Memberi penilaian kepuasan | Responden | Survei sedang dibuka | Respons anonim tercatat | AB-PRK-28 |
-| UC-PRK-23 Catat Evaluasi Survei | Menganalisis hasil dan menetapkan tindak lanjut | KaLab | Survei Ditetapkan dan tanggal tutup sudah lewat | Evaluasi dan rencana tindak lanjut tercatat; survei Dievaluasi | AB-PRK-29 |
-| UC-PRK-24 Nilai Efektivitas Tindak Lanjut | Menilai apakah tindak lanjut memperbaiki aspek | KaLab | Survei Dievaluasi dan survei periode berikutnya Dievaluasi | Setiap tindak lanjut memiliki penilaian efektivitas; survei Siklus Selesai | AB-PRK-30 |
-| UC-PRK-27 Terbitkan Laporan Bukti | Menghasilkan laporan resmi per indikator untuk penilai | KaLab | — | Laporan bukti periode tersedia | — |
+#### **2.3.2.3.	Use Case Diagram Kesiapan dan Pelaksanaan Sesi**
 
-*Use case* «CRUDL» dan «report» memakai satu pola bersama (Wazlawick, 2024, hlm. 101). Pada «CRUDL», aktor menyerahkan, memilih, mengubah, menghapus, atau menyaring data, dan sistem menampilkan hasilnya; penghapusan ditolak bila data masih dirujuk data lain. Pada «report», aktor menyerahkan saringan laporan dan sistem menampilkan isinya tanpa mengubah data. *Use case* yang mengikuti pola tersebut ditunjukkan pada Tabel 2.14.
+Paket Kesiapan dan Pelaksanaan Sesi beserta hierarki aktor Petugas Praktikum ditunjukkan pada Gambar 2.12.
 
-Tabel 2.14 *Use Case* «CRUDL» dan «report»
+[gambar]
 
-| *Use case* | Stereotipe | Isi |
-|---|---|---|
-| UC-PRK-01 Kelola Mata Kuliah | «CRUDL» | Kode (unik), nama, program studi |
-| UC-PRK-02 Kelola Kelas | «CRUDL» | Mata kuliah, periode, nama kelas, jumlah mahasiswa, dosen |
-| UC-PRK-28 Kelola Pengaturan Praktikum | «CRUDL» | Ambang durasi minimal, batas hari pengisian jurnal, sah tidaknya sesi daring |
-| UC-PRK-10 Lihat Laporan Jadwal | «report» | Jadwal terpadu per ruang dan rekaman konflik |
-| UC-PRK-16 Lihat Laporan Pelaksanaan | «report» | Rekap kesiapan per ruang dan keterlaksanaan per kelas |
-| UC-PRK-25 Lihat Laporan Survei | «report» | Responden, tingkat respons, rerata per aspek, jawaban terbuka, perbandingan antarperiode, tindak lanjut |
-| UC-PRK-26 Lihat Status Monev Praktikum | «report» | Persentase PKG-15–18 dengan daftar sesi yang tidak memenuhi, kelas berbukti PKG-19 dan persentase indikatif praktikan lengkap, kriteria tertinggi PKG-20 |
+Gambar 2.12 *Use Case Diagram* Kesiapan dan Pelaksanaan Sesi
 
-### 2.3.4 *Expanded Use Case* dan Aturan Bisnis
+Berdasarkan Gambar 2.12, keputusan tunda pada pemeriksaan kesiapan tidak dihubungkan dengan «include», karena pengajuan perubahan (UC-PRK-14) adalah *use case* tersendiri yang juga dapat dilakukan tanpa pemeriksaan kesiapan. Asisten, Dosen, dan Laboran adalah turunan aktor abstrak Petugas Praktikum, sehingga ketiganya dapat mengerjakan seluruh *use case* Petugas Praktikum.
 
-*Expanded use case* merinci *use case* menjadi pasangan langkah aktor dan sistem. Alur utama ditulis lurus tanpa percabangan; pilihan yang sah ditulis sebagai varian dan keadaan yang menghentikan langkah ditulis sebagai eksepsi, masing-masing dengan akhir yang jelas: berhasil, gagal, atau kembali ke langkah tertentu (Wazlawick, 2024, hlm. 91–95). Alur lengkap disusun untuk lima *use case* yang memuat aturan paling banyak dan menjadi sumber bukti utama, yaitu UC-PRK-03, 11, 13, 15, dan 23. Alur UC-PRK-13 ditunjukkan pada Tabel 2.15 sebagai contoh; empat lainnya dimuat di lampiran.
+#### **2.3.2.4.	Use Case Diagram Penilaian, Kepuasan, dan Status Monev**
 
-Tabel 2.15 *Expanded Use Case* UC-PRK-13 Kirim Jurnal Sesi
+Paket Penilaian Individual, Kepuasan Pengguna, dan Status Monev ditunjukkan pada Gambar 2.13.
 
-| Langkah | Aktor (Petugas Praktikum) | Sistem |
-|---|---|---|
-| 1–2 | Meminta daftar sesi kelasnya yang sudah berlangsung dan belum memiliki jurnal terkirim | Menampilkan daftar sesi: mata kuliah, kelas, pertemuan ke-, jenis pertemuan, tanggal, jam rencana, ruang, moda, dan penanda terlewat |
-| 3–4 | Memilih satu sesi | Menampilkan identitas sesi, versi modul berlaku, petugas yang ditugaskan (dari modul SDM, bila ada), dan jumlah mahasiswa kelas [E1] |
-| 5–6 | Menyerahkan jam mulai dan selesai aktual, topik, versi modul yang dipakai, jumlah praktikan hadir, tautan presensi SIMPEL (opsional), kendala, foto, presensi petugas, dan entri *log book* [V1] | Menampilkan jurnal lengkap beserta penanda petugas yang tidak sesuai penugasan [E2] |
-| 7–8 | Mengirim jurnal | Menampilkan jurnal Terkirim yang menunggu verifikasi dosen kelas, waktu kirim, dan penanda terlambat bila ada [V2] [E3] |
-| V1 | Menyimpan isian sebagai draf | Menampilkan jurnal berstatus draf; *use case* berhasil dan dapat dilanjutkan dari langkah 5 |
-| V2 | Pengisi adalah dosen kelas sesi itu | Menampilkan jurnal Diverifikasi dan sesi berstatus Terlaksana; *use case* berhasil |
-| E1 | Sesi tidak Terjadwal, belum dipublikasikan, belum berlangsung, atau sudah memiliki jurnal Terkirim atau Diverifikasi (AB-PRK-17) | Menampilkan alasannya; *use case* gagal |
-| E2 | Jam selesai tidak setelah jam mulai (AB-PRK-18) | Menampilkan jam yang bermasalah; kembali ke langkah 5 |
-| E3 | Isian wajib belum lengkap (AB-PRK-19) | Menampilkan bagian yang kurang; kembali ke langkah 5 |
+[gambar]
 
-Data yang sudah ada di sistem, seperti identitas sesi dan versi modul berlaku, ditampilkan sistem dan tidak diketik ulang (KNF-PRK-05). Jurnal yang dikembalikan dosen kelas melalui UC-PRK-29 kembali ke Draf beserta alasannya, lalu diperbaiki dan dikirim ulang melalui alur yang sama.
+Gambar 2.13 *Use Case Diagram* Penilaian, Kepuasan, dan Status Monev
 
-Setiap eksepsi merujuk satu aturan bisnis, yaitu ketentuan yang harus dipenuhi agar *use case* dapat diselesaikan dan yang, bila dilanggar, membuat sistem menolak atau mengembalikan masukan aktor (Wazlawick, 2024, hlm. 91–95). Aturan disusun dari kriteria instrumen dan rincian alur, lalu diberi kode AB-PRK agar dapat dirujuk dari *use case*, rancangan kelas, dan skenario pengujian, seperti pada Tabel 2.16. Aturan pengesahan jadwal tidak ditulis ulang karena memakai aturan pengesahan dokumen modul Tata Kelola.
+Pada Gambar 2.13, impor nilai per praktikan (UC-PRK-18) dihapus karena nilai individu tidak disalin ke sistem laboratorium, dan nomornya tidak dipakai ulang. Secara keseluruhan terdapat 28 *use case*, terdiri atas 25 lapis Inti dan 3 lapis Pelengkap (UC-PRK-09, 16, dan 21).
 
-Tabel 2.16 Katalog Aturan Bisnis
+#### **2.3.2.5.	Deskripsi Use Case**
+
+Deskripsi *use case* selain «CRUDL» dan «report» ditunjukkan pada Tabel 2.10. Syarat bahwa pengguna sudah masuk dan berhak berlaku bagi semuanya, kecuali pengisian survei (UC-PRK-22) yang justru tanpa akun, sehingga tidak ditulis lagi, sedangkan penyebab kegagalan dicatat sebagai aturan bisnis (subbab 2.3.3).
+
+Tabel 2.10 Deskripsi *Use Case*
+
+| *Use Case* (Aktor) | Tujuan | Pascakondisi |
+| :---- | :---- | :---- |
+| UC-PRK-03 Impor Jadwal Kelas (Laboran) | Membangkitkan sesi bertanggal semua kelas satu periode dari berkas jadwal fakultas | Mata kuliah dan kelas tercatat; 16 sesi Terjadwal per kelas; peringatan kapasitas ditampilkan |
+| UC-PRK-04 Susun Penetapan Jadwal (Laboran) | Menyiapkan dokumen jadwal periode untuk disahkan | Penetapan Jadwal berstatus Draf; diajukan dan disahkan melalui *use case* Tata Kelola |
+| UC-PRK-05 Terbitkan Versi Modul (Dosen koordinator) | Menyediakan modul berlaku yang disetujui sebelum sesi | Versi baru berlaku; versi lama Diganti |
+| UC-PRK-06 Baca Modul Berlaku (Petugas Praktikum) | Membaca modul berlaku untuk mata kuliah yang diampu atau diasistensi | Data tidak berubah |
+| UC-PRK-07 Ajukan Pemakaian Lab (Laboran) | Mencatat permintaan pemakaian ruang di luar praktikum | Pengajuan Diajukan; kelebihan kapasitas diberi peringatan; KaLab diberi tahu |
+| UC-PRK-08 Putuskan Pemakaian Lab (KaLab) | Menyetujui atau menolak pemakaian ruang | Pengajuan Disetujui dan masuk jadwal terpadu, atau Ditolak dengan alasan |
+| UC-PRK-09 Tarik Pengajuan (Petugas Praktikum) | Membatalkan pengajuan sebelum diputuskan | Pengajuan Ditarik |
+| UC-PRK-11 Periksa Kesiapan Sesi (Laboran) | Menyatakan alat, perangkat lunak, utilitas, dan bahan siap sebelum sesi | Butir dan keputusan tercatat; keputusan kosong selama penggantian bahan menunggu; bila tunda, laboran melanjutkan ke UC-PRK-14 |
+| UC-PRK-12 Setujui Substitusi Bahan (Dosen kelas) | Mengesahkan bahan pengganti pada kelas yang diampu | Substitusi disetujui; butir bahan dapat dinyatakan baik |
+| UC-PRK-13 Kirim Jurnal Sesi (Petugas Praktikum) | Merekam pelaksanaan sesi | Jurnal Terkirim dan menunggu verifikasi, atau langsung Diverifikasi bila dikirim dosen kelas; penanda terlambat dan petugas tercatat |
+| UC-PRK-14 Ajukan Perubahan Sesi (Petugas Praktikum) | Meminta sesi dipindah, dijadikan daring, atau dibatalkan | Perubahan Diajukan; sesi terbaca ditunda; KaLab diberi tahu |
+| UC-PRK-15 Putuskan Perubahan Sesi (KaLab) | Memutuskan perubahan dan membangkitkan sesi pengganti | Sesi asal Batal dengan atau tanpa pengganti, atau tetap Terjadwal bermoda daring; atau perubahan Ditolak dengan alasan |
+| UC-PRK-29 Verifikasi Jurnal Sesi (Dosen kelas) | Memastikan jurnal sesuai pelaksanaan sebelum sesi dihitung terlaksana | Jurnal Diverifikasi dan sesi Terlaksana, atau jurnal kembali ke Draf dengan alasan |
+| UC-PRK-17 Catat Penilaian Kelas (Dosen, Laboran) | Menautkan bukti penilaian individual kelas | Tautan LeADS tercatat, beserta rekap kelengkapan bila dilampirkan |
+| UC-PRK-19 Susun Survei Kepuasan (KaLab) | Menyusun survei periode | Survei Draf dengan butir beraspek |
+| UC-PRK-20 Tetapkan Survei Kepuasan (KaLab) | Menetapkan survei sebelum dibuka | Survei Ditetapkan; tautan pengisian tersedia |
+| UC-PRK-21 Batalkan Penetapan Survei (KaLab) | Membatalkan penetapan survei yang belum dibuka | Survei kembali Draf |
+| UC-PRK-22 Isi Survei Kepuasan (Responden) | Memberi penilaian kepuasan selama survei dibuka | Respons anonim tercatat |
+| UC-PRK-23 Catat Evaluasi Survei (KaLab) | Menganalisis hasil survei dan menetapkan tindak lanjut | Evaluasi dan rencana tindak lanjut tercatat; survei Dievaluasi; K1–K3 terhitung |
+| UC-PRK-24 Nilai Efektivitas Tindak Lanjut (KaLab) | Menilai apakah tindak lanjut memperbaiki aspek yang dinilai | Setiap tindak lanjut dinilai; survei Siklus Selesai; K4 terhitung |
+| UC-PRK-27 Terbitkan Laporan Bukti (KaLab) | Menghasilkan laporan resmi per indikator untuk penilai | Laporan bukti periode tersedia; data tidak berubah |
+
+*Use case* «CRUDL» dan «report» memakai satu pola bersama (Wazlawick, 2024). Pada «CRUDL», aktor membuat, membaca, mengubah, menghapus, atau menyaring data, dan penghapusan ditolak bila data masih dirujuk data lain; *use case* ini adalah Kelola Mata Kuliah (UC-PRK-01), Kelola Kelas (UC-PRK-02), dan Kelola Pengaturan Praktikum (UC-PRK-28). Pada «report», aktor memilih saringan dan sistem menampilkan isi laporan tanpa mengubah data; *use case* ini adalah Lihat Laporan Jadwal (UC-PRK-10) yang memuat jadwal terpadu dan rekaman konflik, Lihat Laporan Pelaksanaan (UC-PRK-16), Lihat Laporan Survei (UC-PRK-25), dan Lihat Status Monev Praktikum (UC-PRK-26).
+
+### **2.3.3.	Aturan Bisnis**
+
+Aturan bisnis adalah ketentuan yang harus dipenuhi agar *use case* dapat diselesaikan dan yang, bila dilanggar, membuat sistem menolak atau mengembalikan masukan aktor. Aturan disusun dari kriteria instrumen dan rincian alur, lalu diberi kode AB-PRK agar dapat dirujuk dari *use case*, rancangan kelas, dan skenario pengujian, seperti pada Tabel 2.11. Aturan pengesahan jadwal tidak ditulis ulang karena memakai aturan pengesahan dokumen modul Tata Kelola. Nomor AB-PRK-24 dan 25 tidak dipakai karena aturan impor nilai dihapus bersama kebutuhannya.
+
+Tabel 2.11 Katalog Aturan Bisnis
 
 | Kode | Aturan | Dasar |
-|---|---|---|
-| **Jadwal dan sesi** | | |
-| AB-PRK-01 | Dua sesi luring yang Terjadwal, atau sesi luring dan pemakaian laboratorium yang Disetujui, tidak boleh memakai ruang yang sama pada waktu yang beririsan. Sesi daring tidak memakai ruang | PKG-15 C2 |
-| AB-PRK-02 | Satu sesi asli untuk setiap pasangan kelas dan pertemuan. Setiap kelas dibangkitkan 16 pertemuan; pertemuan 8 berjenis UTS dan pertemuan 16 berjenis UAS | Kontrak Core |
-| AB-PRK-03 | Bila jumlah mahasiswa kelas melebihi kapasitas ruang, sistem memberi peringatan; sesi tetap tersimpan tetapi tidak memenuhi C3. Peringatan yang sama berlaku bila jumlah peserta pemakaian laboratorium melebihi kapasitas ruang | PKG-15 C3 |
-| AB-PRK-04 | Impor jadwal hanya dapat dilakukan selama periode itu tidak memiliki penetapan jadwal yang Diajukan atau Disahkan; sesi yang sudah memiliki jurnal tidak diganti | PKG-15 C1 |
-| AB-PRK-05 | Paling banyak satu penetapan jadwal aktif per periode; penetapan hanya dapat diajukan bila setiap kelas periode itu memiliki sesi | PKG-15 C1 |
+| :---- | :---- | :---- |
+| AB-PRK-01 | Sesi luring yang tidak Batal dan pemakaian laboratorium yang Disetujui tidak boleh memakai ruang yang sama pada waktu yang beririsan, baik antarsesi, antarpemakaian, maupun antara keduanya; sesi daring tidak memakai ruang | PKG-15 C2 |
+| AB-PRK-02 | Satu sesi asli untuk setiap pasangan kelas dan pertemuan; setiap kelas dibangkitkan 16 pertemuan, dengan pertemuan 8 berjenis UTS dan pertemuan 16 berjenis UAS | Kontrak data bersama |
+| AB-PRK-03 | Bila jumlah mahasiswa kelas atau jumlah peserta pemakaian melebihi kapasitas ruang, sistem memberi peringatan; sesi tetap tersimpan tetapi tidak memenuhi C3 | PKG-15 C3 |
+| AB-PRK-04 | Impor jadwal hanya dapat dilakukan selama periode itu tidak memiliki penetapan jadwal yang Diajukan atau Disahkan; sesi yang sudah dirujuk jurnal, pemeriksaan kesiapan, atau perubahan sesi tidak diganti maupun digandakan | PKG-15 C1 |
+| AB-PRK-05 | Paling banyak satu penetapan jadwal aktif per periode, dan penetapan hanya dapat diajukan bila setiap kelas periode itu memiliki sesi, jumlah mahasiswa, dan dosen kelas | PKG-15 C1 |
 | AB-PRK-06 | Sesi terbaca sudah dipublikasikan bila penetapan jadwal periodenya Disahkan; tanggal publikasi sama dengan tanggal pengesahan | PKG-15 C1 |
-| **Versi modul** | | |
-| AB-PRK-07 | Hanya satu versi berlaku per mata kuliah per periode; versi lama menjadi Diganti saat versi baru terbit | PKG-15 C4 |
+| AB-PRK-07 | Hanya satu versi modul berlaku per mata kuliah per periode; versi lama menjadi Diganti saat versi baru terbit | PKG-15 C4 |
 | AB-PRK-08 | Versi modul hanya dapat terbit bila memiliki berkas atau tautan LeADS dan nomor versi yang unik; versi kedua dan seterusnya wajib memiliki catatan revisi | PKG-15 C4, PKG-19 P2 |
-| AB-PRK-09 | Versi modul diterbitkan dosen koordinator mata kuliah, atau dosen kelas bila koordinator belum tercatat; penerbit dan tanggal terbit menjadi catatan persetujuan modul | KNF-PRK-02, arahan KaLab |
-| **Pengajuan** | | |
-| AB-PRK-10 | Pengajuan diputuskan oleh pemegang wewenang, yaitu KaLab; penolakan wajib disertai alasan | Keputusan modul |
-| AB-PRK-11 | Pengajuan hanya dapat ditarik oleh pengaju selama berstatus Diajukan | Tabel status × transisi |
-| AB-PRK-12 | Perubahan hanya untuk sesi Terjadwal; perubahan berjenis pindah wajib menyertakan usulan waktu dan ruang pengganti yang memenuhi AB-PRK-01 | PKG-18 C2 |
-| **Kesiapan** | | |
-| AB-PRK-13 | Satu pemeriksaan kesiapan per sesi yang sudah dipublikasikan; pemeriksaan yang dicatat pada atau setelah jam mulai tetap tersimpan tetapi tidak memenuhi S1 | PKG-16 S1 |
-| AB-PRK-14 | Butir perangkat lunak dan bahan dibentuk dari versi modul berlaku; perangkat lunak berbayar wajib bertanda lisensi sah; data alat bersama hanya menjadi peringatan dan isian awal | PKG-16 S2–S3, PKG-17 B1 |
-| AB-PRK-15 | Keputusan siap hanya bila tidak ada butir bermasalah | PKG-16 S4 |
-| AB-PRK-16 | Penggantian bahan wajib mencatat bahan pengganti dan alasan, dan baru sah setelah disetujui dosen kelas | PKG-17 B3 |
-| **Pelaksanaan sesi** | | |
-| AB-PRK-17 | Jurnal hanya untuk sesi Terjadwal yang sudah dipublikasikan dan sudah berlangsung; satu jurnal per sesi, dan jurnal yang dikembalikan diperbaiki, bukan dibuat baru | PKG-18 C1 |
-| AB-PRK-18 | Jam selesai aktual harus setelah jam mulai aktual | PKG-18 C3 |
-| AB-PRK-19 | Jurnal hanya dapat dikirim bila ada presensi dosen dan laboran, jumlah praktikan hadir, versi modul yang dipakai, dan minimal satu entri *log book*; presensi asisten wajib bila sesi berasisten | PKG-18 C4–C5 |
+| AB-PRK-09 | Versi modul diterbitkan dosen koordinator mata kuliah, atau dosen kelas bila koordinator belum tercatat; penerbit dan tanggal terbit menjadi catatan persetujuan modul | Arahan KaLab (P4, P5) |
+| AB-PRK-10 | Pengajuan diputuskan KaLab sebagai pemegang wewenang; penolakan wajib beralasan | PKG-15 C2, PKG-18 C2, arahan KaLab (P3, P12) |
+| AB-PRK-11 | Pengajuan hanya dapat ditarik pengajunya selama Diajukan | Tabel status × transisi |
+| AB-PRK-12 | Perubahan hanya untuk sesi Terjadwal yang belum memiliki jurnal; perubahan berjenis pindah wajib menyertakan usulan waktu dan ruang pengganti yang memenuhi AB-PRK-01 | PKG-18 C2 |
+| AB-PRK-13 | Satu pemeriksaan kesiapan per sesi luring yang sudah dipublikasikan; sesi daring tidak diperiksa karena tidak memakai ruang; pemeriksaan yang dicatat pada atau setelah jam mulai tetap tersimpan tetapi tidak memenuhi S1; bila penundaan ditolak, pemeriksaan yang sama diperbarui | PKG-16 S1 |
+| AB-PRK-14 | Butir perangkat lunak dibentuk dari versi modul, sedangkan butir bahan hanya dari bahan yang tercantum untuk pertemuan sesi itu; perangkat lunak berbayar wajib bertanda lisensi sah; data alat bersama hanya menjadi peringatan dan isian awal | PKG-16 S2–S3, PKG-17 B1 |
+| AB-PRK-15 | Keputusan siap atau siap setelah perbaikan hanya dapat ditetapkan bila tidak ada butir bermasalah dan tidak ada penggantian bahan yang menunggu persetujuan | PKG-16 S4 |
+| AB-PRK-16 | Penggantian bahan wajib mencatat bahan pengganti dan alasannya, dan baru sah setelah disetujui dosen kelas | PKG-17 B3 |
+| AB-PRK-17 | Satu jurnal per sesi Terjadwal yang sudah dipublikasikan dan berlangsung; jurnal yang dikembalikan diperbaiki, bukan dibuat baru | PKG-18 C1 |
+| AB-PRK-18 | Jam selesai aktual harus setelah jam mulai | PKG-18 C3 |
+| AB-PRK-19 | Jurnal hanya dapat dikirim bila memuat presensi dosen (serta laboran bila sesi luring dan asisten bila sesi berasisten), jumlah praktikan hadir, topik, versi modul yang dipakai, dan minimal satu entri *log book* | PKG-18 C4–C5 |
 | AB-PRK-20 | Petugas hadir yang tidak ada di penugasan, atau ditugaskan tetapi tidak hadir, hanya ditandai | Pelengkap |
 | AB-PRK-21 | Jurnal yang dikirim melewati batas hari setelah sesi ditandai terlambat | Pelengkap |
-| AB-PRK-22 | Sesi memenuhi PKG-18 bila durasi aktual tidak kurang dari ambang; sesi daring hanya sah bila pengaturan mengizinkan; sesi yang diganti memenuhi bila penggantinya terlaksana sebelum periode berakhir | PKG-18 C2–C3 |
-| AB-PRK-35 | Jurnal Terkirim diverifikasi atau dikembalikan oleh dosen kelas sesi itu; pengembalian wajib beralasan, jurnal kembali ke Draf dan riwayatnya tercatat; jurnal yang dikirim dosen kelas sendiri langsung Diverifikasi; sesi menjadi Terlaksana hanya saat jurnal Diverifikasi | PKG-18 C1, arahan KaLab |
-| **Penilaian** | | |
-| AB-PRK-23 | Satu penilaian kelas per kelas, dengan tautan LeADS wajib | PKG-19 |
-| AB-PRK-24, 25 | Dihapus bersama impor nilai, karena nilai individu tidak disalin ke sistem laboratorium; nomornya tidak dipakai ulang | — |
-| AB-PRK-36 | Rekap kelengkapan penilaian per kelas berisi berkas rekap dan jumlah praktikan yang dinilai lengkap (dinilai individual dengan rubrik, ada umpan balik, dan diremediasi bila perlu), dengan jumlah lengkap tidak melebihi jumlah mahasiswa kelas; rekap tidak memuat NIM, nama, atau nilai individu | PKG-19 P1–P4, KNF-PRK-03 |
-| **Kepuasan** | | |
-| AB-PRK-26 | Survei hanya dapat ditetapkan bila keenam aspek memiliki butir, ada butir terbuka, populasi dan target respons terisi, tanggal buka setelah tanggal penetapan, tanggal tutup setelah tanggal buka, dan penetap berwenang | PKG-20 K1–K2 |
-| AB-PRK-27 | Penetapan survei hanya dapat dibatalkan sebelum tanggal buka | Tabel status × transisi |
-| AB-PRK-28 | Respons anonim dan hanya diterima selama survei dibuka | PKG-20 K3 |
-| AB-PRK-29 | Evaluasi hanya dicatat setelah tanggal tutup, satu per survei; setiap tindak lanjut wajib memiliki aspek, tindakan, penanggung jawab, dan tenggat | PKG-20 K3–K4 |
+| AB-PRK-22 | Sesi memenuhi PKG-18 bila lolos C1–C5 pada Tabel 2.12 dengan durasi aktual tidak kurang dari ambang; sesi daring hanya sah bila pengaturan mengizinkan; sesi yang diganti dinilai dari sesi penggantinya, yang harus terlaksana sebelum periode berakhir | PKG-18 C2–C3 |
+| AB-PRK-23 | Satu penilaian kelas per kelas dengan tautan LeADS wajib | PKG-19 |
+| AB-PRK-26 | Survei hanya dapat ditetapkan bila keenam aspek memiliki butir, ada butir terbuka, populasi dan target respons terisi, tanggal buka setelah tanggal penetapan, tanggal tutup setelah tanggal buka, dan penetapnya berwenang | PKG-20 K1–K2 |
+| AB-PRK-27 | Penetapan survei hanya dapat dibatalkan sebelum dibuka | Tabel status × transisi |
+| AB-PRK-28 | Respons anonim, tanpa nama, email, maupun akun, dan hanya diterima selama survei dibuka; pengisian dari akun yang sedang masuk ditolak | PKG-20 K3 |
+| AB-PRK-29 | Evaluasi hanya dicatat setelah tanggal tutup dan ada respons, satu per survei, serta memuat kesimpulan keenam aspek dan minimal satu tindak lanjut; setiap tindak lanjut wajib memiliki aspek, prioritas, tindakan, penanggung jawab, dan tenggat | PKG-20 K3–K4 |
 | AB-PRK-30 | Efektivitas tindak lanjut hanya dinilai bila survei periode berikutnya sudah dievaluasi | PKG-20 K4 |
-| **Umum dan status monev** | | |
-| AB-PRK-31 | Rekaman bukti tidak dapat dihapus, hanya dikoreksi dengan jejak; master hanya dapat dihapus bila belum dirujuk sesi | KNF-PRK-07 |
-| AB-PRK-32 | Persentase PKG-15–18 per periode sama dengan jumlah sesi yang memenuhi dibagi jumlah sesi pembagi; PKG-17 dinyatakan tidak berlaku bila tidak ada sesi berbahan | PKG-15–18 |
-| AB-PRK-33 | Persentase PKG-19 sama dengan jumlah kelas yang memiliki tautan penilaian dan rubrik dibagi seluruh kelas periode; bila ada rekap kelengkapan, sistem juga menampilkan persentase indikatif praktikan lengkap; skor ditetapkan penilai | PKG-19 |
-| AB-PRK-34 | Kriteria tertinggi PKG-20 adalah kriteria K1–K4 tertinggi yang datanya lengkap secara berurutan; skor akhir ditetapkan penilai | PKG-20 |
+| AB-PRK-31 | Rekaman bukti tidak dapat dihapus, hanya dikoreksi dengan jejak, dan jurnal hanya dikoreksi selama Draf; master hanya dapat dihapus bila belum dirujuk sesi | KNF-PRK-07 |
+| AB-PRK-32 | Persentase PKG-15 sampai PKG-18 per periode adalah jumlah sesi yang memenuhi dibagi jumlah sesi pembagi sampai tanggal acuan laporan. Pembaginya adalah sesi rencana tanpa sesi pengganti (PKG-15 dan PKG-18), sesi luring yang Terlaksana (PKG-16), dan sesi luring Terlaksana yang modulnya mencantumkan bahan untuk pertemuan itu (PKG-17, tidak berlaku bila tidak ada); jumlah sesi daring yang tidak dihitung disebutkan pada laporan | PKG-15–18 |
+| AB-PRK-33 | Persentase PKG-19 adalah jumlah kelas yang memiliki tautan penilaian dan rubrik dibagi seluruh kelas periode; bila ada rekap kelengkapan, sistem juga menampilkan persentase indikatif praktikan lengkap; skor ditetapkan penilai | PKG-19 |
+| AB-PRK-34 | Kriteria tertinggi PKG-20 adalah kriteria K1–K4 tertinggi yang datanya lengkap secara berurutan pada satu survei; laporan suatu periode menampilkan survei periode itu dan periode sebelumnya, karena K4 baru dapat lengkap pada periode berikutnya; skor akhir ditetapkan penilai | PKG-20 |
+| AB-PRK-35 | Jurnal Terkirim diverifikasi atau dikembalikan oleh dosen kelas sesi itu; pengembalian wajib beralasan, jurnal kembali ke Draf, dan riwayatnya tercatat; jurnal yang dikirim dosen kelas sendiri langsung Diverifikasi; sesi menjadi Terlaksana hanya saat jurnal Diverifikasi | PKG-18 C1, arahan KaLab (P11) |
+| AB-PRK-36 | Rekap kelengkapan penilaian per kelas berisi berkas rekap dan jumlah praktikan yang dinilai lengkap, tidak melebihi jumlah mahasiswa kelas, dan tidak memuat NIM, nama, atau nilai individu | PKG-19 P1–P4, KNF-PRK-03 |
 
-Setiap kriteria instrumen memiliki sedikitnya satu aturan bisnis yang dapat diuji, sehingga katalog ini menjadi dasar skenario pengujian pada subbab 2.4.
+Pemeriksaan setiap kriteria untuk AB-PRK-32 sampai AB-PRK-34 ditunjukkan pada Tabel 2.12. Satu unit dinyatakan memenuhi bila seluruh kriteria indikatornya lolos, dan kriteria yang gagal ditampilkan beserta rekamannya. Keabsahan isi, seperti kesesuaian topik dengan tujuan sesi dan mutu analisis survei, tetap diperiksa penilai.
 
-### 2.3.5 *Conceptual Model*
+Tabel 2.12 Pemeriksaan Kriteria Instrumen
 
-*Conceptual model* menggambarkan informasi yang harus disimpan sistem, berupa konsep, atribut, dan asosiasi, tanpa *method* dan tanpa unsur teknologi (Wazlawick, 2024). Atribut hanya bertipe sederhana, dan hubungan antarkonsep selalu digambarkan sebagai asosiasi bernama peran dengan multiplisitas di kedua ujungnya. Atribut turunan diberi garis miring (`/`), misalnya `/is_terpublikasi`, agar nilainya tidak disimpan dua kali. Data yang baru muncul ketika status berubah, seperti keputusan pengajuan, pengiriman jurnal, atau pemeriksaan jurnal, dimodelkan sebagai konsep kejadian tersendiri, bukan atribut opsional. Model dibagi menjadi empat halaman (Gambar 2.12–2.15), dan konsep utamanya diringkas pada Tabel 2.17.
+| PKG | Unit | Pemeriksaan Kriteria |
+| :---- | :---- | :---- |
+| PKG-15 | Sesi rencana | C1 penetapan jadwal Disahkan dan dipublikasikan sebelum sesi; C2 tidak ada sesi atau pemakaian lain yang beririsan di ruang itu (sesi daring dan Batal tidak memakai ruang); C3 jumlah mahasiswa tidak melebihi kapasitas ruang; C4 versi modul berlaku terbit sebelum sesi |
+| PKG-16 | Sesi luring terlaksana | S1 diperiksa sebelum jam mulai; S2 semua butir selain bahan, termasuk keamanan listrik, baik atau diperbaiki sebelum sesi dan stasiun kerja berfungsi mencukupi; S3 perangkat lunak modul terpasang dan yang berbayar bertanda lisensi sah; S4 keputusan siap tercatat |
+| PKG-17 | Sesi luring terlaksana berbahan | B1 setiap bahan untuk pertemuan itu diperiksa sebelum sesi; B2 jumlah, kondisi, label, dan masa berlaku sesuai; B3 penggantian disetujui dosen kelas |
+| PKG-18 | Sesi rencana | C1 jurnal Diverifikasi; C2 sesi sesuai jadwal atau perubahannya disetujui, yang diperiksa dosen kelas saat verifikasi; C3 durasi tidak kurang dari ambang; C4 versi modul yang dipakai berlaku dan topik terisi; C5 presensi petugas, jumlah hadir, dan *log book* lengkap |
+| PKG-19 | Kelas | Tautan penilaian LeADS dan rubrik tersedia; rekap kelengkapan memberi persentase indikatif praktikan |
+| PKG-20 | Survei periode | K1 ditetapkan sebelum tanggal buka; K2 enam aspek, butir terbuka, dan target respons terisi; K3 ada respons, tingkat respons, dan kesimpulan keenam aspek; K4 setiap tindak lanjut dinilai setelah survei berikutnya dievaluasi |
 
-> [Gambar 2.12 *Conceptual Model* Jadwal, Sesi, dan Pengajuan] `conceptual-model-praktikum.drawio`, halaman "CM TO-BE (1-4) - Jadwal, Sesi, dan Pengajuan"
->
-> Sumber: Rancangan penulis (2026), berkas `conceptual-model-praktikum.drawio`
+### **2.3.4.	Design Class Diagram**
 
-Pada Gambar 2.12, Mata Kuliah dan Kelas adalah master bersama, sedangkan Sesi adalah satu-satunya transaksi bersama dengan tiga status tersimpan dan beberapa atribut turunan. Penetapan Jadwal adalah turunan konsep Dokumen Disahkan milik modul Tata Kelola, sehingga status dan riwayat pengesahannya tidak digambar ulang. Pemakaian Lab dan Perubahan Sesi adalah turunan konsep abstrak Pengajuan karena mengikuti diagram mesin status yang sama; Keputusan Pengajuan dan Penarikan adalah konsep kejadian, dan Usulan Pengganti dipisah karena hanya ada untuk perubahan berjenis pindah. Kelebihan kapasitas pemakaian laboratorium dihitung sebagai atribut turunan dari jumlah peserta.
+*Design class diagram* (DCD) memuat kelas yang akan dibangun beserta tipe atributnya, *method*, dan arah asosiasi, yang disusun dengan menambahkan *method* dari operasi sistem pada konsep hasil analisis dan memberi tanggung jawab kepada kelas yang memegang datanya (Wazlawick, 2024). Setiap kelas adalah model Odoo, setiap atribut adalah *field*, setiap asosiasi adalah *field* relasi (Many2one, One2many, dan Many2many), dan setiap aksi pada *use case* menjadi *method* atau fungsi bawaan ORM (*object-relational mapping*) Odoo. Perilaku yang sama pada beberapa kelas ditulis sekali melalui pewarisan (*inheritance*). Bentuknya dua, yaitu *mixin* (AbstractModel tanpa tabel yang dipakai kelas lain lewat \_inherit) dan penambahan langsung pada model Odoo atau model inti yang sudah ada. Rancangan juga memuat kelas *view*, yaitu tampilan Odoo yang menyajikan data model kepada pengguna. Hanya enam tampilan inti yang digambar, yaitu kalender sesi, *pivot* pelaksanaan, *kanban* pemakaian laboratorium, serta *form* pemeriksaan kesiapan, jurnal sesi, dan evaluasi survei; tampilan daftar dan *form* sederhana lainnya mengikuti pola bawaan Odoo. Gantt *view* tidak dipakai karena tidak tersedia pada Odoo 17 Community.
 
-> [Gambar 2.13 *Conceptual Model* Versi Modul dan Kesiapan Sesi] `conceptual-model-praktikum.drawio`, halaman "CM TO-BE (2-4) - Versi Modul dan Kesiapan Sesi"
->
-> Sumber: Rancangan penulis (2026), berkas `conceptual-model-praktikum.drawio`
+Pada diagram, *stereotype* «AbstractModel» menandai *mixin*, «Odoo» menandai model bawaan, «Core» menandai model bersama, dan «SDM» menandai model modul SDM, sedangkan model milik modul ini tidak diberi *stereotype*. Label \[M\] menandai master dan \[T\] menandai transaksi. Tanda \+ menandai *method* publik dan \# *method* internal; {hook} diisi model turunan, dan «override» mengganti *method* bawaan. Kelas *view* diberi *stereotype* jenis *view* Odoo, yaitu «form», «kanban», «calendar», atau «pivot»; atributnya berisi *field* yang ditampilkan, operasinya adalah tombol layar yang menjalankan *method* model, sedangkan garis putus-putus «view» mengarah ke model sumber datanya. Panah terbuka menandai relasi antarmodel beserta multiplisitasnya, segitiga kosong menandai pewarisan, belah ketupat hitam menandai data anak yang ikut terhapus bersama induknya, dan garis putus-putus tanpa «view» menandai pembacaan data model lain. *View* mengenal modelnya, tetapi model tidak mengenal *view*.
 
-Pada Gambar 2.13, Versi Modul memiliki bagian Kebutuhan Software dan Kebutuhan Bahan, dan Kebutuhan Bahan merujuk master Bahan bersama. Pemeriksaan Kesiapan, paling banyak satu per sesi, terdiri atas Butir Pemeriksaan abstrak dengan empat turunan (utilitas, stasiun kerja, *software*, dan bahan) karena setiap kategori memiliki atribut sendiri. Substitusi Bahan dan Persetujuan Substitusi adalah konsep kejadian, sedangkan Alat hanya dibaca untuk peringatan alat yang tidak tersedia.
+#### **2.3.4.1.	Mixin dan Pengajuan**
 
-> [Gambar 2.14 *Conceptual Model* Pelaksanaan Sesi dan Penilaian] `conceptual-model-praktikum.drawio`, halaman "CM TO-BE (3-4) - Pelaksanaan Sesi dan Penilaian"
->
-> Sumber: Rancangan penulis (2026), berkas `conceptual-model-praktikum.drawio`
+*Mixin* pengajuan beserta pemakaian laboratorium dan perubahan sesi yang mewarisinya ditunjukkan pada Gambar 2.14.
 
-Pada Gambar 2.14, Jurnal Sesi terdiri atas Presensi Petugas dan Entri *Log Book* yang berurutan. Pengiriman Jurnal dimodelkan sebagai konsep kejadian berurutan karena jurnal yang dikembalikan dapat dikirim lebih dari sekali, dan setiap pengiriman memiliki paling banyak satu Pemeriksaan Jurnal yang mencatat waktu, hasil, alasan, dan pemeriksanya, sehingga pengembalian berulang tetap tertelusur; status jurnal diturunkan dari kejadian terakhir. Petugas yang ditugaskan dibaca dari modul SDM sebagai asosiasi turunan. Penilaian Kelas menyimpan tautan LeADS dan, sebagai pelengkap, berkas rekap serta jumlah praktikan yang dinilai lengkap, tanpa data per praktikan. Pengaturan Praktikum adalah konsep tunggal (*singleton*).
+[gambar]
 
-> [Gambar 2.15 *Conceptual Model* Survei Kepuasan Pengguna] `conceptual-model-praktikum.drawio`, halaman "CM TO-BE (4-4) - Survei Kepuasan Pengguna"
->
-> Sumber: Rancangan penulis (2026), berkas `conceptual-model-praktikum.drawio`
+Gambar 2.14 *Design Class Diagram* *Mixin* dan Pengajuan
 
-Pada Gambar 2.15, Respons survei tidak berasosiasi dengan personel, sehingga anonimitas responden dijamin oleh struktur model, bukan oleh pemeriksaan. Evaluasi Survei terdiri atas Kesimpulan Aspek dan Rencana Tindak Lanjut, sedangkan Penetapan Survei dan Penilaian Efektivitas adalah konsep kejadian.
+Berdasarkan Gambar 2.14, pemakaian laboratorium dan perubahan sesi mewarisi labfik.praktikum.pengajuan.mixin sesuai *state machine diagram* pada Gambar 2.9. Urutan keputusan ditulis sekali sebagai *Template Method* action\_putuskan(), yaitu *method* yang menetapkan urutan langkah baku dan menyerahkan langkah yang berbeda kepada *method* *hook* model turunan (Gamma et al., 1994). Urutannya adalah memeriksa status Diajukan, memeriksa wewenang pemutus melalui jabatannya, mewajibkan alasan bila ditolak, menjalankan *hook* \_sebelum\_disetujui(), mencatat keputusan, menjalankan *hook* \_efek\_disetujui(), lalu mengirim notifikasi. Pada pemakaian laboratorium, *hook* pertama memeriksa bentrok dengan sesi luring dan pemakaian lain; pada perubahan sesi, *hook* pertama memastikan sesi asal masih Terjadwal dan waktu pengganti tidak bentrok, sedangkan *hook* kedua membangkitkan sesi pengganti, mengubah moda, atau membatalkan sesi asal. Karena model turunan tidak menulis ulang action\_putuskan(), pemeriksaan wewenang tidak dapat terlewat. Kelas *view* *kanban* menampilkan pengajuan per status tanpa kartu yang dapat diseret, sehingga status hanya berubah melalui *method* tersebut.
 
-Tabel 2.17 Konsep Utama *Conceptual Model*
+*Mixin* yang dipakai modul ini beserta model turunannya dirangkum pada Tabel 2.13. Tiga *mixin* pertama disediakan labfik\_core, sedangkan *mixin* pengajuan milik modul ini.
 
-| Konsep | Jenis | Atribut konseptual utama | Relasi dan kardinalitas |
-|---|---|---|---|
-| Mata Kuliah | Master (Core) | kode «unique», nama, prodi, semester | memiliki Kelas 0..*; memiliki Versi Modul 0..* |
-| Kelas | Master (Core) | nama, jumlah_mahasiswa | Mata Kuliah 1; dosen 1..*; Sesi 0..*; Penilaian Kelas 0..1 |
-| Sesi | Transaksi (Core) | pertemuan_ke, jenis_pertemuan, moda, tanggal, jam, status; /is_terpublikasi, /is_ditunda, /is_terlewat | Kelas 1; Ruang 0..1; sesi_asal 0..1; Pemeriksaan Kesiapan 0..1; Jurnal Sesi 0..1 |
-| Penetapan Jadwal | Transaksi (turunan Dokumen Disahkan) | /tanggal_publikasi, /jumlah_sesi | Periode 1 (satu per periode) |
-| Pengajuan (abstrak) | Transaksi | tanggal_ajukan, /status | pengaju 1; Keputusan Pengajuan 0..1; Penarikan 0..1 |
-| Pemakaian Lab, Perubahan Sesi | Turunan Pengajuan | keperluan, jam, jumlah_peserta, kebutuhan_fasilitas, /melebihi_kapasitas / jenis, alasan | Ruang 1 / Sesi 1; Usulan Pengganti 0..1 |
-| Versi Modul | Transaksi | nomor_versi, berkas, tautan_leads, rubrik, catatan_revisi, tanggal_terbit, status | Mata Kuliah 1; Periode 1; Kebutuhan Software 0..*; Kebutuhan Bahan 0..* |
-| Pemeriksaan Kesiapan | Transaksi (rekaman bukti) | waktu_periksa, keputusan, /tepat_waktu | Sesi 1; Butir Pemeriksaan 1..* |
-| Jurnal Sesi | Transaksi (rekaman bukti) | jam_aktual, topik, jumlah_hadir, kendala, /status | Sesi 1; Versi Modul 1; Presensi Petugas 1..*; Entri *Log Book* 1..*; Pengiriman Jurnal 0..* (berurutan) |
-| Pengiriman Jurnal, Pemeriksaan Jurnal | Kejadian | waktu / waktu, hasil, alasan | Jurnal Sesi 1, pengirim 1 / Pengiriman Jurnal 1, pemeriksa 1 |
-| Penilaian Kelas | Transaksi (rekaman bukti) | tautan_leads, berkas_rekap, jumlah_lengkap, /ada_rubrik, /berbukti, /persen_lengkap | Kelas 1 |
-| Survei | Transaksi | judul, jenis_responden, populasi, target_response_rate, masa_buka; /response_rate, /kriteria_tertinggi | Butir Survei 1..*; Respons 0..*; Evaluasi Survei 0..1 |
-| Evaluasi Survei | Transaksi (rekaman bukti) | — | Kesimpulan Aspek 1..*; Rencana Tindak Lanjut 1..* |
-| Pengaturan Praktikum | «singleton» | ambang_durasi, batas_hari_jurnal, sesi_daring_sah | — |
+Tabel 2.13 *Mixin* dan Model Turunannya
 
-Status indikator monev tidak dijadikan konsep karena merupakan hasil hitung dari atribut turunan pada Sesi, Penilaian Kelas, dan Survei. Kelengkapan model diperiksa dengan memastikan setiap data yang dikirim atau dibaca melalui operasi sistem memiliki tempat pada model ini.
+| *Mixin* | Diwarisi oleh | Isi Bersama | Diisi Model Turunan |
+| :---- | :---- | :---- | :---- |
+| labfik.approval.mixin | Penetapan Jadwal | Status Draf sampai Dicabut, pengesah, berkas bertanda tangan, dan riwayat; action\_ajukan() dan action\_sahkan() | *Hook* pemeriksaan bahwa setiap kelas periode itu memiliki sesi, jumlah mahasiswa, dan dosen kelas (AB-PRK-05) |
+| labfik.evidence.mixin | Pemeriksaan Kesiapan, Jurnal Sesi, Penilaian Kelas, dan Evaluasi Survei | Tanggal, pelapor, bukti, dan keterangan; tidak dapat dihapus; action\_koreksi() | *Hook* \_boleh\_dikoreksi(); jurnal hanya dikoreksi selama Draf |
+| labfik.criteria.mixin | Survei Kepuasan (survey.survey) | kriteria\_tertinggi {compute} dan get\_kriteria(tanggal\_acuan) | \_cek\_k1() sampai \_cek\_k4() {abstract} |
+| labfik.praktikum. pengajuan.mixin | Pemakaian Laboratorium dan Perubahan Sesi | Status, pengaju, pemutus, dan alasan; tidak dapat dihapus; action\_putuskan() dan action\_tarik() | *Hook* \_sebelum\_disetujui() dan \_efek\_disetujui() |
 
-### 2.3.6 *Design Class Diagram*
+Selain pewarisan *mixin*, labfik.sesi, survey.survey, survey.question, dan res.config.settings diperluas dengan \_inherit untuk menambah *field* hitung, aspek survei, dan pengaturan. Versi modul hanya memakai mail.thread bawaan Odoo untuk mencatat perubahan; versi modul yang sudah terbit dan survei yang sudah ditetapkan tidak dapat dihapus. Mata kuliah, kelas, impor jadwal, dan layanan status monev tidak memakai *mixin*.
 
-*Design class diagram* disusun dari model konseptual dengan menambahkan *method*, memberi arah asosiasi, merinci tipe atribut, dan mengubah struktur bila diperlukan platform (Wazlawick, 2024, hlm. 277), dengan tanggung jawab diberikan kepada kelas yang memegang datanya (Wazlawick, 2024, hlm. 276). Setiap kelas diwujudkan sebagai model Odoo, asosiasi sebagai *field* relasi (Many2one, One2many, Many2many), dan aturan bisnis sebagai validasi (*constraint*), *field* hitung (*compute*), atau *method*.
+#### **2.3.4.2.	Jadwal dan Sesi**
 
-Pewarisan (*inheritance*) dipakai dengan dua cara. Pertama, perilaku yang sama ditulis sekali sebagai *mixin*, yaitu model abstrak (*AbstractModel*) tanpa tabel sendiri yang diwarisi model lain melalui `_inherit`. Kedua, model bawaan Odoo atau model bersama diperluas dengan `_inherit` tanpa membuat model baru. Modul ini memakai tiga *mixin* bersama, yaitu `labfik.approval.mixin` untuk dokumen yang disahkan, `labfik.evidence.mixin` untuk rekaman bukti yang tidak boleh dihapus, dan `labfik.criteria.mixin` untuk indikator berkriteria K1–K4, ditambah `labfik.praktikum.pengajuan.mixin` milik modul ini.
+Model jadwal dan sesi ditunjukkan pada Gambar 2.15.
 
-Jenis kelas dibedakan dengan stereotipe: «AbstractModel» bernama miring untuk *mixin*, «Odoo» untuk model bawaan, «Core» untuk model bersama, dan «SDM» untuk model modul SDM; model baru modul ini tanpa stereotipe. Kepala kelas memuat nama teknis, nama yang mudah dibaca beserta label [M] master atau [T] transaksi, dan `{inherit: …}` bila mewarisi *mixin*; *field* warisan tidak ditulis ulang. Tanda `+` menandai *method* publik, `#` *method* internal, «override» *method* bawaan yang diganti, dan {hook} *method* yang diisi model turunan. Daftar model ditunjukkan pada Tabel 2.18.
+[gambar]
 
-Tabel 2.18 Daftar Model
+Gambar 2.15 *Design Class Diagram* Jadwal dan Sesi
 
-| Model | Mewarisi | Label | Halaman |
-|---|---|---|---|
-| `labfik.mata.kuliah`, `labfik.kelas` | — (model bersama, diisi modul ini) | [M] | DCD-1 |
-| `labfik.sesi` | Model bersama; diperluas dengan `_inherit` di modul ini | [T] | DCD-1 |
-| `labfik.praktikum.jadwal` | `labfik.approval.mixin` | [T] | DCD-1 |
-| `labfik.praktikum.impor.jadwal` (+ `.baris`) | *TransientModel* | *wizard* | DCD-1 |
-| `labfik.praktikum.pengajuan.mixin` | *AbstractModel*, `mail.thread` | — | DCD-2 |
-| `labfik.praktikum.pemakaian` | `labfik.praktikum.pengajuan.mixin` | [T] | DCD-2 |
-| `labfik.praktikum.perubahan` | `labfik.praktikum.pengajuan.mixin` | [T] | DCD-2 |
-| `labfik.praktikum.modul` (+ `.software`, `.bahan`) | `mail.thread` | [T] | DCD-3 |
-| `labfik.praktikum.kesiapan` (+ `.butir`) | `labfik.evidence.mixin` | [T] | DCD-3 |
-| `labfik.praktikum.jurnal` (+ `.petugas`, `.logbook`, `.riwayat`) | `labfik.evidence.mixin` | [T] | DCD-4 |
-| `labfik.praktikum.penilaian` | `labfik.evidence.mixin` | [T] | DCD-4 |
-| `res.config.settings` | Diperluas dengan `_inherit` | — | DCD-4 |
-| `survey.survey`, `survey.question` | Diperluas dengan `_inherit`; `survey.survey` juga mewarisi `labfik.criteria.mixin` | [T] | DCD-5 |
-| `labfik.praktikum.evaluasi.survei` (+ `.kesimpulan`, `.rtl`) | `labfik.evidence.mixin` | [T] | DCD-5 |
-| `labfik.praktikum.monev` | *AbstractModel* (layanan hitung tanpa tabel) | [R] | DCD-5 |
+Berdasarkan Gambar 2.15, Sesi di *addon* inti hanya menyimpan data yang dibutuhkan semua modul: kelas, pertemuan ke-, jenis pertemuan, moda, tanggal, jam, ruang, status, dan sesi asal. Modul ini memperluasnya dengan \_inherit untuk menambahkan *field* hitung, seperti is\_terpublikasi, is\_ditunda, is\_terlewat, dan melebihi\_kapasitas, serta *method* cari\_bentrok() yang dipakai bersama oleh impor jadwal, pemakaian laboratorium, dan perubahan sesi. Dengan cara ini *addon* inti tidak bergantung pada modul mana pun. Penetapan Jadwal mewarisi labfik.approval.mixin, sehingga pengajuan, pengunggahan berkas bertanda tangan, pengesahan, pencabutan, dan riwayatnya tidak ditulis ulang; modul ini cukup mengisi *hook* pemeriksaan bahwa setiap kelas periode itu memiliki sesi, jumlah mahasiswa, dan dosen kelas. Kelas *view* kalender dan *pivot* pada gambar ini melayani laporan jadwal (UC-PRK-10) dan laporan pelaksanaan (UC-PRK-16), sedangkan get\_jadwal\_terpadu() menggabungkan sesi luring dan pemakaian yang disetujui untuk laporan jadwal terpadu.
 
-> [Gambar 2.16 *Design Class Diagram* Jadwal dan Sesi] `class-praktikum.drawio`, halaman "DCD TO-BE (1-5) - Jadwal dan Sesi"
->
-> Sumber: Rancangan penulis (2026), berkas `class-praktikum.drawio`
+#### **2.3.4.3.	Versi Modul dan Kesiapan**
 
-Pada Gambar 2.16, Sesi di addon inti hanya menyimpan data yang dibutuhkan semua modul: kelas, pertemuan ke-, jenis pertemuan, moda, tanggal, jam, ruang, status, dan sesi asal. Modul ini memperluasnya dengan `_inherit` untuk menambahkan *field* hitung, seperti `is_terpublikasi`, `is_ditunda`, `is_terlewat`, dan `melebihi_kapasitas`, serta *method* `cari_bentrok()` yang dipakai bersama oleh impor jadwal, pemakaian laboratorium, dan perubahan sesi, sehingga addon inti tidak bergantung pada modul mana pun. Penetapan Jadwal mewarisi `labfik.approval.mixin`, sehingga pengajuan, pengunggahan berkas bertanda tangan, pengesahan, pencabutan, dan riwayatnya tidak ditulis ulang; modul ini cukup mengisi *hook* pemeriksaan bahwa setiap kelas periode itu memiliki sesi. Impor Jadwal adalah *TransientModel* untuk pratinjau sebelum sesi dibangkitkan.
+Model versi modul dan pemeriksaan kesiapan ditunjukkan pada Gambar 2.16.
 
-> [Gambar 2.17 *Design Class Diagram* Pengajuan] `class-praktikum.drawio`, halaman "DCD TO-BE (2-5) - Pengajuan"
->
-> Sumber: Rancangan penulis (2026), berkas `class-praktikum.drawio`
+[gambar]
 
-Pada Gambar 2.17, pemakaian laboratorium dan perubahan sesi mewarisi `labfik.praktikum.pengajuan.mixin` sesuai satu diagram mesin status pada Gambar 2.7. *Mixin* ini memuat status, pengaju, pemutus, tanggal keputusan, alasan penolakan, dan tanda penolakan karena bentrok. Urutan keputusan ditulis sekali sebagai *Template Method* `action_putuskan()`, yaitu *method* yang menetapkan urutan langkah baku dan menyerahkan langkah yang berbeda kepada *method* *hook* model turunan (Gamma et al., 1994): memeriksa status Diajukan, memeriksa wewenang pemutus melalui jabatannya, mewajibkan alasan bila ditolak, menjalankan `_sebelum_disetujui()`, mencatat keputusan, menjalankan `_efek_disetujui()`, dan mengirim notifikasi. Karena model turunan tidak menulis ulang `action_putuskan()`, pemeriksaan wewenang tidak dapat terlewat. Isi *hook* ditunjukkan pada Tabel 2.19.
+Gambar 2.16 *Design Class Diagram* Versi Modul dan Kesiapan
 
-Tabel 2.19 Isi *Hook* Pengajuan
+Berdasarkan Gambar 2.16, *method* get\_berlaku() mengembalikan versi modul yang berlaku untuk satu mata kuliah pada tanggal tertentu dan dipakai oleh pemeriksaan kesiapan, jurnal, dan penilaian. Penerbit versi diperiksa melalui \_cek\_koordinator(), dan versi kedua dan seterusnya wajib memiliki catatan revisi. Pemeriksaan Kesiapan mewarisi labfik.evidence.mixin, sehingga tanggal, pelapor, bukti, dan larangan penghapusan diperoleh dari *mixin*. Kebutuhan bahan menyimpan nomor pertemuan, sehingga butir bahan dan pembagi PKG-17 hanya mencakup sesi yang benar-benar memakai bahan; keputusan boleh kosong selama penggantian bahan menunggu persetujuan. Butir pemeriksaan dirancang sebagai satu model dengan atribut kategori, bukan beberapa model terpisah per kategori, karena seluruh butir diisi pada satu formulir; isian per kategori dijaga validasi \_cek\_isian\_kategori().
 
-| Model | Jenis pengajuan | `_sebelum_disetujui()` | `_efek_disetujui()` |
-|---|---|---|---|
-| `labfik.praktikum.pemakaian` | Pemakaian laboratorium | Tidak ada bentrok dengan sesi luring dan pemakaian lain yang disetujui | — (masuk jadwal terpadu melalui statusnya) |
-| `labfik.praktikum.perubahan` | Perubahan sesi | Sesi asal masih Terjadwal; untuk pindah, waktu pengganti tidak bentrok | Pindah: membangkitkan sesi pengganti dan membatalkan sesi asal. Daring: mengubah moda. Batal: membatalkan sesi asal |
+#### **2.3.4.4.	Jurnal, Penilaian, dan Pengaturan**
 
-> [Gambar 2.18 *Design Class Diagram* Versi Modul dan Kesiapan] `class-praktikum.drawio`, halaman "DCD TO-BE (3-5) - Versi Modul dan Kesiapan"
->
-> Sumber: Rancangan penulis (2026), berkas `class-praktikum.drawio`
+Model jurnal sesi, penilaian kelas, dan pengaturan ditunjukkan pada Gambar 2.17.
 
-Pada Gambar 2.18, *method* `get_berlaku()` mengembalikan versi modul yang berlaku untuk satu mata kuliah pada tanggal tertentu dan dipakai oleh pemeriksaan kesiapan, jurnal, dan penilaian. Penerbit versi diperiksa melalui `_cek_koordinator()`, dan versi kedua dan seterusnya wajib memiliki catatan revisi. Pemeriksaan Kesiapan mewarisi `labfik.evidence.mixin`, sehingga tanggal, pelapor, bukti, dan larangan penghapusan diperoleh dari *mixin*. Butir pemeriksaan dirancang sebagai satu model dengan atribut kategori, bukan empat model terpisah, karena seluruh butir diisi pada satu formulir; isian per kategori dijaga validasi `_cek_isian_kategori()`. Master Alat hanya dibaca untuk menampilkan alat yang tidak tersedia dan jumlah komputer tersedia sebagai isian awal.
+[gambar]
 
-> [Gambar 2.19 *Design Class Diagram* Jurnal, Penilaian, dan Pengaturan] `class-praktikum.drawio`, halaman "DCD TO-BE (4-5) - Jurnal, Penilaian, Pengaturan"
->
-> Sumber: Rancangan penulis (2026), berkas `class-praktikum.drawio`
+Gambar 2.17 *Design Class Diagram* Jurnal, Penilaian, dan Pengaturan
 
-Pada Gambar 2.19, Jurnal Sesi mewarisi `labfik.evidence.mixin` dan memiliki tabel anak presensi petugas, yang dicocokkan dengan penugasan modul SDM untuk menandai petugas yang tidak sesuai, serta entri *log book*. Jurnal berstatus draf, terkirim, atau diverifikasi. `action_kirim()` memeriksa sesi dan kelengkapan isian, mencatat waktu kirim dan riwayat, dan langsung memverifikasi bila pengirimnya dosen kelas sesi itu. `action_verifikasi()` hanya dapat dijalankan dosen kelas dan memanggil `_tandai_terlaksana()` pada Sesi, sehingga menjadi satu-satunya jalan bagi sesi untuk berstatus Terlaksana, sedangkan `action_kembalikan(alasan)` mewajibkan alasan dan mengembalikan jurnal ke draf. Setiap pengiriman, verifikasi, dan pengembalian dicatat pada model log `labfik.praktikum.jurnal.riwayat`. Polanya serupa dengan riwayat pengesahan pada `labfik.approval.mixin`, tetapi *mixin* itu tidak dipakai karena pemeriksa jurnal ditentukan per sesi, yaitu dosen kelasnya, bukan oleh jabatan. Persentase kelengkapan pada Penilaian Kelas dihitung dari jumlah praktikan lengkap dibagi jumlah mahasiswa kelas, dan pengaturan modul memperluas `res.config.settings`, cara baku Odoo untuk menyimpan satu set nilai pengaturan.
+Berdasarkan Gambar 2.17, Jurnal Sesi mewarisi labfik.evidence.mixin dan memiliki tabel anak presensi petugas, entri *log book*, dan riwayat. Jurnal berstatus draf, terkirim, atau diverifikasi. *Method* action\_kirim() memeriksa sesi dan kelengkapan isian, mencatat waktu kirim, dan langsung memverifikasi bila pengirimnya dosen kelas sesi itu. *Method* action\_verifikasi() hanya dapat dijalankan dosen kelas dan menjadi satu-satunya jalan bagi sesi untuk berstatus Terlaksana, sedangkan action\_kembalikan(alasan) mewajibkan alasan dan mengembalikan jurnal ke draf. Setiap pengiriman, verifikasi, dan pengembalian dicatat pada model log riwayat jurnal, sehingga pengembalian berulang tetap tertelusur. Presensi petugas dicocokkan dengan penugasan modul SDM untuk menandai petugas yang tidak sesuai. Penilaian Kelas menyimpan satu tautan LeADS per kelas, sedangkan rubriknya dibaca dari versi modul yang berlaku. Pengaturan modul memperluas res.config.settings, cara baku Odoo untuk menyimpan satu set nilai konfigurasi.
 
-> [Gambar 2.20 *Design Class Diagram* Survei dan Status Monev] `class-praktikum.drawio`, halaman "DCD TO-BE (5-5) - Survei dan Status Monev"
->
-> Sumber: Rancangan penulis (2026), berkas `class-praktikum.drawio`
+#### **2.3.4.5.	Survei dan Status Monev**
 
-Pada Gambar 2.20, survei memperluas `survey.survey` dan sekaligus mewarisi `labfik.criteria.mixin`. Dari addon `survey` diperoleh formulir publik, respons anonim, dan penyimpanan jawaban tanpa perluasan; dari *mixin* diperoleh atribut hitung `kriteria_tertinggi` dan *method* `get_kriteria()`, sedangkan survei cukup mengisi empat *method* abstrak `_cek_k1()` sampai `_cek_k4()` sesuai kriteria PKG-20. Ini contoh polimorfisme: *mixin* yang sama dapat dipakai modul lain untuk indikator K1–K4 dengan isi pemeriksaan berbeda. Butir survei memperluas `survey.question` dengan atribut aspek, dan Evaluasi Survei mewarisi `labfik.evidence.mixin` dengan tabel anak kesimpulan per aspek dan rencana tindak lanjut. Status Monev adalah model abstrak tanpa tabel yang menghitung persentase PKG-15 sampai PKG-19 dan membaca kriteria tertinggi PKG-20 dari rekaman, lalu menerbitkan laporan bukti.
+Model survei, evaluasi survei, dan status monev ditunjukkan pada Gambar 2.18.
 
-Setiap aturan bisnis pada Tabel 2.16 diwujudkan dalam mekanisme Odoo: keunikan, seperti satu jurnal dan satu pemeriksaan per sesi, dengan `_sql_constraints`; aturan antar-*field*, seperti jam selesai setelah jam mulai, dengan `@api.constrains`; keadaan turunan, seperti sudah dipublikasikan dan persentase indikator, dengan *field* `compute`; dan urutan yang tidak boleh terlewat dengan *Template Method* dan *hook*. Pemetaan lengkapnya dimuat di lampiran.
+[gambar]
 
-## 2.4 Rencana Pengujian Proyek
+Gambar 2.18 *Design Class Diagram* Survei dan Status Monev
 
-Pengujian dilakukan dengan tiga cara menggunakan data fiktif: pengujian *black box* yang memeriksa setiap fungsi berdasarkan masukan dan keluarannya tanpa melihat kode program (Wazlawick, 2024, hlm. 310), pengujian kecocokan status monev yang membandingkan angka indikator sistem dengan hitungan manual, dan *user acceptance testing* oleh calon pengguna untuk menilai apakah sistem dapat diterima (Wazlawick, 2024, hlm. 307–309).
+Berdasarkan Gambar 2.18, survei memperluas survey.survey dan sekaligus mewarisi labfik.criteria.mixin. Dari *addon* survey diperoleh formulir publik dan penyimpanan jawaban; pembuatan respons dibatasi agar pengisian dari akun yang sedang masuk ditolak, karena Odoo mencatat identitas akun itu; dari *mixin* diperoleh *field* hitung kriteria\_tertinggi dan *method* get\_kriteria(), sedangkan survei cukup mengisi empat *method* abstrak \_cek\_k1() sampai \_cek\_k4() sesuai kriteria PKG-20. Ini contoh polimorfisme: *mixin* yang sama dipakai modul lain untuk indikator K1–K4 dengan isi pemeriksaan berbeda. Evaluasi Survei mewarisi labfik.evidence.mixin dengan tabel anak kesimpulan keenam aspek dan rencana tindak lanjut. Status Monev adalah model abstrak tanpa tabel yang menghitung persentase PKG-15 sampai PKG-19 hingga tanggal acuan dan membaca kriteria tertinggi PKG-20 per survei dari rekaman, lalu menerbitkan laporan bukti.
 
-### 2.4.1 Pengujian *Black Box*
+#### **2.3.4.6.	Keterlacakan ke Use Case dan Aturan Bisnis**
 
-Skenario *black box* diturunkan dari alur utama, varian, dan eksepsi *use case*, dan setiap skenario dikaitkan dengan aturan bisnis yang diujinya. Untuk setiap aturan, sedikitnya satu masukan yang diterima dan satu yang ditolak diuji, sesuai teknik pembagian kelas ekuivalen (Wazlawick, 2024, hlm. 310). Skenario juga mencakup perubahan status (misalnya BB-07, BB-23, BB-30, dan BB-42) dan hak akses (BB-10, BB-14, BB-22, BB-28, BB-36, dan BB-45) yang diturunkan dari grup pengguna dan aturan akses rekaman: dosen dan asisten hanya mengakses data kelasnya, sedangkan keputusan pengajuan dan status monev hanya untuk KaLab. Tabel 2.20 adalah rencana; pengujian belum dilaksanakan.
+*Use case* yang mengubah status menjadi *method* publik pada model: Impor Jadwal Kelas menjadi action\_pratinjau() dan action\_impor(), Terbitkan Versi Modul menjadi action\_terbitkan(), Putuskan Pemakaian Lab dan Putuskan Perubahan Sesi menjadi action\_putuskan(), Tarik Pengajuan menjadi action\_tarik(), Setujui Substitusi Bahan menjadi action\_setujui\_substitusi(), Kirim Jurnal Sesi menjadi action\_kirim(), Verifikasi Jurnal Sesi menjadi action\_verifikasi() dan action\_kembalikan(alasan), Tetapkan Survei Kepuasan menjadi action\_tetapkan(), Batalkan Penetapan Survei menjadi action\_batalkan\_penetapan(), serta Nilai Efektivitas Tindak Lanjut menjadi action\_nilai\_efektivitas(nilai). *Use case* yang hanya mencatat data, seperti Ajukan Pemakaian Lab, Ajukan Perubahan Sesi, Catat Penilaian Kelas, dan Catat Evaluasi Survei, dilayani fungsi create() bawaan beserta validasinya, sedangkan penyajian data dilayani read(), search\_read(), dan *method* get\_\*, misalnya get\_status() pada layanan status monev. Tombol pada kelas *view* memanggil *method* tersebut, sehingga satu rangkaian dapat ditelusuri dari *use case* ke tombol, *method*, dan aturan bisnis.
 
-Tabel 2.20 Skenario Pengujian *Black Box*
+Setiap aturan bisnis pada Tabel 2.11 diwujudkan dengan mekanisme Odoo: keunikan, seperti satu jurnal dan satu pemeriksaan per sesi, dengan \_sql\_constraints; aturan antar-*field*, seperti jam selesai setelah jam mulai, dengan @api.constrains; keadaan turunan, seperti sudah dipublikasikan dan persentase indikator, dengan *field* *compute*; urutan yang tidak boleh terlewat dengan *Template Method* dan *hook*; serta pembatasan data per kelas dengan *record rule* pada grup pengguna.
 
-| ID | Fitur/Use Case | Skenario Pengujian | Kondisi Awal | Input/Tindakan | Hasil yang Diharapkan |
-|---|---|---|---|---|---|
-| BB-01 | Impor jadwal (UC-PRK-03) | Impor jadwal valid (AB-PRK-02) | Periode, ruang, dan dosen terdaftar; belum ada penetapan jadwal | Laboran mengimpor berkas jadwal dua kelas dengan ruang yang cukup | 32 sesi Terjadwal dibangkitkan; pertemuan 8 berjenis UTS dan pertemuan 16 berjenis UAS |
-| BB-02 | Impor jadwal (UC-PRK-03) | Kapasitas ruang terlampaui (AB-PRK-03) | Ruang berkapasitas 30 | Laboran mengimpor kelas berisi 40 mahasiswa di ruang tersebut | Impor berhasil dengan peringatan kapasitas; sesi kelas itu ditandai tidak memenuhi C3 |
-| BB-03 | Impor jadwal (UC-PRK-03) | Bentrok ruang saat impor (AB-PRK-01) | Belum ada sesi pada periode itu | Laboran mengimpor dua kelas luring di ruang, hari, dan jam yang beririsan | Kelas yang bentrok tidak dibangkitkan; pasangan bentrok ditampilkan |
-| BB-04 | Impor jadwal (UC-PRK-03) | Periode terkunci (AB-PRK-04) | Penetapan jadwal periode berstatus Diajukan | Laboran mengimpor jadwal untuk periode tersebut | Kelas pada periode itu ditampilkan terkunci dan dilewati |
-| BB-05 | Impor jadwal (UC-PRK-03) | Input tidak valid | Periode terdaftar | Laboran mengimpor baris dengan jam selesai sebelum jam mulai, atau ruang yang tidak dikenal | Baris dan kolom bermasalah ditampilkan; tidak ada sesi yang dibangkitkan |
-| BB-06 | Penetapan jadwal (UC-PRK-04) | Kelas tanpa sesi (AB-PRK-05) | Ada kelas periode itu yang belum memiliki sesi | Laboran mengajukan penetapan jadwal | Pengajuan ditolak; kelas tanpa sesi ditampilkan |
-| BB-07 | Penetapan jadwal (UC-PRK-04) | Perubahan state publikasi (AB-PRK-06) | Penetapan jadwal berstatus Diajukan dengan berkas bertanda tangan | KaLab mengesahkan penetapan, lalu mencabutnya | Setelah disahkan, seluruh sesi periode terbaca sudah dipublikasikan dengan tanggal publikasi sama dengan tanggal sah; setelah dicabut, terbaca belum dipublikasikan |
-| BB-08 | Versi modul (UC-PRK-05) | Versi baru menggantikan versi lama (AB-PRK-07) | Versi 1 berlaku | Dosen menerbitkan versi 2 untuk mata kuliah dan periode yang sama | Versi 2 berlaku; versi 1 berstatus Diganti |
-| BB-09 | Versi modul (UC-PRK-05) | Input tidak lengkap atau ganda (AB-PRK-08) | Versi 1 berlaku | Dosen menerbitkan versi tanpa berkas dan tanpa tautan, dengan nomor versi yang sudah dipakai, atau tanpa catatan revisi | Penerbitan ditolak |
-| BB-10 | Versi modul (UC-PRK-05) | Hak akses dosen (AB-PRK-09) | Dosen bukan koordinator mata kuliah X yang sudah memiliki koordinator | Dosen menerbitkan modul untuk mata kuliah X | Penerbitan ditolak |
-| BB-11 | Pemakaian lab (UC-PRK-07) | Bentrok dengan sesi luring (AB-PRK-01) | Ada sesi luring Terjadwal di ruang R | Laboran mencatat pemakaian ruang R pada waktu yang beririsan | Pengajuan ditolak; sesi yang bentrok ditampilkan |
-| BB-12 | Pemakaian lab (UC-PRK-07) | Sesi daring tidak memakai ruang (AB-PRK-01) | Sesi di ruang R sudah diubah menjadi daring | Laboran mencatat pemakaian ruang R pada waktu sesi tersebut | Pengajuan diterima |
-| BB-13 | Keputusan pemakaian (UC-PRK-08) | Penolakan tanpa alasan (AB-PRK-10) | Ada pengajuan Diajukan | KaLab menolak tanpa mengisi alasan | Penolakan ditolak sistem; alasan diminta |
-| BB-14 | Keputusan pemakaian (UC-PRK-08) | Hak akses pemutus (AB-PRK-10) | Ada pengajuan Diajukan | Pengguna tanpa jabatan KaLab, misalnya laboran, memutuskan pengajuan | Keputusan ditolak |
-| BB-15 | Tarik pengajuan (UC-PRK-09) | Perubahan state tidak sah (AB-PRK-11) | Pengajuan berstatus Disetujui | Pengaju menarik pengajuan | Penarikan ditolak |
-| BB-16 | Kesiapan sesi (UC-PRK-11) | Butir dibentuk dari modul (AB-PRK-14) | Versi modul berlaku mencantumkan dua perangkat lunak dan satu bahan | Laboran membuka pemeriksaan untuk sesi tersebut | Butir kategori tetap, dua butir perangkat lunak, dan satu butir bahan dibuat otomatis |
-| BB-17 | Kesiapan sesi (UC-PRK-11) | Pemeriksaan tepat waktu (AB-PRK-13) | Sesi sudah dipublikasikan; jam mulai belum lewat | Laboran mengisi semua butir baik dan menetapkan siap | Pemeriksaan tercatat; sesi memenuhi S1 |
-| BB-18 | Kesiapan sesi (UC-PRK-11) | Keputusan tidak sah (AB-PRK-15) | Ada butir bermasalah | Laboran menetapkan keputusan siap | Keputusan ditolak; butir bermasalah ditampilkan |
-| BB-19 | Kesiapan sesi (UC-PRK-11) | Substitusi belum disetujui (AB-PRK-16) | Butir bahan diganti dan belum disetujui dosen | Laboran menetapkan keputusan siap | Keputusan ditolak; butir yang menunggu persetujuan ditampilkan |
-| BB-20 | Kesiapan sesi (UC-PRK-11) | Pemeriksaan terlambat (AB-PRK-13) | Jam mulai sesi sudah lewat | Laboran mencatat pemeriksaan | Pemeriksaan tersimpan dengan tanda terlambat; sesi tidak memenuhi S1 |
-| BB-21 | Kesiapan sesi (UC-PRK-11) | Pemeriksaan ganda (AB-PRK-13) | Sesi sudah memiliki pemeriksaan | Laboran membuat pemeriksaan kedua untuk sesi yang sama | Pemeriksaan yang sudah ada ditampilkan untuk dikoreksi |
-| BB-22 | Substitusi bahan (UC-PRK-12) | Hak akses penyetuju (AB-PRK-16) | Ada butir bahan bersubstitusi di kelas A | Dosen yang tidak mengampu kelas A menyetujui substitusi | Persetujuan ditolak |
-| BB-23 | Jurnal sesi (UC-PRK-13) | Pengiriman berhasil (AB-PRK-17, 35) | Sesi sudah dipublikasikan dan sudah berlangsung | Asisten mengirim jurnal lengkap | Jurnal Terkirim dan menunggu verifikasi dosen kelas; status sesi tetap Terjadwal |
-| BB-24 | Jurnal sesi (UC-PRK-13) | Simpan draf (varian V1) | Sesi sudah berlangsung | Asisten menyimpan isian sebagai draf | Jurnal berstatus draf; sesi tetap Terjadwal |
-| BB-25 | Jurnal sesi (UC-PRK-13) | Jam tidak valid (AB-PRK-18) | Sesi sudah berlangsung | Asisten mengisi jam selesai sebelum jam mulai | Pengiriman ditolak; jam bermasalah ditampilkan |
-| BB-26 | Jurnal sesi (UC-PRK-13) | Isian wajib kurang (AB-PRK-19) | Sesi sudah berlangsung | Asisten mengirim jurnal tanpa presensi laboran atau tanpa entri *log book* | Pengiriman ditolak; bagian yang kurang ditampilkan |
-| BB-27 | Jurnal sesi (UC-PRK-13) | Sesi tidak memenuhi syarat (AB-PRK-17) | Sesi Batal, belum dipublikasikan, atau sudah memiliki jurnal terkirim | Petugas mengirim jurnal untuk sesi tersebut | Pengiriman ditolak dengan alasannya |
-| BB-28 | Jurnal sesi (UC-PRK-13) | Hak akses kelas (KNF-PRK-02) | Asisten hanya bertugas di kelas A | Asisten membuka atau mengisi jurnal sesi kelas B | Sesi kelas B tidak tampil dan pengisian ditolak |
-| BB-29 | Perubahan sesi (UC-PRK-14) | Pengajuan perubahan (AB-PRK-12) | Sesi Terjadwal | Dosen mengajukan perpindahan dengan usulan waktu dan ruang pengganti | Perubahan Diajukan; sesi terbaca ditunda; KaLab diberi tahu |
-| BB-30 | Keputusan perubahan (UC-PRK-15) | Perpindahan disetujui (AB-PRK-12) | Ada perubahan berjenis pindah yang Diajukan; waktu pengganti tidak bentrok | KaLab menyetujui | Sesi asal Batal; sesi pengganti Terjadwal merujuk sesi asal |
-| BB-31 | Keputusan perubahan (UC-PRK-15) | Pengganti bentrok (AB-PRK-01) | Waktu pengganti beririsan dengan sesi luring lain | KaLab menyetujui | Keputusan ditolak; sesi atau pemakaian yang bentrok ditampilkan |
-| BB-32 | Keputusan perubahan (UC-PRK-15) | Perubahan menjadi daring (AB-PRK-12) | Ada perubahan berjenis daring yang Diajukan | KaLab menyetujui | Sesi tetap Terjadwal dengan moda daring |
-| BB-33 | Keputusan perubahan (UC-PRK-15) | Sesi sudah Terlaksana (AB-PRK-12) | Sesi asal sudah Terlaksana | KaLab memutuskan perubahan untuk sesi itu | Keputusan ditolak; status sesi ditampilkan |
-| BB-34 | Keputusan perubahan (UC-PRK-15) | Penolakan dengan alasan (AB-PRK-10) | Ada perubahan yang Diajukan | KaLab menolak dengan alasan | Perubahan Ditolak; sesi tidak lagi terbaca ditunda |
-| BB-35 | Penilaian kelas (UC-PRK-17) | Input tidak lengkap atau ganda (AB-PRK-23) | Kelas terdaftar | Dosen mencatat penilaian tanpa tautan LeADS, atau mencatat penilaian kedua untuk kelas yang sama | Pencatatan ditolak |
-| BB-36 | Verifikasi jurnal (UC-PRK-29) | Pemeriksa dan alasan (AB-PRK-35) | Ada jurnal Terkirim untuk sesi kelas A | Dosen kelas B memverifikasi jurnal tersebut; dosen kelas A mengembalikannya tanpa alasan; dosen kelas A memverifikasinya | Verifikasi oleh dosen kelas B ditolak; pengembalian tanpa alasan ditolak; verifikasi oleh dosen kelas A berhasil, sesi berubah menjadi Terlaksana, dan riwayat tercatat |
-| BB-37 | Penetapan survei (UC-PRK-20) | Survei tidak lengkap (AB-PRK-26) | Survei Draf tanpa butir aspek keselamatan atau tanpa target respons | KaLab menetapkan survei | Penetapan ditolak; kekurangan ditampilkan |
-| BB-38 | Batalkan penetapan (UC-PRK-21) | Perubahan state tidak sah (AB-PRK-27) | Survei Ditetapkan dan sudah dibuka | KaLab membatalkan penetapan | Pembatalan ditolak |
-| BB-39 | Isi survei (UC-PRK-22) | Di luar masa buka (AB-PRK-28) | Survei Ditetapkan | Responden mengisi sebelum tanggal buka atau setelah tanggal tutup | Respons ditolak |
-| BB-40 | Isi survei (UC-PRK-22) | Anonimitas respons (AB-PRK-28) | Survei sedang dibuka | Responden mengisi survei melalui tautan tanpa masuk akun | Respons tersimpan tanpa identitas responden |
-| BB-41 | Evaluasi survei (UC-PRK-23) | Evaluasi terlalu dini atau tidak lengkap (AB-PRK-29) | Survei Ditetapkan, tanggal tutup belum lewat | KaLab mencatat evaluasi, atau mencatat tindak lanjut tanpa penanggung jawab | Pencatatan ditolak |
-| BB-42 | Evaluasi survei (UC-PRK-23) | Perubahan state ke Dievaluasi (AB-PRK-29, 34) | Survei Ditetapkan, tanggal tutup sudah lewat | KaLab mencatat evaluasi lengkap | Survei Dievaluasi; kriteria tertinggi PKG-20 terbaca K3 |
-| BB-43 | Efektivitas tindak lanjut (UC-PRK-24) | Survei berikutnya belum dievaluasi (AB-PRK-30) | Survei periode berikutnya belum Dievaluasi | KaLab menilai efektivitas | Penilaian ditolak |
-| BB-44 | Rekaman bukti (umum) | Larangan hapus (AB-PRK-31) | Ada jurnal Diverifikasi | Pengguna menghapus jurnal, lalu mengoreksinya | Penghapusan ditolak; koreksi tersimpan beserta riwayatnya |
-| BB-45 | Status monev (UC-PRK-26) | Hak akses laporan (KNF-PRK-02) | Pengguna masuk sebagai asisten | Asisten membuka menu status monev | Menu tidak tersedia; akses ditolak |
-| BB-46 | Verifikasi jurnal (UC-PRK-29) | Jurnal dikembalikan lalu dikirim ulang (AB-PRK-17, 35) | Jurnal Terkirim | Dosen kelas mengembalikan jurnal dengan alasan; asisten memperbaiki lalu mengirim ulang | Jurnal kembali ke Draf dengan alasan tercatat; setelah dikirim ulang, jurnal Terkirim tanpa membuat jurnal baru; riwayat memuat dua pengiriman dan satu pengembalian |
-| BB-47 | Jurnal sesi (UC-PRK-13) | Pengirim dosen kelas (varian V2, AB-PRK-35) | Kelas tanpa asisten; sesi sudah berlangsung | Dosen kelas mengirim jurnal lengkap | Jurnal langsung Diverifikasi; sesi Terlaksana |
-| BB-48 | Penilaian kelas (UC-PRK-17) | Rekap kelengkapan tidak valid (AB-PRK-36) | Kelas berisi 30 mahasiswa | Dosen melampirkan rekap dengan jumlah praktikan lengkap 35 | Rekap ditolak; batas jumlah ditampilkan |
+### **2.3.5.	Desain Antarmuka**
 
-### 2.4.2 Pengujian Kecocokan Status Monev
+Desain antarmuka diturunkan dari *use case* dan *design class diagram*: setiap tampilan melayani *use case* tertentu, terikat pada satu model utama, dan tombolnya memanggil *method* pada subbab 2.3.4. Tampilan dibuat sebagai *wireframe* langsung pada Odoo 17 Community dengan *addon* tiruan yang diisi data fiktif, sehingga gambar pada subbab ini adalah rancangan antarmuka, bukan hasil implementasi modul. Seluruh teks antarmuka berbahasa Indonesia, sedangkan menu, pencarian, tombol aksi, dan baris status memakai komponen yang sudah disediakan Odoo. Sembilan tampilan disajikan, yaitu daftar kelas, enam kelas *view* inti, laporan jadwal terpadu, dan laporan status monev. Data fiktif pada tampilan disusun mengikuti aturan bisnis subbab 2.3.3, dengan laporan per tanggal acuan 24 September 2027\.
 
-Pengujian ini memastikan angka indikator yang ditampilkan sistem sama dengan hitungan manual pada data uji yang sama. Data uji fiktif disusun untuk satu periode dengan dua kelas, yaitu kelas A berasisten dan kelas B tanpa asisten, masing-masing 16 sesi, seperti pada Tabel 2.21. Angkanya adalah rancangan awal dan akan disesuaikan saat data uji dibuat.
+#### **2.3.5.1.	Daftar Kelas**
 
-Tabel 2.21 Rancangan Pengujian Kecocokan Status Monev
+[gambar]
 
-| Indikator | Data uji | Hasil yang diharapkan |
-|---|---|---|
-| PKG-15 | 32 sesi pada jadwal yang disahkan dan modul berlaku; kelas B berisi 40 mahasiswa di ruang berkapasitas 30 | 16 dari 32 sesi memenuhi (50%); 16 sesi kelas B tercantum gagal C3 |
-| PKG-16 | 31 sesi terlaksana; 28 diperiksa sebelum jam mulai dengan semua butir baik, 2 diperiksa terlambat, 1 tanpa pemeriksaan | 28 dari 31 sesi memenuhi (90,3%); 3 sesi tercantum beserta kriteria yang gagal |
-| PKG-17 | Tidak ada modul yang mencantumkan bahan | Dinyatakan tidak berlaku (N/A) |
-| PKG-18 | 32 sesi; 30 jurnal diverifikasi dan memenuhi, 1 jurnal diverifikasi dengan durasi di bawah ambang, 1 sesi dengan jurnal Terkirim yang belum diverifikasi | 30 dari 32 sesi memenuhi (93,75%); 2 sesi tercantum gagal C3 dan C1 |
-| PKG-19 | Kelas A memiliki tautan LeADS, rubrik, dan rekap 18 dari 20 praktikan lengkap; kelas B memiliki tautan tanpa rubrik dan tanpa rekap | 1 dari 2 kelas berbukti (50%); persentase indikatif praktikan lengkap 90% dari kelas berrekap |
-| PKG-20 | Survei ditetapkan lengkap, memiliki respons, evaluasi tercatat, tindak lanjut belum dinilai | Kriteria tertinggi K3 |
+Gambar 2.19 Tampilan Daftar Kelas
 
-Pengujian dinyatakan berhasil bila seluruh angka dan daftar sesi yang tidak memenuhi sama dengan hasil yang diharapkan.
+Gambar 2.19 menunjukkan *list view* Kelas yang dipakai laboran untuk mengelola kelas praktikum per periode (UC-PRK-02). Setiap baris menampilkan mata kuliah, nama kelas, periode, jumlah mahasiswa, dosen koordinator, dan dosen kelas, sehingga pemeriksaan kapasitas ruang dan penerbitan modul memakai data yang sama. Pola list yang sama dipakai model lain yang hanya dikelola datanya, seperti mata kuliah.
 
-### 2.4.3 *User Acceptance Testing*
+#### **2.3.5.2.	Kanban Pemakaian Laboratorium**
 
-*User acceptance testing* dilakukan setelah kedua pengujian di atas selesai dan melibatkan perwakilan setiap aktor, yaitu KaLab, laboran, dosen, dan asisten **[KONFIRMASI: ketersediaan responden]**. Setiap peserta mengerjakan tugas sesuai perannya dengan data fiktif: laboran mengimpor jadwal dan memeriksa kesiapan sesi, asisten atau dosen mengirim jurnal sesi dan mengajukan perubahan, dosen memverifikasi jurnal dan menerbitkan versi modul, dan KaLab memutuskan pengajuan, menetapkan survei, serta membaca status monev. Peserta lalu mengisi kuesioner *System Usability Scale* (SUS) berisi sepuluh pernyataan skala 1–5 yang menghasilkan skor 0–100 (Brooke, 1996) **[KONFIRMASI: instrumen UAT seragam untuk satu kelompok]**, dan catatan kesulitan pada setiap tugas dikumpulkan sebagai bahan perbaikan.
+[gambar]
 
-# DAFTAR PUSTAKA
+Gambar 2.20 Tampilan *Kanban* Pemakaian Laboratorium
 
-- Aditia, S., Miharja, M. N. D., & Aguswin, A. (2023). Implementasi sistem kehadiran praktikum berbasis QR-code dengan WhatsApp gateway menggunakan metode Rapid Application Development (RAD). *Jurnal Ilmiah Rekayasa dan Manajemen Sistem Informasi, 9*(2), 82–88. https://doi.org/10.24014/rmsi.v9i2.23693
-- Aji, H. S. (2024). Sistem informasi penjadwalan praktikum berbasis Android pada Laboratorium Geografi Fakultas Ilmu Sosial Universitas Negeri Semarang. *Indonesian Journal of Laboratory, 7*(2), 59–65. https://doi.org/10.22146/ijl.v5i2.76651 **[VALIDASI: volume 7 tetapi DOI v5i2]**
-- Anandar, R. (2026). *Pengembangan modul perencanaan asisten praktikum berbasis Odoo OpenEduCat (Studi kasus: Laboratorium Fakultas Ilmu Komputer UPN "Veteran" Jakarta)*. http://repository.upnvj.ac.id/id/eprint/51635
-- Badan Standardisasi Nasional. (2018). *SNI ISO/IEC 17025:2017 Persyaratan umum kompetensi laboratorium pengujian dan laboratorium kalibrasi*. BSN.
-- Brooke, J. (1996). SUS: A "quick and dirty" usability scale. Dalam P. W. Jordan, B. Thomas, B. A. Weerdmeester, & I. L. McClelland (Ed.), *Usability evaluation in industry* (hlm. 189–194). Taylor & Francis. **[VALIDASI]**
-- Cahyaningrum, D., Sulistyawati, & Sari, H. T. M. (2024). Kepuasan pengguna laboratorium pendidikan. *Jurnal Pengelolaan Laboratorium Pendidikan, 6*(1), 17–23. https://ejournal2.undip.ac.id/index.php/jplp/article/view/17350
-- Damanik, B., Alhaq, M. I., Ginting, R. U., & Situmorang, H. (2026). Sistem informasi pemakaian laboratorium komputer. *Jurnal Mahajana Informasi, 11*(1), 7–15. https://doi.org/10.51544/jurnalmi.v11i1.6235
-- Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
-- Hidayati, A., Argianto, & Rini, B. P. (2025). Inovasi sistem penjadwalan laboratorium terpadu melalui aplikasi M-Room berbasis Google Spreadsheet di Poltekkes Kemenkes Jakarta I. *Jurnal Pengelolaan Laboratorium Pendidikan, 7*(2), 139–150. https://ejournal2.undip.ac.id/index.php/jplp/article/view/27113
-- International Organization for Standardization. (2011). *ISO/IEC 25010:2011 Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — System and software quality models*. ISO.
-- Iswanto, D., & Mulyono, H. B. (2021). Analisis manajemen laboratorium terpadu mikroskopis di Fakultas Kedokteran Universitas Cenderawasih Jayapura Papua (Studi kasus). *Indonesian Journal of Laboratory, 4*(1), 21–29. https://journal.ugm.ac.id/ijl/article/view/65346
-- Kementerian Pendidikan Tinggi, Sains, dan Teknologi. (2025). *Peraturan Menteri Pendidikan Tinggi, Sains, dan Teknologi Nomor 39 Tahun 2025 tentang Penjaminan Mutu Pendidikan Tinggi*.
-- Nurrohmah, W. M., & Wiratama, J. (2023). Enterprise Resource Planning (ERP) SAP Business One evaluation and improvement recommendation using customized Odoo. *Ultima InfoSys: Jurnal Ilmu Sistem Informasi, 13*(2), 77–84. https://doi.org/10.31937/si.v13i2.2802
-- Ulya, D. I., Khair, A., & Amrozi, Y. (2024). A problem of information system integration at a university in Indonesia. *SAINTEKBU*. https://ejournal.unwaha.ac.id/saintek/article/view/838
-- Universitas Pembangunan Nasional "Veteran" Jakarta. (2026). *Instrumen Monev Laboratorium UPNVJ 2026 v1.1*. Dokumen internal.
-- Warsono, & Mulyono, H. (2022). Sistem informasi manajemen penjadwalan penggunaan laboratorium pada Poltekkes Kemenkes Jambi. *Jurnal Manajemen Sistem Informasi, 7*(1), 40–50. https://ejournal.unama.ac.id/index.php/jurnalmsi/article/view/1077
-- Wazlawick, R. S. (2024). *Object-oriented analysis and design for information systems: Agile modeling with BPMN, OCL, IFML, and Python* (2nd ed.). Morgan Kaufmann/Elsevier.
-- Wijaya, G. F., Oktadini, N. R., Sevtiyuni, P. E., & Buchari, M. A. (2022). Adoption of SNI ISO/IEC 17025:2017 principles for laboratory management information system development. *Ultima InfoSys: Jurnal Ilmu Sistem Informasi, 13*(1), 37–45. https://doi.org/10.31937/si.v13i1.2678
+Gambar 2.20 menunjukkan kelas *view* pemakaian\_view\_kanban yang mengelompokkan pengajuan pemakaian laboratorium per status. Kartu memuat pemohon, ruang, waktu, dan jumlah peserta, serta penanda bila melebihi kapasitas atau ditolak karena bentrok dengan pemakaian lain yang lebih dahulu disetujui (UC-PRK-07 sampai 09).
+
+#### **2.3.5.3.	Form Pemeriksaan Kesiapan**
+
+[gambar]
+
+Gambar 2.21 Tampilan *Form* Pemeriksaan Kesiapan
+
+Gambar 2.21 menunjukkan kelas *view* kesiapan\_view\_form untuk pemeriksaan kesiapan satu sesi dengan butir per kategori, keputusan siap atau tunda, peringatan alat yang tidak tersedia dari data alat bersama, serta butir bahan untuk pertemuan itu. Karena penggantian satu bahan masih menunggu persetujuan dosen kelas, keputusan siap belum dapat ditetapkan (UC-PRK-11 dan 12, AB-PRK-15 dan 16).
+
+#### **2.3.5.4.	Form Jurnal Sesi**
+
+[gambar]
+
+Gambar 2.22 Tampilan *Form* Jurnal Sesi
+
+Gambar 2.22 menunjukkan kelas *view* jurnal\_view\_form untuk jurnal yang sudah terkirim, sehingga isiannya terkunci sampai dikembalikan. Baris status memuat Draf, Terkirim, dan Diverifikasi, sedangkan tombol Verifikasi dan Kembalikan hanya tersedia bagi dosen kelas. Tab Petugas, *Log Book*, Foto, dan Riwayat memuat rincian pelaksanaan (UC-PRK-13 dan 29).
+
+#### **2.3.5.5.	Form Evaluasi Survei**
+
+[gambar]
+
+Gambar 2.23 Tampilan *Form* Evaluasi Survei
+
+Gambar 2.23 menunjukkan kelas *view* evaluasi\_survei\_view\_form untuk evaluasi survei periode dengan kesimpulan keenam aspek dan rencana tindak lanjut yang memuat prioritas, penanggung jawab, tenggat, serta rerata sebelum dan sesudah untuk penilaian efektivitas. Tombol Nilai Efektivitas baru tampil setelah survei periode berikutnya dievaluasi (UC-PRK-23 dan 24, AB-PRK-30).
+
+#### **2.3.5.6.	Kalender Sesi**
+
+[gambar]
+
+Gambar 2.24 Tampilan Kalender Sesi
+
+Gambar 2.24 menunjukkan kelas *view* sesi\_view\_calendar yang menampilkan sesi yang sudah dipublikasikan dalam tampilan kalender bulanan, dengan warna per ruang dan panel penyaring kelas dan ruang. Tampilan ini menggantikan Gantt yang tidak tersedia di Odoo Community, sedangkan pemakaian laboratorium lain ditampilkan bersama sesi pada laporan jadwal terpadu (UC-PRK-10).
+
+#### **2.3.5.7.	Pivot Laporan Pelaksanaan**
+
+[gambar]
+
+Gambar 2.25 Tampilan *Pivot* Laporan Pelaksanaan
+
+Gambar 2.25 menunjukkan kelas *view* sesi\_view\_pivot yang merekap jumlah sesi per kelas menurut status Terjadwal, Terlaksana, dan Batal, sehingga KaLab dapat melihat keterlaksanaan setiap kelas sepanjang periode. Setiap kelas memiliki 16 pertemuan, dan sesi yang dipindah tercatat Batal beserta sesi penggantinya (UC-PRK-16).
+
+#### **2.3.5.8.	Laporan Jadwal Terpadu**
+
+[gambar]
+
+Gambar 2.26 Tampilan Laporan Jadwal Terpadu
+
+Gambar 2.26 menunjukkan laporan jadwal terpadu untuk satu minggu yang menggabungkan sesi praktikum yang sudah dipublikasikan dan pemakaian laboratorium yang disetujui dalam satu daftar, disertai rekaman konflik berupa pemakaian yang ditolak karena bentrok dan sesi yang dipindah beserta penggantinya. Laporan ini menjadi bukti jadwal terpadu dan rekaman konflik PKG-15 (UC-PRK-10).
+
+#### **2.3.5.9.	Laporan Status Monev**
+
+[gambar]
+
+Gambar 2.27 Tampilan Laporan Status Monev
+
+Gambar 2.27 adalah laporan status monev per periode. Setiap indikator ditampilkan dengan jenis skor, status, rincian unit yang belum memenuhi, dan sumber datanya. PKG-16 memakai 12 sesi luring yang Terlaksana sebagai pembagi, sedangkan PKG-18 memakai 18 sesi rencana sampai tanggal acuan; PKG-20 ditampilkan per survei dan skor akhir ditetapkan penilai (UC-PRK-26).
+
+## **2.4.	Rencana Pengujian**
+
+Pengujian direncanakan dalam tiga bentuk dengan data fiktif: pengujian *black box* untuk memeriksa setiap fungsi berdasarkan masukan dan keluarannya tanpa melihat kode program (Wazlawick, 2024), pengujian kecocokan status monev untuk membandingkan angka indikator yang dihitung sistem dengan hitungan manual, dan *user acceptance testing* oleh calon pengguna. Pengujian belum dilaksanakan, sehingga seluruh tabel pada subbab ini merupakan rencana.
+
+### **2.4.1.	Pengujian Black Box**
+
+Skenario *black box* diturunkan dari alur utama, varian, dan eksepsi *use case*, dan setiap skenario dikaitkan dengan aturan bisnis yang diujinya. Untuk setiap aturan, sedikitnya satu masukan yang diterima dan satu yang ditolak diuji, sesuai teknik pembagian kelas ekuivalen atau *equivalence partitioning* (Wazlawick, 2024). Skenario juga mencakup perubahan status dan hak akses setiap grup pengguna. Skenario berhasil dinilai dari data atau status yang berubah sesuai rancangan, sedangkan skenario gagal melanggar satu aturan dan harus ditolak beserta sebabnya tanpa mengubah data. Tabel 2.14 meringkas 52 skenario yang disusun untuk setiap *use case* kunci, kelompok aturan bisnis, perubahan status, dan hak akses, serta menguji setiap aturan minimal satu kali; hanya AB-PRK-22 dan AB-PRK-32 sampai AB-PRK-34 yang diuji pada subbab 2.4.2 karena menyangkut perhitungan. Saat pengujian dilaksanakan, tabel dilengkapi dengan data uji, hasil aktual, dan kesimpulan.
+
+Tabel 2.14 Skenario Pengujian *Black Box*
+
+| *Use Case* (Aktor) | Skenario Berhasil dan Hasil yang Diharapkan | Skenario Gagal (Aturan yang Diuji) |
+| :---- | :---- | :---- |
+| UC-PRK-03 Impor Jadwal Kelas (Laboran) | Mengimpor jadwal dua kelas dengan ruang yang cukup: 32 sesi Terjadwal, pertemuan 8 UTS dan pertemuan 16 UAS (AB-PRK-02). Mengimpor kelas 40 mahasiswa ke ruang berkapasitas 30: berhasil dengan peringatan dan sesi tidak memenuhi C3 (AB-PRK-03) | Ruang dan waktu beririsan: kelas yang bentrok tidak dibangkitkan (AB-PRK-01); penetapan jadwal sudah Diajukan: kelas terkunci (AB-PRK-04); jam atau ruang tidak valid: baris bermasalah ditampilkan |
+| UC-PRK-04 Susun Penetapan Jadwal (Laboran) | Penetapan disahkan: seluruh sesi periode terbaca sudah dipublikasikan; dicabut: kembali belum dipublikasikan (AB-PRK-06) | Masih ada kelas tanpa sesi, jumlah mahasiswa, atau dosen kelas; sudah ada penetapan aktif (AB-PRK-05) |
+| UC-PRK-05 Terbitkan Versi Modul (Dosen koordinator) | Menerbitkan versi 2: versi 2 berlaku dan versi 1 Diganti (AB-PRK-07) | Tanpa berkas dan tautan, nomor versi ganda, atau tanpa catatan revisi (AB-PRK-08); bukan koordinator mata kuliah (AB-PRK-09) |
+| UC-PRK-07 Ajukan Pemakaian Lab (Laboran) | Mencatat pemakaian pada ruang yang sesinya sudah menjadi daring: Diajukan (AB-PRK-01) | Waktu beririsan dengan sesi luring atau pemakaian yang Disetujui: yang bentrok ditampilkan (AB-PRK-01) |
+| UC-PRK-08 Putuskan Pemakaian Lab (KaLab) | Menyetujui: pemakaian masuk jadwal terpadu | Menolak tanpa alasan; pemutus bukan KaLab (AB-PRK-10) |
+| UC-PRK-09 Tarik Pengajuan (Petugas Praktikum) | Menarik pengajuan Diajukan: Ditarik | Menarik pengajuan yang sudah Disetujui (AB-PRK-11) |
+| UC-PRK-11 Periksa Kesiapan Sesi (Laboran) | Butir perangkat lunak dibentuk dari versi modul dan butir bahan hanya muncul pada pertemuan yang mencantumkannya (AB-PRK-14). Semua butir baik sebelum jam mulai: siap dan memenuhi S1; diperiksa sesudah jam mulai: tersimpan tetapi tidak memenuhi S1 (AB-PRK-13) | Menetapkan siap padahal ada butir bermasalah (AB-PRK-15) atau penggantian bahan belum disetujui (AB-PRK-16); pemeriksaan kedua untuk sesi yang sama atau pemeriksaan sesi daring (AB-PRK-13) |
+| UC-PRK-12 Setujui Substitusi Bahan (Dosen kelas) | Menyetujui: butir bahan dapat dinyatakan baik (AB-PRK-16) | Dosen yang tidak mengampu kelas itu (AB-PRK-16) |
+| UC-PRK-13 Kirim Jurnal Sesi (Petugas Praktikum) | Asisten mengirim jurnal lengkap: Terkirim dan sesi tetap Terjadwal (AB-PRK-17). Dosen kelas mengirim: langsung Diverifikasi dan sesi Terlaksana (AB-PRK-35). Jurnal sesi daring tanpa presensi laboran: diterima (AB-PRK-19). Jurnal terlambat atau petugas di luar penugasan: hanya ditandai (AB-PRK-20, 21\) | Jam selesai sebelum jam mulai (AB-PRK-18); sesi luring tanpa presensi laboran, atau tanpa entri *log book* (AB-PRK-19); sesi Batal, belum dipublikasikan, atau sudah berjurnal (AB-PRK-17); sesi kelas lain (KNF-PRK-02) |
+| UC-PRK-29 Verifikasi Jurnal Sesi (Dosen kelas) | Memverifikasi: sesi Terlaksana. Mengembalikan dengan alasan lalu dikirim ulang: tanpa jurnal baru dan riwayatnya tercatat (AB-PRK-17, 35\) | Dosen kelas lain memverifikasi; mengembalikan tanpa alasan (AB-PRK-35) |
+| UC-PRK-14 Ajukan Perubahan Sesi (Petugas Praktikum) | Mengajukan pindah dengan usulan waktu dan ruang: Diajukan dan sesi terbaca ditunda | Pindah tanpa usulan pengganti; sesi sudah berjurnal atau Terlaksana (AB-PRK-12) |
+| UC-PRK-15 Putuskan Perubahan Sesi (KaLab) | Menyetujui pindah: sesi asal Batal dan sesi pengganti Terjadwal; menyetujui daring: sesi tetap Terjadwal (AB-PRK-12). Menolak dengan alasan: sesi tidak lagi ditunda | Waktu pengganti bentrok (AB-PRK-01); menolak tanpa alasan (AB-PRK-10) |
+| UC-PRK-17 Catat Penilaian Kelas (Dosen, Laboran) | Mencatat tautan LeADS beserta rekap 28 dari 30 praktikan: tersimpan | Tanpa tautan atau penilaian kedua (AB-PRK-23); rekap 35 praktikan untuk 30 mahasiswa (AB-PRK-36) |
+| UC-PRK-20 dan 21 Tetapkan dan Batalkan Penetapan Survei (KaLab) | Menetapkan survei lengkap: Ditetapkan; membatalkan sebelum dibuka: Draf | Aspek tanpa butir atau tanpa target respons (AB-PRK-26); membatalkan setelah dibuka (AB-PRK-27) |
+| UC-PRK-22 Isi Survei Kepuasan (Responden) | Mengisi tanpa akun selama dibuka: respons tersimpan tanpa identitas (AB-PRK-28) | Mengisi sebelum dibuka atau sesudah ditutup; mengisi dari akun dosen yang sedang masuk (AB-PRK-28) |
+| UC-PRK-23 Catat Evaluasi Survei (KaLab) | Evaluasi lengkap setelah ditutup: Dievaluasi dan kriteria tertinggi terbaca K3 | Sebelum ditutup atau tanpa respons, kesimpulan belum mencakup enam aspek, atau tindak lanjut tanpa penanggung jawab (AB-PRK-29) |
+| UC-PRK-24 Nilai Efektivitas Tindak Lanjut (KaLab) | Menilai setelah survei berikutnya dievaluasi: Siklus Selesai | Survei periode berikutnya belum dievaluasi (AB-PRK-30) |
+| Rekaman bukti dan hak akses (umum) | Mengoreksi jurnal melalui pengembalian: koreksi tersimpan beserta riwayatnya (AB-PRK-31) | Menghapus jurnal Diverifikasi (AB-PRK-31); asisten membuka menu status monev (KNF-PRK-02) |
+
+### **2.4.2.	Pengujian Kecocokan Status Monev**
+
+Pengujian ini membandingkan hasil sistem dengan hitungan manual penulis, yang menerapkan aturan perhitungan pada Tabel 2.11 dan Tabel 2.12 pada data uji yang sama. Data uji fiktif disusun untuk satu periode dengan dua kelas dari mata kuliah berbeda, yaitu kelas A berasisten dan kelas B tanpa asisten, masing-masing 16 sesi, dengan tanggal acuan akhir periode. Nilai awal pengaturan yang dipakai adalah ambang durasi 80% dari durasi rencana, batas pengiriman jurnal dua hari, dan sesi daring diizinkan. Setiap kondisi pada Tabel 2.15 hanya menyimpang pada hal yang disebutkan dari keadaan lengkap, sehingga penurunan status dapat dipastikan berasal dari cek yang dituju. Angka pada tabel adalah rancangan awal dan disesuaikan saat data uji dibuat. Pengujian lolos bila seluruh angka sistem sama dengan hitungan manual. Yang dibuktikan adalah kebenaran perhitungan; skor monev laboratorium tetap menjadi wewenang penilai.
+
+Tabel 2.15 Skenario Pengujian Kecocokan Status Monev
+
+| No | Indikator | Kondisi Data Uji | Hasil yang Diharapkan |
+| :---- | :---- | :---- | :---- |
+| 1\. | PKG-15 | 32 sesi pada jadwal yang disahkan sebelum sesi, tanpa bentrok, sesuai kapasitas, dan modulnya berlaku | 32 dari 32 sesi (100%) |
+| 2\. | PKG-15 | Seperti nomor 1, tetapi kelas B berisi 40 mahasiswa di ruang berkapasitas 30 | 16 dari 32 sesi (50%); 16 sesi kelas B tercatat gagal C3 |
+| 3\. | PKG-15 | Seperti nomor 1, tetapi penetapan jadwalnya dicabut | 0 dari 32 sesi (0%); seluruh sesi tercatat gagal C1 |
+| 4\. | PKG-16 | 32 sesi terlaksana, satu di antaranya daring; seluruh sesi luring diperiksa sebelum jam mulai dengan semua butir baik | 31 dari 31 sesi luring (100%); 1 sesi daring disebutkan tidak dihitung |
+| 5\. | PKG-16 | Seperti nomor 4, tetapi dua sesi diperiksa terlambat dan satu sesi tanpa pemeriksaan | 28 dari 31 sesi luring (90,3%); 3 sesi tercatat gagal S1, satu di antaranya juga S2–S4 |
+| 6\. | PKG-17 | Tidak ada versi modul yang mencantumkan bahan | Dinyatakan tidak berlaku |
+| 7\. | PKG-17 | Empat sesi luring terlaksana yang modulnya mencantumkan bahan; satu penggantian bahan belum disetujui dosen kelas | 3 dari 4 sesi (75%); 1 sesi tercatat gagal B3 |
+| 8\. | PKG-18 | 32 sesi rencana; seluruh jurnal diverifikasi dan memenuhi C1–C5 | 32 dari 32 sesi (100%) |
+| 9\. | PKG-18 | Seperti nomor 8, tetapi satu jurnal berdurasi di bawah ambang, satu jurnal belum diverifikasi, dan satu sesi daring saat pengaturan tidak mengizinkannya | 29 dari 32 sesi (90,6%); 3 sesi tercatat gagal C3, C1, dan C2 |
+| 10\. | PKG-18 | Seperti nomor 8, tetapi satu sesi dipindah dan penggantinya terlaksana | 32 dari 32 sesi rencana (100%) |
+| 11\. | PKG-19 | Kelas A memiliki tautan LeADS, rubrik, dan rekap 18 dari 20 praktikan lengkap; kelas B memiliki tautan tanpa rubrik dan tanpa rekap | 1 dari 2 kelas berbukti (50%); persentase indikatif praktikan lengkap 90% pada kelas berrekap |
+| 12\. | PKG-20 | Survei ditetapkan lengkap, memiliki respons, dan evaluasinya tercatat, tetapi tindak lanjutnya belum dinilai | Kriteria tertinggi K3 |
+| 13\. | PKG-20 | Seperti nomor 12, ditambah survei periode berikutnya dievaluasi dan efektivitas tindak lanjut survei ini dinilai | Kriteria tertinggi K4 |
+
+### **2.4.3.	User Acceptance Testing**
+
+*User acceptance testing* dilakukan setelah kedua pengujian di atas selesai dan melibatkan perwakilan setiap aktor yang memiliki akun, yaitu KaLab, laboran, dosen, dan asisten, serta beberapa praktikan sebagai responden survei. Setiap peserta mengerjakan tugas sesuai perannya dengan data fiktif: laboran mengimpor jadwal dan memeriksa kesiapan sesi, asisten atau dosen mengirim jurnal sesi dan mengajukan perubahan, dosen memverifikasi jurnal dan menerbitkan versi modul, serta KaLab memutuskan pengajuan, menetapkan survei, dan membaca status monev. Peserta kemudian mengisi kuesioner *System Usability Scale* (SUS) yang berisi sepuluh pernyataan berskala 1–5 dan menghasilkan skor 0–100 (Brooke, 1996). Pengujian diterima bila seluruh tugas dapat diselesaikan tanpa kesalahan yang menghentikan proses, sedangkan rata-rata skor SUS dibandingkan dengan penerapan Odoo sebelumnya di LabFIK, yaitu 81,88 (Anandar, 2026). Kesulitan pada setiap tugas dicatat dan dipakai sebagai bahan perbaikan sebelum modul diserahkan.
+
+# **DAFTAR PUSTAKA**
+
+Aditia, S., Miharja, M. N. D., & Aguswin, A. (2023). Implementasi sistem kehadiran praktikum berbasis QR-code dengan WhatsApp gateway menggunakan metode Rapid Application Development (RAD). *Jurnal Ilmiah Rekayasa dan Manajemen Sistem Informasi, 9*(2), 82–88. https\://doi.org/10.24014/rmsi.v9i2.23693
+
+Aji, H. S., Aji, A., & Restadianto, Z. (2024). Sistem informasi penjadwalan praktikum berbasis Android pada Laboratorium Geografi Fakultas Ilmu Sosial Universitas Negeri Semarang. *Indonesian Journal of Laboratory, 7*(2), 59–65. https\://doi.org/10.22146/ijl.v5i2.76651
+
+Anandar, R. (2026). *Pengembangan modul perencanaan asisten praktikum berbasis Odoo OpenEduCat (Studi kasus: Laboratorium Fakultas Ilmu Komputer UPN "Veteran" Jakarta)* \[Skripsi, Universitas Pembangunan Nasional "Veteran" Jakarta\]. http\://repository.upnvj.ac.id/id/eprint/51635
+
+Badan Standardisasi Nasional. (2018). *Persyaratan umum kompetensi laboratorium pengujian dan laboratorium kalibrasi (SNI ISO/IEC 17025:2017)*. Badan Standardisasi Nasional.
+
+Brooke, J. (1996). SUS: A "quick and dirty" usability scale. Dalam P. W. Jordan, B. Thomas, B. A. Weerdmeester, & I. L. McClelland (Ed.), *Usability evaluation in industry* (hlm. 189–194). Taylor & Francis.
+
+Cahyaningrum, D., Sulistyawati, & Sari, H. T. M. (2024). Kepuasan pengguna laboratorium pendidikan. *Jurnal Pengelolaan Laboratorium Pendidikan, 6*(1), 17–23. https\://ejournal2.undip.ac.id/index.php/jplp/article/view/17350
+
+Damanik, B., Alhaq, M. I., Ginting, R. U., & Situmorang, H. (2026). Sistem informasi pemakaian laboratorium komputer. *Jurnal Mahajana Informasi, 11*(1), 7–15. https\://doi.org/10.51544/jurnalmi.v11i1.6235
+
+Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
+
+Hidayati, A., Argianto, & Rini, B. P. (2025). Inovasi sistem penjadwalan laboratorium terpadu melalui aplikasi M-Room berbasis Google Spreadsheet di Poltekkes Kemenkes Jakarta I. *Jurnal Pengelolaan Laboratorium Pendidikan, 7*(2), 139–150. https\://ejournal2.undip.ac.id/index.php/jplp/article/view/27113
+
+International Organization for Standardization. (2011). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — System and software quality models* (ISO/IEC Standard No. 25010:2011). ISO.
+
+Iswanto, D., & Mulyono, H. B. (2021). Analisis manajemen laboratorium terpadu mikroskopis di Fakultas Kedokteran Universitas Cenderawasih Jayapura Papua (Studi kasus). *Indonesian Journal of Laboratory, 4*(1), 21–29. https\://journal.ugm.ac.id/ijl/article/view/65346
+
+Kementerian Pendidikan Tinggi, Sains, dan Teknologi. (2025). *Peraturan Menteri Pendidikan Tinggi, Sains, dan Teknologi Nomor 39 Tahun 2025 tentang Penjaminan Mutu Pendidikan Tinggi*.
+
+Khair, A., Ulya, D. I., & Amrozi, Y. (2022). A problem of information system integration at a university in Indonesia. *SAINTEKBU, 14*(2), 9–15. https\://ejournal.unwaha.ac.id/saintek/article/view/838
+
+Nurrohmah, W. M., & Wiratama, J. (2022). Enterprise Resource Planning (ERP) SAP Business One evaluation and improvement recommendation using customized Odoo. *Ultima InfoSys: Jurnal Ilmu Sistem Informasi, 13*(2), 77–84. https\://doi.org/10.31937/si.v13i2.2802
+
+Setyoko, A., Raharjo, T., & Fitriani, A. N. (2024). Effectivity improvement of hybrid project management Water-Scrum-Fall with Six Sigma implementation. *JITK (Jurnal Ilmu Pengetahuan dan Teknologi Komputer), 10*(1), 124–131. https\://doi.org/10.33480/jitk.v10i1.5539
+
+Universitas Pembangunan Nasional "Veteran" Jakarta. (2026). *Instrumen monev laboratorium UPNVJ 2026 (Versi 1.1)* \[Dokumen tidak dipublikasikan\].
+
+Warsono, & Mulyono, H. (2022). Sistem informasi manajemen penjadwalan penggunaan laboratorium pada Poltekkes Kemenkes Jambi. *Jurnal Manajemen Sistem Informasi, 7*(1), 40–50. https\://ejournal.unama.ac.id/index.php/jurnalmsi/article/view/1077
+
+Wazlawick, R. S. (2024). *Object-oriented analysis and design for information systems: Modeling with BPMN, OCL, IFML, and Python* (2nd ed.). Morgan Kaufmann.
+
+Wijaya, G. F., Oktadini, N. R., Sevtiyuni, P. E., & Buchari, M. A. (2022). Adoption of SNI ISO/IEC 17025:2017 principles for laboratory management information system development. *Ultima InfoSys: Jurnal Ilmu Sistem Informasi, 13*(1), 37–45. https\://doi.org/10.31937/si.v13i1.2678
+
+# **LAMPIRAN**
+
+## **Lampiran 1: Transkrip Wawancara Kepala Laboratorium**
+
+Wawancara dilakukan secara tertulis pada November 2026\. Lampiran ini memuat bagian umum dan bagian pelaksanaan praktikum; bagian modul lain tidak disertakan. Jawaban yang berisi alur, kontrol, pembagian peran, maupun rekomendasi sistem adalah usulan tata kelola, bukan pernyataan bahwa praktik tersebut sudah berjalan.
+
+| Pertanyaan | Jawaban |
+| :---- | :---- |
+| **A. Pertanyaan Umum** |  |
+| Layanan apa saja yang diberikan FIKLAB, dan di ruang mana saja? | FIKLAB memberikan layanan pendukung pendidikan, penelitian, dan kegiatan akademik melalui ruang sekretariat laboratorium serta laboratorium bidang. Situs resmi FIK mencantumkan Sekretariat Laboratorium di Gedung Ki Hadjar Dewantara Lantai 3 dan 8 laboratorium bidang: Immersive dan Multimedia, Cybersecurity dan Networking, Big Data dan Data Science, Artificial Intelligence dan Robotics, Enterprise System, E-Governance, Internet of Things, serta Software Engineering. Layanan yang dipublikasikan mencakup peminjaman ruang, penggunaan sarana, peminjaman 3D printer, permintaan perangkat lunak, pendaftaran dan pelaksanaan asisten praktikum, survei layanan, serta informasi jadwal laboratorium. Detail ruang fisik, nomor ruang, kapasitas, dan pembagian pengelola perlu dicocokkan dengan data inventaris/denah terbaru. |
+| Di struktur FIK, lab berada di bawah siapa dan melapor ke siapa? | Secara operasional, Kepala Laboratorium mengoordinasikan layanan dan kegiatan laboratorium serta melakukan koordinasi dengan pimpinan fakultas dan unit terkait. Garis komando formal, pejabat yang menjadi atasan langsung, dan mekanisme pelaporan periodik perlu mengikuti SK/struktur organisasi FIK yang berlaku. |
+| Peran apa saja yang terlibat di lab, dan berapa orang tiap peran? | Peran yang diperlukan dalam pengelolaan meliputi Kepala Laboratorium, laboran/teknisi, dosen pengampu atau koordinator praktikum, asisten/mentor praktikum, serta unit pendukung fakultas seperti pengelola BMN/sarpras dan TIK. Jumlah personel aktif per peran, penempatan per ruang, serta status penugasannya harus diisi berdasarkan SK, daftar pegawai, dan daftar asisten semester berjalan. |
+| Keputusan apa yang Bapak ambil sendiri sebagai KaLab, dan keputusan apa yang harus naik ke Kaprodi, Wadek, atau Dekan? | Kepala Laboratorium dapat mengoordinasikan operasional harian, penjadwalan penggunaan ruang sesuai kewenangan, pemeriksaan kesiapan fasilitas, penanganan awal gangguan, pembagian tugas teknis, dan penyampaian usulan kebutuhan. Keputusan yang berdampak pada anggaran, pengadaan, perubahan aset/BMN, kebijakan fakultas, penetapan personel formal, atau penggunaan sumber daya lintas unit perlu diajukan kepada pejabat berwenang sesuai delegasi dan aturan universitas. Batas kewenangan final harus merujuk pada SK dan ketentuan internal. |
+| Bagaimana siklus waktu kegiatan lab dalam setahun? Seperti kapan semester mulai, kapan jadwal praktikum disusun, kapan anggaran diajukan, hingga audit biasanya | Siklus kegiatan mengikuti kalender akademik. Menjelang semester, prodi/dosen menyampaikan kebutuhan praktikum dan jadwal; laboratorium mengoordinasikan ruang, perangkat, software, modul, dan asisten. Selama semester dilakukan layanan praktikum, peminjaman ruang/peralatan, pencatatan penggunaan, dan penanganan gangguan. Pada akhir semester dilakukan rekap pelaksanaan, evaluasi layanan, inventarisasi kebutuhan perbaikan, serta penyusunan usulan untuk periode berikutnya. Pengajuan anggaran dan jadwal audit mengikuti kalender perencanaan serta kebijakan fakultas/universitas; tanggal pastinya perlu disesuaikan dengan kalender resmi. |
+| Saat ini data dan dokumen lab disimpan di mana? Misalnya jadwal, presensi, nilai, inventaris, aturan, surat, dan laporan | Dokumen dan data yang perlu dikelola meliputi jadwal laboratorium, formulir peminjaman ruang, formulir peminjaman 3D printer, lembar penggunaan sarana, permintaan software, pendaftaran asisten, pelaksanaan dan survei asisten, survei layanan, data inventaris, SOP/IK, surat, berita acara, serta laporan kegiatan. Situs FIK telah menyediakan sejumlah formulir dan informasi layanan laboratorium secara daring. Lokasi penyimpanan arsip kerja internal (drive, email, SIMPEL, arsip fisik, atau aplikasi lain), pengelola folder, dan aturan akses perlu dipetakan lebih lanjut. |
+| Sistem apa saja yang digunakan FIKLAB sekarang, dan data apa yang ada di masing-masing? | Sumber publik menunjukkan adanya layanan/formulir laboratorium pada situs FIK, termasuk peminjaman ruang, 3D printer, penggunaan sarana, permintaan software, pendaftaran dan pelaksanaan asisten, survei asisten, survei layanan, serta jadwal laboratorium. Sistem lain yang digunakan untuk akademik atau administrasi, misalnya SIAKAD, SIMPEL, LeADS, penyimpanan cloud, dan sistem BMN, perlu diinventarisasi bersama operator masing-masing. Perlu dibuat matriks nama sistem, pemilik data, jenis data, frekuensi pembaruan, dan integrasi yang dimungkinkan. |
+| Bisakah bapak ceritakan audit terakhir yang dijalankan FIKLAB seperti kapan, apa yang disajikan, serta bagaimana bukti dikumpulkan? serta aspek mana yang paling sulit dibuktikan, dan kenapa? | Audit atau monev perlu disiapkan dengan bukti yang dapat ditelusuri: dokumen kebijakan, SK, SOP/IK, jadwal, daftar hadir, berita acara, laporan asisten, inventaris, bukti pemeliharaan, dokumentasi kegiatan, survei, dan tindak lanjut temuan. Informasi mengenai audit terakhir, tanggal, auditor, ruang lingkup, dan temuan aktual harus diisi berdasarkan laporan audit/AMI atau notulen resmi. Area yang berpotensi sulit dibuktikan adalah konsistensi pencatatan lintas ruang, histori pemeliharaan, kompetensi dan penugasan personel, serta tindak lanjut keluhan apabila bukti masih tersebar. |
+| Di luar monev, apa manfaat yang Bapak harapkan dari sistem lab ini? | Selain monev, sistem diharapkan menjadi pusat informasi operasional laboratorium: layanan dan peminjaman ruang, jadwal, kesiapan perangkat, inventaris dan lokasi aset, pemeliharaan, pengelolaan software/lisensi, penugasan dan kompetensi asisten/laboran, dokumentasi praktikum, pengaduan, serta pelaporan. Sistem juga diharapkan mengurangi pencatatan berulang, menyediakan jejak audit, mempercepat pencarian dokumen, dan menghasilkan dashboard untuk pengambilan keputusan. |
+| Apakah saat ini ada tenaga yang realistis punya waktu untuk mencatat kegiatan lab secara rutin? | Pencatatan rutin idealnya dilakukan oleh petugas yang memang menjalankan proses, bukan dibebankan seluruhnya kepada Kepala Laboratorium. Laboran/teknisi dapat mencatat kesiapan ruang, inventaris, dan pemeliharaan; asisten/dosen mencatat pelaksanaan sesi; admin/sekretariat mengelola dokumen dan rekap; Kepala Laboratorium memverifikasi. Ketersediaan waktu dan pembagian beban kerja personel yang ada perlu dikonfirmasi. Sistem harus sederhana, berbasis formulir, dan menghindari input data ganda. |
+| **B. Pelaksanaan Praktikum** |  |
+| P1. Untuk pelaksanaan praktikum, mulai dari persiapan sampai evaluasi, apa yang Bapak anggap sebagai tanda praktikum dalam satu semester berjalan baik? Apakah ada target atau angka yang dipantau, walaupun tidak tertulis? Risiko apa yang paling sering terjadi? | Praktikum yang baik ditandai oleh jadwal dan modul yang tersedia, ruang/perangkat/software siap, petugas kompeten, sesi terlaksana sesuai durasi, presensi dan aktivitas tercatat, capaian pembelajaran dapat dievaluasi, serta gangguan ditangani. Indikator dapat meliputi persentase sesi terlaksana, kesiapan perangkat sebelum sesi, jumlah gangguan dan waktu penyelesaian, kelengkapan laporan, serta kepuasan pengguna. Risiko utama antara lain perangkat/jaringan gagal, software/lisensi bermasalah, jadwal bentrok, petugas tidak hadir, dan kehilangan/kerusakan data atau alat. |
+| P2. Bagaimana jadwal praktikum tiap semester disusun sampai digunakan di lab? a. Dari mana sumber jadwalnya, misalnya SIAKAD, prodi, atau BAAK? b. Kapan jadwal diterima atau ditetapkan, dan siapa yang membagi kelas ke ruang lab? c. Di mana dan bagaimana jadwal diumumkan ke dosen, asisten, laboran, dan mahasiswa? | Jadwal bersumber dari jadwal akademik/prodi dan kebutuhan dosen pengampu. Setelah jadwal diterima, laboratorium memetakan kelas ke ruang berdasarkan kapasitas, spesifikasi perangkat, software, dan ketersediaan waktu; konflik diklarifikasi dengan prodi/dosen dan dicatat. Jadwal final diumumkan melalui kanal resmi dan disampaikan kepada dosen, asisten, laboran, serta pengguna. Situs FIK telah menyediakan informasi jadwal laboratorium; sumber data utama dan pejabat yang mengesahkan jadwal perlu dikonfirmasi. |
+| P3. Bagaimana pemakaian lab di luar praktikum, seperti ujian, seminar, riset, atau peminjaman ruang, diajukan, disetujui, dan dicatat? Kalau jadwal bentrok, siapa yang memutuskan? Bisa diceritakan kejadian bentrok terakhir? | Penggunaan di luar praktikum sebaiknya diajukan melalui formulir peminjaman ruang dengan mencantumkan pemohon, tujuan, tanggal/waktu, jumlah peserta, ruang, dan kebutuhan fasilitas. Situs layanan FIK mempublikasikan formulir peminjaman ruang laboratorium. Permohonan diperiksa terhadap jadwal dan kapasitas; jika tersedia, petugas berkoordinasi mengenai perlengkapan, sedangkan jika tidak tersedia pemohon mengajukan alternatif. Keputusan konflik mengikuti pejabat/pengelola ruang yang ditetapkan. Kejadian bentrok terakhir perlu diisi dari catatan aktual. |
+| P4. Bagaimana modul praktikum disiapkan saat ini? a. Siapa yang menyusun dan memperbarui modul, dan apakah ada pengesahan atau penanda versi? b. Kapan modul harus siap, dan bagaimana dibagikan ke asisten dan mahasiswa? c. Pernahkah modul yang dipegang dosen berbeda dengan yang dipegang asisten? | Modul disusun oleh dosen pengampu/koordinator mata kuliah dengan dukungan laboratorium bila terkait perangkat dan prosedur teknis. Modul perlu memuat tujuan/CPMK, langkah kerja, kebutuhan software/alat, aturan keselamatan, dan penilaian. Setiap modul diberi identitas mata kuliah, versi, tanggal, dan pihak yang menyetujui. Modul dibagikan melalui repositori resmi atau LMS sebelum praktikum. Konsistensi versi perlu dijaga dengan satu sumber dokumen terkendali. |
+| P5. Instrumen meminta setiap sesi praktikum punya jadwal sah tanpa konflik, serta modul versi berlaku yang bisa diakses sebelum sesi dimulai. Menurut Bapak, siapa yang sebaiknya menetapkan jadwal dan mengesahkan modul, dan paling lambat kapan modul harus tersedia: awal semester atau beberapa hari sebelum sesi? | Jadwal sebaiknya ditetapkan melalui koordinasi prodi dan laboratorium sesuai kewenangan akademik. Modul disahkan oleh dosen/koordinator mata kuliah atau pejabat akademik yang ditentukan. Modul final idealnya tersedia sebelum semester dimulai agar asisten dan laboran dapat menyiapkan perangkat; perubahan mendadak harus memiliki catatan revisi dan pemberitahuan. Penetapan pejabat pengesah perlu mengikuti aturan prodi/fakultas. |
+| P6. Sebelum semester dan sebelum sesi dimulai, bagaimana kesiapan PC, software, jaringan, listrik, dan proyektor dipastikan? Siapa yang mengecek, kapan, dan apakah hasilnya dicatat? Bagaimana permintaan software dari dosen diterima dan diinstal, dan bagaimana lisensinya dikelola? | Kesiapan perlu diperiksa sebelum semester dan diverifikasi kembali sebelum sesi atau kelompok sesi dimulai. Checklist mencakup jumlah PC berfungsi, sistem operasi, software dan versi, lisensi, jaringan/internet, listrik, proyektor, periferal, akun, serta perangkat khusus. Laboran/teknisi mengisi checklist; dosen/asisten melaporkan kebutuhan khusus; Kepala Laboratorium atau petugas yang ditunjuk menetapkan status siap. Permintaan software sebaiknya diajukan melalui formulir resmi, diperiksa kompatibilitas dan lisensinya, lalu diinstal oleh petugas berwenang. |
+| P7. Kalau saat sesi ada PC yang mati atau software yang belum terpasang, apa yang dilakukan? Siapa yang memutuskan sesi tetap jalan, ditunda, atau pindah ruang? Apakah kejadian itu dilaporkan, dan bagaimana tindak lanjutnya agar tidak terulang? | Gangguan dilaporkan kepada laboran/teknisi dan dicatat dalam tiket/log insiden berisi ruang, perangkat, waktu, gejala, dampak, dan tindakan. Petugas melakukan troubleshooting atau menyediakan perangkat pengganti. Keputusan sesi tetap berjalan, pindah ruang, dialihkan, atau ditunda dilakukan bersama dosen pengampu dan pengelola laboratorium sesuai dampak gangguan. Setelah itu dilakukan perbaikan, verifikasi, dan analisis penyebab agar masalah tidak berulang. |
+| P8. Instrumen meminta seluruh alat, software, dan utilitas dinyatakan siap sebelum sesi, lengkap dengan checklist dan keputusan siap atau tunda. Menurut Bapak, pengecekan sebaiknya dilakukan per sesi, per hari, atau per awal semester? Siapa yang mengisi checklist, dan siapa yang berhak menyatakan sesi ditunda? | Checklist singkat sebaiknya dilakukan sebelum setiap sesi untuk perangkat yang digunakan, didukung pemeriksaan menyeluruh per hari atau berkala untuk kondisi ruang dan jaringan. Laboran/teknisi atau petugas yang ditunjuk mengisi; dosen/asisten mengonfirmasi kebutuhan praktikum; Kepala Laboratorium/koordinator yang diberi kewenangan menetapkan status siap atau tunda. Sistem perlu menyimpan waktu pemeriksaan, petugas, hasil, temuan, dan tindak lanjut. |
+| P9. Apakah ada praktikum di FIK yang memakai bahan fisik, misalnya komponen IoT atau elektronik, filamen 3D printer, atau bahan habis pakai lain? Kalau ada, bagaimana kebutuhan per sesi ditentukan, stok dicek, dan siapa yang menyiapkan? Kalau tidak ada, apakah Bapak setuju indikator bahan praktikum dinyatakan tidak berlaku untuk FIKLAB? | Kegiatan tertentu dapat menggunakan bahan/perangkat fisik seperti sensor, mikrokontroler, modul komunikasi, komponen elektronik, filamen 3D printer, kabel, dan bahan habis pakai. Jenis dan jumlah aktual harus dipastikan per mata kuliah/praktikum. Kebutuhan dihitung berdasarkan modul, jumlah kelompok, dan cadangan wajar; stok diperiksa sebelum sesi; laboran menyiapkan dan mencatat pengeluaran/pengembalian. Jika suatu praktikum tidak menggunakan bahan habis pakai, indikator dapat dinyatakan tidak relevan untuk sesi tersebut dengan alasan. |
+| P10. Bagaimana pelaksanaan sesi praktikum terekam saat ini? a. Catatan apa saja yang dihasilkan, misalnya form asistensi, presensi di SIAKAD atau SIMPEL, berita acara, atau foto? b. Siapa yang mengisi, dan kapan diisi? c. Untuk kelas yang tidak didampingi asisten, pelaksanaannya terekam di mana? | Rekaman sesi idealnya mencakup jadwal, mata kuliah/kelas, ruang, modul/versi, dosen, asisten, laboran, presensi praktikan, waktu mulai-selesai, materi/aktivitas, kondisi fasilitas, insiden, dan catatan tindak lanjut. Pengisian dilakukan oleh asisten atau dosen yang memimpin sesi, dengan verifikasi laboran bila diperlukan. Untuk kelas tanpa asisten, dosen atau petugas yang ditunjuk tetap mengisi catatan sesi. Form asistensi dan presensi yang sudah digunakan dapat menjadi sumber awal, setelah dipetakan sistem penyimpanannya. |
+| P11. Laporan form asistensi yang masuk sekarang diperiksa oleh siapa, kapan, dan apa yang dicek? Selain untuk honor, laporan itu dipakai untuk apa? Bagaimana jika ada laporan ganda atau isinya tidak sesuai? | Laporan diperiksa oleh dosen pengampu/koordinator dan/atau petugas laboratorium yang ditunjuk. Pemeriksaan meliputi kesesuaian jadwal, identitas kelas/petugas, presensi, waktu, aktivitas, kelengkapan bukti, dan catatan kendala. Selain dasar administrasi honor bila berlaku, laporan digunakan untuk memantau keterlaksanaan, beban kerja, kualitas pendampingan, dan tindak lanjut masalah. Laporan ganda atau tidak sesuai dikembalikan untuk klarifikasi dan diberi status revisi, bukan langsung dihapus. |
+| P12. Kalau sesi batal, pindah waktu atau ruang, dialihkan online, atau diganti, bagaimana prosedurnya? Siapa yang menyetujui, dicatat di mana, dan bagaimana memastikan sesi pengganti benar-benar terlaksana? Bisa diceritakan kejadian terakhir? | Perubahan sesi harus diajukan oleh dosen/pihak pemohon dan disetujui oleh pihak yang berwenang sesuai aturan akademik dan pengelolaan ruang. Perubahan dicatat pada jadwal resmi beserta alasan, jadwal/ruang pengganti, pihak yang menyetujui, dan pemberitahuan kepada praktikan serta petugas. Sesi pengganti ditutup dengan presensi dan berita acara/catatan pelaksanaan. Bukti kejadian terakhir perlu diambil dari jadwal dan komunikasi resmi. |
+| P13. Instrumen menghitung sesi memenuhi jika terlaksana sesuai jadwal, modul, dan durasi, dengan presensi praktikan, asisten, laboran, dan dosen, serta perubahan yang disahkan. Menurut Bapak, siapa yang sebaiknya mengisi catatan sesi: asisten, dosen, atau laboran? Apakah form asistensi boleh digantikan sistem, atau harus tetap berjalan untuk keperluan honor? Apakah presensi cukup ditautkan dari SIAKAD atau SIMPEL? | Catatan sesi paling realistis diisi oleh asisten atau dosen yang hadir karena mengetahui pelaksanaan secara langsung; laboran melengkapi aspek kesiapan fasilitas dan gangguan. Dosen pengampu memverifikasi substansi, sedangkan Kepala Laboratorium memantau rekap. Form asistensi dapat diintegrasikan atau digantikan oleh formulir digital apabila seluruh elemen bukti tetap tercakup dan disetujui unit yang berwenang. |
+| P14. Bagaimana praktikan dinilai saat ini? a. Komponen nilai apa saja yang dipakai, dan apakah ada rubrik yang mengacu ke CPMK? b. Siapa yang menilai, dosen atau asisten, dan bagaimana penilaian disamakan jika penilainya lebih dari satu? c. Nilai per tugas dan nilai akhir dicatat di mana: SIAKAD, LeADS, atau spreadsheet dosen? d. Bagaimana nilai individu dibedakan dari nilai kelompok, dan apakah ada remediasi? | Penilaian mengikuti RPS dan CPMK mata kuliah. Komponen dapat mencakup persiapan, proses/partisipasi, hasil praktik, laporan, kuis, dan ujian praktik sesuai karakter mata kuliah. Dosen bertanggung jawab atas penilaian akhir; asisten dapat membantu menilai dengan rubrik yang ditetapkan dosen. Kalibrasi dilakukan melalui rubrik, contoh hasil, dan moderasi. Nilai resmi tetap dicatat pada sistem akademik/LMS yang ditetapkan; sistem laboratorium cukup menyimpan bukti pendukung dan tautan/rekap sesuai kewenangan. |
+| P15. Instrumen meminta penilaian individual yang bisa ditelusuri ke rubrik, sedangkan nilai tersimpan di SIAKAD. Menurut Bapak, bukti apa yang realistis disimpan sistem lab: lampiran rubrik dan rekap per kelas dari dosen, tautan ke LeADS atau SIAKAD, atau ekspor nilai? Siapa yang mengunggah, dan kapan? | Bukti yang realistis disimpan sistem laboratorium adalah versi modul, rubrik penilaian, berita acara praktikum, rekap kelengkapan penilaian per kelas, dan tautan ke LMS/SIAKAD. Nilai individu sebaiknya tidak disalin bila tidak diperlukan dan aksesnya harus dibatasi. Dosen pengampu atau petugas yang diberi mandat mengunggah bukti setelah sesi/akhir periode penilaian; Kepala Laboratorium memeriksa kelengkapan administratif. |
+| P16. Apakah lab pernah mengukur kepuasan pengguna, baik mahasiswa, dosen, maupun asisten? Kalau pernah, instrumennya apa, kapan dilakukan, berapa responden, dan hasilnya dipakai untuk apa? Keluhan tentang lab sekarang masuk lewat mana, dan siapa yang menanganinya? | Situs FIK menyediakan formulir Survei Layanan Laboratorium dan survei pelaksanaan asisten, yang dapat menjadi instrumen awal. Frekuensi, jumlah responden, hasil survei, dan tindak lanjut aktual perlu diperiksa pada rekap survei. Keluhan sebaiknya diterima melalui kanal/formulir resmi, diberi nomor tiket, diklasifikasikan (fasilitas, jaringan, software, layanan, keselamatan), ditugaskan kepada PIC, dan ditutup setelah pelapor atau penanggung jawab memverifikasi penyelesaian. |
+| P17. Instrumen meminta survei kepuasan dengan instrumen dan target respons yang ditetapkan sebelumnya, mencakup alat, bahan, layanan, keselamatan, akses, dan pengalaman belajar, lalu ada rencana tindak lanjut yang dibandingkan pada periode berikutnya. Menurut Bapak, survei sebaiknya dilakukan kapan, siapa respondennya, apakah perlu digabung dengan survei fakultas atau EDOM, dan siapa yang menindaklanjuti hasilnya? | Survei dapat dilakukan pada akhir semester setelah pengguna memperoleh pengalaman layanan, dan/atau setelah kegiatan peminjaman khusus. Responden meliputi mahasiswa, dosen, asisten, dan pengguna ruang. Instrumen mencakup ketersediaan dan kondisi alat, software/jaringan, bahan, layanan petugas, keselamatan, aksesibilitas, serta pengalaman belajar. Survei dapat diselaraskan dengan survei fakultas/EDOM untuk menghindari duplikasi, tetapi pertanyaan khusus laboratorium tetap perlu tersedia. Hasil dianalisis per ruang/layanan dan ditindaklanjuti dengan PIC serta tenggat. |
+| P18. Apa kendala terbesar yang dihadapi saat ini dalam: a. menyiapkan praktikum (jadwal, modul, kesiapan PC dan software)? b. menjalankan dan merekam sesi praktikum? c. mengevaluasi praktikum (penilaian dan kepuasan pengguna), termasuk saat bukti diminta untuk monev? | Kendala yang perlu diidentifikasi: (a) persiapan—data jadwal dan kebutuhan software/perangkat datang dari beberapa pihak, waktu instalasi terbatas, dan kondisi PC/jaringan tidak seragam; (b) pelaksanaan—gangguan teknis, perubahan jadwal, ketidakhadiran petugas, serta pencatatan yang tersebar; (c) evaluasi—bukti tidak terkumpul dalam satu repositori, format laporan berbeda, data kepuasan belum selalu terhubung dengan tindak lanjut, dan akses nilai mahasiswa harus dijaga. Daftar kendala aktual perlu divalidasi melalui pengalaman semester berjalan. |
+| P19. Jika pelaksanaan praktikum nanti tercatat dalam satu sistem, siapa saja yang boleh mengisi, menyetujui, dan melihat datanya? Rekap atau laporan apa yang paling Bapak butuhkan, misalnya daftar sesi yang tidak terlaksana, rekap kesiapan per ruang, atau rekap kepuasan per semester, dan mana yang paling mendesak? | Hak akses sebaiknya berbasis peran: dosen mengelola jadwal/modul dan memverifikasi sesi mata kuliahnya; asisten mengisi presensi/catatan sesi sesuai penugasan; laboran mengisi checklist, inventaris, dan insiden teknis; admin mengelola formulir dan arsip; Kepala Laboratorium memantau serta menyetujui sesuai kewenangan; pimpinan dan auditor melihat laporan sesuai kebutuhan. Laporan prioritas: jadwal dan sesi terlaksana/tidak terlaksana, kesiapan ruang/perangkat, insiden dan waktu penyelesaian, penugasan petugas, serta rekap kepuasan per semester. |
+
+## **Lampiran 2: Daftar Kebutuhan Fungsional**
+
+Setiap kebutuhan diberi jenis *evident* (E) atau *hidden* (H) dan lapis Inti atau Pelengkap. Nomor KF-PRK-50 tidak dipakai karena kebutuhan impor nilai dihapus.
+
+| Kode | Kebutuhan Fungsional | Aktor | Kriteria/Bukti Instrumen |
+| :---- | :---- | :---- | :---- |
+| **A. Jadwal dan Sesi (PKG-15)** |  |  |  |
+| KF-PRK-01 (E, Inti) | Laboran mengelola mata kuliah (kode unik, nama, prodi, semester) dan kelas per periode (nama, jumlah mahasiswa, dosen koordinator, dosen kelas) | Laboran | PKG-15 C3, pembagi 15–19 |
+| KF-PRK-02 (E, Pelengkap) | Laboran mengimpor mata kuliah dan kelas dari berkas alokasi per periode dengan kode mata kuliah sebagai kunci | Laboran | Mempercepat KF-PRK-01 |
+| KF-PRK-03 (E, Inti) | Laboran mengimpor berkas jadwal kelas (kode mata kuliah, kelas, hari, jam, ruang, dosen, jumlah mahasiswa) setelah kolom ruang dilengkapi sesuai pemetaan laboratorium; sistem membangkitkan sesi bertanggal untuk seluruh pertemuan periode | Laboran | PKG-15 pembagi, PKG-18 pembagi |
+| KF-PRK-04 (H, Inti) | Sistem menolak sesi atau pemakaian laboratorium yang tumpang tindih ruang dan waktu dengan sesi atau pemakaian yang disetujui, dan menyebutkan bentroknya | Sistem | PKG-15 C2 |
+| KF-PRK-05 (H, Inti) | Sistem memperingatkan bila jumlah mahasiswa kelas melebihi kapasitas ruang dan menandai sesi itu tidak memenuhi C3 | Sistem | PKG-15 C3 |
+| KF-PRK-06 (E, Inti) | Laboran menyusun dan mengajukan penetapan jadwal periode; pejabat berwenang mengesahkannya dengan berkas bertanda tangan | Laboran, KaLab | PKG-15 C1, bukti 4 |
+| KF-PRK-07 (E, Inti) | Sistem menerbitkan jadwal periode sebagai PDF untuk ditandatangani | KaLab | PKG-15 C1 |
+| KF-PRK-08 (E, Inti) | Laboran mencatat pengajuan pemakaian laboratorium (pemohon, keperluan, ruang, tanggal, jam, jumlah peserta, kebutuhan fasilitas); sistem memperingatkan kelebihan kapasitas | Laboran | PKG-15 bukti 1–2 |
+| KF-PRK-09 (E, Inti) | KaLab menyetujui atau menolak pemakaian laboratorium dengan alasan; penolakan karena bentrok tercatat sebagai rekaman konflik | KaLab | PKG-15 bukti 2, 5 |
+| KF-PRK-10 (E, Inti) | Sistem menampilkan jadwal terpadu per ruang berisi sesi dan pemakaian yang disetujui | Pengguna sistem | PKG-15 bukti 1 |
+| KF-PRK-11 (E, Inti) | Sistem menampilkan rekaman konflik jadwal beserta penyelesaiannya | KaLab | PKG-15 bukti 5 |
+| **B. Versi Modul (PKG-15, 16, 17, 19\)** |  |  |  |
+| KF-PRK-12 (E, Inti) | Dosen koordinator mata kuliah menerbitkan versi modul per periode berisi berkas atau tautan, nomor versi, rubrik, daftar perangkat lunak, daftar bahan per pertemuan, dan catatan revisi untuk versi kedua dan seterusnya | Dosen | PKG-15 C4; PKG-16 S3; PKG-17 B1; PKG-19 P2 |
+| KF-PRK-13 (H, Inti) | Sistem menjaga satu versi berlaku per mata kuliah per periode; versi lama berstatus Diganti | Sistem | PKG-15 C4, ISO 7.2.1.3 |
+| KF-PRK-14 (E, Inti) | Dosen, asisten, dan laboran membuka versi modul berlaku untuk mata kuliah yang diampu atau diasistensi sebelum sesi | Dosen, Asisten, Laboran | PKG-15 C4 ("dapat diakses") |
+| **C. Kesiapan Sarana dan Bahan (PKG-16, 17\)** |  |  |  |
+| KF-PRK-15 (E, Inti) | Laboran mencatat pemeriksaan kesiapan satu sesi luring sebelum jam mulai dengan butir per kategori dan hasil setiap butir | Laboran | PKG-16 S1–S2 |
+| KF-PRK-16 (H, Inti) | Sistem membuat butir perangkat lunak, serta butir bahan untuk pertemuan itu, dari versi modul yang berlaku | Sistem | PKG-16 S3, PKG-17 B1 |
+| KF-PRK-17 (E, Inti) | Laboran menandai lisensi sah untuk perangkat lunak berbayar | Laboran | PKG-16 S3, bukti 4 |
+| KF-PRK-18 (E, Inti) | Laboran mencatat keputusan siap, siap setelah perbaikan, atau tunda; keputusan tunda diteruskan menjadi pengajuan perubahan sesi | Laboran | PKG-16 S4, bukti 6 |
+| KF-PRK-19 (E, Inti) | Laboran mencatat butir bahan: jumlah tersedia, kondisi, label, kedaluwarsa, dan substitusi beserta alasannya | Laboran | PKG-17 B2–B3 |
+| KF-PRK-20 (E, Inti) | Dosen kelas menyetujui substitusi bahan | Dosen | PKG-17 B3 |
+| KF-PRK-21 (E, Pelengkap) | Sistem menampilkan rekap kesiapan per ruang dan keputusan tunda per periode | KaLab | Pemantauan |
+| **D. Pelaksanaan Sesi (PKG-18)** |  |  |  |
+| KF-PRK-22 (E, Inti) | Petugas Praktikum mengisi jurnal sesi: jam mulai dan selesai aktual, topik, versi modul yang dipakai, jumlah praktikan hadir, tautan presensi SIMPEL, kendala, dan foto; identitas sesi diambil dari data sesi | Petugas Praktikum | PKG-18 C1–C4, bukti 2, 4 |
+| KF-PRK-23 (E, Inti) | Petugas Praktikum mencatat presensi dosen, asisten, dan laboran dengan tingkat kehadiran | Petugas Praktikum | PKG-18 C5, bukti 3 |
+| KF-PRK-24 (E, Inti) | Petugas Praktikum mencatat entri *log book* (waktu dan uraian kegiatan) | Petugas Praktikum | PKG-18 C5, bukti 5 |
+| KF-PRK-25 (E, Inti) | Petugas Praktikum mengirim jurnal; sistem menolak jam tidak valid, jurnal ganda, atau presensi yang belum lengkap, dan jurnal yang dikirim dosen kelas langsung terverifikasi | Petugas Praktikum, Sistem | PKG-18 C1, C3, C5 |
+| KF-PRK-26 (H, Inti) | Sistem memperbarui status sesi dari jurnal yang diverifikasi dan perubahan yang disetujui | Sistem | PKG-18 C1–C2 |
+| KF-PRK-27 (E, Inti) | Dosen pengampu, Petugas Praktikum, atau laboran mengajukan perubahan sesi (pindah, daring, atau batal) dengan alasan dan usulan pengganti | Petugas Praktikum, Dosen, Laboran | PKG-18 bukti 6–7 |
+| KF-PRK-28 (E, Inti) | KaLab menyetujui atau menolak perubahan sesi; bila disetujui dengan pengganti, sistem membangkitkan sesi pengganti yang merujuk sesi asal | KaLab | PKG-18 C2, bukti 6–7 |
+| KF-PRK-29 (E, Pelengkap) | Sistem menampilkan rekap keterlaksanaan per kelas | KaLab | Pemantauan |
+| KF-PRK-30 (H, Pelengkap) | Sistem menandai jurnal yang dikirim melewati batas hari | Sistem | ISO 7.5.1 |
+| **E. Penilaian Individual (PKG-19)** |  |  |  |
+| KF-PRK-31 (E, Inti) | Dosen atau laboran mencatat penilaian kelas berupa tautan LeADS dan catatan moderasi; rubrik diambil dari versi modul dan nilai tidak disalin | Dosen, Laboran | PKG-19 P1–P2, bukti 1–2, 5 |
+| KF-PRK-32 (E, Pelengkap) | Sistem menampilkan kelas yang belum memiliki tautan penilaian, rubrik, atau rekap kelengkapan | KaLab | Pemantauan |
+| **F. Kepuasan Pengguna (PKG-20)** |  |  |  |
+| KF-PRK-33 (E, Inti) | KaLab menyusun survei periode: jenis responden, populasi, target respons, tanggal buka dan tutup, serta butir skala beraspek dan butir terbuka | KaLab | PKG-20 K1–K2 |
+| KF-PRK-34 (E, Inti) | KaLab menetapkan survei sebelum tanggal buka; sistem menolak survei yang belum lengkap | KaLab, Sistem | PKG-20 K1–K2 |
+| KF-PRK-35 (E, Inti) | Responden mengisi survei tanpa nama melalui tautan | Responden | PKG-20 K3, bukti 5 |
+| KF-PRK-36 (E, Inti) | KaLab mencatat evaluasi survei berupa kesimpulan keenam aspek dan rencana tindak lanjut (aspek, prioritas, tindakan, penanggung jawab, tenggat) | KaLab | PKG-20 K3–K4, bukti 4, 6 |
+| KF-PRK-37 (E, Inti) | KaLab menilai efektivitas setiap tindak lanjut berdasarkan perbandingan rerata aspek dengan survei periode berikutnya | KaLab | PKG-20 K4 |
+| KF-PRK-38 (E, Inti) | Sistem menampilkan rekap hasil per aspek dan perbandingan antarperiode | KaLab | PKG-20 bukti 2–5, K3–K4 |
+| **G. Status Monev dan Bukti** |  |  |  |
+| KF-PRK-39 (H, Inti) | Sistem menghitung persentase PKG-15 sampai PKG-18 per periode sampai tanggal acuan beserta daftar unit yang tidak memenuhi; PKG-17 dinyatakan tidak berlaku bila tidak ada sesi berbahan | Sistem | PKG-15 sampai PKG-18 |
+| KF-PRK-40 (H, Inti) | Sistem menghitung persentase kelas berbukti PKG-19 dan, bila ada rekap, persentase indikatif praktikan yang dinilai lengkap | Sistem | PKG-19 |
+| KF-PRK-41 (H, Inti) | Sistem menampilkan kriteria tertinggi K1–K4 PKG-20 yang lengkap secara data pada setiap survei beserta tautan buktinya | Sistem | PKG-20 |
+| KF-PRK-42 (E, Inti) | KaLab menerbitkan laporan bukti per indikator per periode sebagai PDF untuk penilai | KaLab | Semua indikator |
+| KF-PRK-43 (E, Inti) | KaLab mengatur ambang durasi minimal sesi, batas hari pengisian jurnal, dan sah tidaknya sesi daring | KaLab | PKG-18 C3 |
+| KF-PRK-44 (H, Inti) | Sistem mencatat jejak perubahan *field* penting dan menolak penghapusan rekaman bukti | Sistem | Keterlacakan bukti |
+| **H. Tambahan dari Tabel Status × Transisi dan Kontrak Data** |  |  |  |
+| KF-PRK-45 (H, Inti) | Saat penetapan jadwal dicabut, sesi periode itu terbaca belum dipublikasikan tanpa mengubah statusnya | Sistem | PKG-15 C1 (jadwal sah) |
+| KF-PRK-46 (H, Inti) | Saat perubahan sesi ditolak, sesi tidak lagi terbaca ditunda tanpa mengubah statusnya | Sistem | PKG-18 C1–C2 |
+| KF-PRK-47 (E, Pelengkap) | Pengaju menarik pengajuan pemakaian laboratorium atau perubahan sesi sebelum diputuskan | Petugas Praktikum | Pemantauan |
+| KF-PRK-48 (E, Pelengkap) | KaLab membatalkan penetapan survei sebelum tanggal buka | KaLab | PKG-20 K1 |
+| KF-PRK-49 (H, Pelengkap) | Sistem memberi notifikasi kepada penyetuju saat ada pengajuan dan kepada pengaju saat ada keputusan | Sistem | Pemantauan |
+| KF-PRK-51 (H, Pelengkap) | Sistem menandai petugas hadir yang tidak ada di penugasan SDM dan petugas yang ditugaskan tetapi tidak hadir, tanpa menolak jurnal | Sistem | Pemantauan; PKG-04 |
+| KF-PRK-52 (H, Pelengkap) | Sistem membaca ketersediaan alat di ruang sesi dari data alat bersama sebagai peringatan dan isian awal jumlah stasiun kerja | Sistem | PKG-16 S2, bukti 2 |
+| **I. Tambahan dari Wawancara KaLab** |  |  |  |
+| KF-PRK-53 (E, Inti) | Dosen kelas memverifikasi jurnal yang dikirim asisten atau laboran; setelah diverifikasi, sesi menjadi Terlaksana | Dosen | PKG-18 C1, C5 |
+| KF-PRK-54 (E, Inti) | Dosen kelas mengembalikan jurnal yang tidak sesuai dengan alasan wajib; jurnal kembali ke Draf dan riwayatnya tercatat | Dosen | PKG-18 C1 |
+| KF-PRK-55 (E, Pelengkap) | Dosen atau petugas bermandat melampirkan rekap kelengkapan penilaian per kelas berupa berkas rekap dan jumlah praktikan yang dinilai lengkap, tanpa data per praktikan | Dosen, Laboran | PKG-19 P1–P4 (indikatif) |
+
+## **Lampiran 3: Surat Permohonan Riset**
+
+Surat permohonan riset kepada Dekan FIK dilampirkan setelah ditandatangani.
