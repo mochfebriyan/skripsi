@@ -22,15 +22,15 @@ Gambar 2.1–2.6, 2.8, 2.9, 2.11, 2.12, dan 2.14–2.18 diganti `-v8` (25 Novemb
 | 2.7 | Activity Diagram Survei Kepuasan | `activity-state-praktikum.drawio hlm. 5` | [act5-v9.png](https://drive.google.com/file/d/1dMJ0ue8-G8A1RuIY8vkRSV7nldVsQy6N/view) |
 | 2.8 | State Machine Diagram Sesi | `activity-state-praktikum.drawio hlm. 6` | [sm1-v12.png](https://drive.google.com/file/d/14PtRVz6X1oSmqHlTq3tXarSZjXtOHLcD/view) |
 | 2.9 | State Machine Diagram Pengajuan | `activity-state-praktikum.drawio hlm. 7` | [sm2-v12.png](https://drive.google.com/file/d/1qC3qPkDh16eS3q0isgPNcRAE_6198qQZ/view) |
-| 2.10 | State Machine Diagram Survei Kepuasan | `activity-state-praktikum.drawio hlm. 8` | [sm3-v12.png](https://drive.google.com/file/d/1HnsFr_89jfNUy4ATZ37x39GjF3vx7kyO/view) |
+| 2.10 | State Machine Diagram Survei Kepuasan | `activity-state-praktikum.drawio hlm. 8` | [sm3-v13.png](https://drive.google.com/file/d/1AcHMlSal5o-2er8zPILag33S17q1miz3/view) |
 | 2.11 | Use Case Diagram Jadwal, Modul, dan Pemakaian Laboratorium | `use-case-praktikum.drawio hlm. 1` | [uc1-v9.png](https://drive.google.com/file/d/1eVOQTCj6xtEU9_p97aGS9lFCss10LkH_/view) |
 | 2.12 | Use Case Diagram Kesiapan dan Pelaksanaan Sesi | `use-case-praktikum.drawio hlm. 2` | [uc2-v9.png](https://drive.google.com/file/d/1JcUNSpnTKPLvZ0MdZ4TErP3_ImskzmEu/view) |
 | 2.13 | Use Case Diagram Penilaian, Kepuasan, dan Status Monev | `use-case-praktikum.drawio hlm. 3` | [uc3-v9.png](https://drive.google.com/file/d/1qXwEfUMxSmSyPmGsf-17iTuEQ4JvwPVf/view) |
 | 2.14 | Design Class Diagram Mixin dan Pengajuan | `class-praktikum.drawio hlm. 2` | [dcd2-v9.png](https://drive.google.com/file/d/1aiTYcx1ROgYN7FnbTqQT3LcDlJl2b5lt/view) |
-| 2.15 | Design Class Diagram Jadwal dan Sesi | `class-praktikum.drawio hlm. 1` | [dcd1-v12.png](https://drive.google.com/file/d/1BJcwkzi23PJYeKVrMR0pC80OkvBBYuj-/view) |
-| 2.16 | Design Class Diagram Versi Modul dan Kesiapan | `class-praktikum.drawio hlm. 3` | [dcd3-v10.png](https://drive.google.com/file/d/1ktmDTeEX_FulqVntw6fUXzz04v5n0wk9/view) |
-| 2.17 | Design Class Diagram Jurnal, Penilaian, dan Pengaturan | `class-praktikum.drawio hlm. 4` | [dcd4-v10.png](https://drive.google.com/file/d/1e0DUrePCS6K6l7L7TuGMmT-1hRaFXVbz/view) |
-| 2.18 | Design Class Diagram Survei dan Status Monev | `class-praktikum.drawio hlm. 5` | [dcd5-v12.png](https://drive.google.com/file/d/1ivxUIh5NXJ3s17YNhUyzSDwuFQrW-tY4/view) |
+| 2.15 | Design Class Diagram Jadwal dan Sesi | `class-praktikum.drawio hlm. 1` | [dcd1-v13.png](https://drive.google.com/file/d/1MizEXhdi6RDp4XmAxbqSoHX4hZD9sk6a/view) |
+| 2.16 | Design Class Diagram Versi Modul dan Kesiapan | `class-praktikum.drawio hlm. 3` | [dcd3-v13.png](https://drive.google.com/file/d/1yUPyDLBfrZZErRJdJoBiOUAxMETO-uhS/view) |
+| 2.17 | Design Class Diagram Jurnal, Penilaian, dan Pengaturan | `class-praktikum.drawio hlm. 4` | [dcd4-v13.png](https://drive.google.com/file/d/1udYKaG_Aga298tCVg9tczlQUkhsUR2Ef/view) |
+| 2.18 | Design Class Diagram Survei dan Status Monev | `class-praktikum.drawio hlm. 5` | [dcd5-v13.png](https://drive.google.com/file/d/1VwODqn8B2G_q4MIv6t2GvArAMuHRgaiT/view) |
 | 2.19 | Tampilan Daftar Kelas | `wireframe-praktikum/01-list-kelas.png` (dipotong) | [wf-01-list-kelas-v11.png](https://drive.google.com/file/d/1JfN2H0Xtd4SqxaqPUThdUP_Cun0x-PqB/view) |
 | 2.20 | Tampilan Kanban Pemakaian Laboratorium | `wireframe-praktikum/04-kanban-pemakaian-lab.png` (dipotong) | [wf-04-kanban-pemakaian-lab-v11.png](https://drive.google.com/file/d/1aTiKMwbkYA2I3oHsAthtH4ukOfwKw0OX/view) |
 | 2.21 | Tampilan Form Pemeriksaan Kesiapan | `wireframe-praktikum/05-form-kesiapan.png` (dipotong) | [wf-05-form-kesiapan-v11.png](https://drive.google.com/file/d/1yEnEUr7fzCBs6nkNbdFve8Xvl-07khDn/view) |
