@@ -22,7 +22,7 @@ Sumber: [conceptual-model-praktikum.md](conceptual-model-praktikum.md) (CM-1–4
 | Arah asosiasi mengikuti arah pesan; controller tidak dirujuk | §13.6 | Many2one dari perujuk ke yang dirujuk (anak → induk, transaksi → master); komposisi = One2many + Many2one |
 | Perilaku bersama sebagai *mixin* `AbstractModel`, model turunan memakai `_inherit` | Arahan Pak Widi; CLAUDE.md langkah 10 | Tiga mixin Core dipakai (`approval`, `evidence`, `criteria`) + satu mixin modul (`labfik.praktikum.pengajuan.mixin`) |
 | Urutan baku ditulis sebagai **Template Method** dengan **hook**; turunan tidak meng-*override* method utama | CLAUDE.md bagian 8 | `action_putuskan()` (pengajuan), `action_kirim()` (jurnal), `action_sahkan()` (jadwal, milik Core) |
-| Model bawaan atau milik addon lain diperluas dengan `_inherit` tanpa `_name` baru, bukan disalin | Keputusan 14 Nov 2026; kontrak Core | `labfik.sesi` (Core), `survey.survey`, `survey.question`, `res.config.settings`, `labfik.jabatan.wewenang` (`selection_add`) |
+| Model bawaan atau milik addon lain diperluas dengan `_inherit` tanpa `_name` baru, bukan disalin | Keputusan 14 Nov 2026; kontrak Core | `labfik.sesi` (Core), `survey.survey`, `survey.question`, `labfik.jabatan.wewenang` (`selection_add`) |
 | Notasi DCD proyek | CLAUDE.md bagian 5 | Jenis kelas hanya lewat stereotype: «AbstractModel» (nama miring) = mixin, «Odoo», «Core»/«SDM»; model baru milik modul tanpa stereotype; perluasan `_inherit` = segitiga kosong berlabel «_inherit»; `+`/`#`, «override», {abstract}, {hook}. Halaman rincian hanya menulis `{inherit: …}` di header, tanpa menggambar ulang mixin Core (sama dengan DCD Tata Kelola) |
 | Sweet spot | CLAUDE.md bagian 1 | Struktur dipilih yang paling sederhana selama AB dan kriteria tetap terjaga (bagian 3.2) |
 
@@ -56,13 +56,13 @@ Sumber: [conceptual-model-praktikum.md](conceptual-model-praktikum.md) (CM-1–4
 | `labfik.praktikum.jurnal.riwayat` | — | [T] | Riwayat PengirimanJurnal + PemeriksaanJurnal (kirim, verifikasi, kembalikan) | DCD-4 |
 | `labfik.praktikum.jurnal.petugas`, `.jurnal.logbook` | — | [T] | PresensiPetugas, EntriLogBook | DCD-4 |
 | `labfik.praktikum.penilaian` | evidence | [T] | PenilaianKelas (+ rekap kelengkapan, O). `.baris` dihapus 20 Nov 2026 | DCD-4 |
-| `res.config.settings` (perluasan) | `res.config.settings` | — | PengaturanPraktikum | DCD-4 |
+| `labfik.praktikum.pengaturan` | Model satu rekaman | [M] | PengaturanPraktikum | DCD-4 |
 | `survey.survey` (perluasan) | `survey.survey`, criteria | [T] | Survei + PenetapanSurvei | DCD-5 |
 | `survey.question` (perluasan) | `survey.question` | [T] | ButirSurvei | DCD-5 |
 | `survey.user_input`, `.line` | bawaan, tidak diperluas | [T] | Respons, Jawaban | DCD-5 |
 | `labfik.praktikum.evaluasi.survei` | evidence | [T] | EvaluasiSurvei | DCD-5 |
 | `labfik.praktikum.evaluasi.kesimpulan`, `.evaluasi.rtl` | — | [T] | KesimpulanAspek, RencanaTindakLanjut + PenilaianEfektivitas | DCD-5 |
-| `labfik.praktikum.monev` | AbstractModel (layanan) | [R] | — (status monev hanya hasil hitung) | DCD-5 |
+| `labfik.praktikum.monev` | TransientModel (wizard) | [R] | — (status monev hanya hasil hitung) | DCD-5 |
 
 Nama model mengikuti pola `labfik.praktikum.*` (kontrak Core bagian 5) dan nama yang sudah dipakai di kebutuhan dan brief. Tidak ada yang bentrok dengan nama Tata Kelola (CLAUDE.md bagian 6).
 
@@ -89,8 +89,8 @@ Nama model mengikuti pola `labfik.praktikum.*` (kontrak Core bagian 5) dan nama 
 | Field hitung Sesi dipindah ke perluasan | `/is_terpublikasi`, `/is_ditunda`, `/is_terlewat`, `/berasisten`, `/melebihi_kapasitas`, `/memenuhi_*` | `labfik.sesi` `_inherit` di `labfik_praktikum` | Datanya ada di Penetapan Jadwal, Perubahan, Jurnal (Praktikum) dan penugasan (SDM). Core hanya `depends: ['hr', 'mail']` (kontrak bagian 1). Hanya `is_diganti` yang di Core |
 | Interval menjadi dua field | `Interval<Jam>`, `Interval<Date>` | `jam_mulai`/`jam_selesai` (Float, *widget* jam), `tanggal_buka`/`tanggal_tutup` | Odoo tidak punya tipe interval; aturan `awal < akhir` di `@api.constrains`, cek beririsan di satu method `cek_bentrok`/`cari_bentrok` |
 | Riwayat berkas | BerkasNilai `{ordered}` | `berkas_nilai_ids: ir.attachment [*]` | Lampiran bawaan sudah punya `create_date` untuk urutan |
-| Singleton menjadi pengaturan | PengaturanPraktikum | `res.config.settings` + `ir.config_parameter` (`prk_*`) | Cara baku Odoo untuk satu set nilai pengaturan |
-| Model hasil desain | — | `labfik.praktikum.impor.jadwal` (+ `.baris`) TransientModel; `labfik.praktikum.monev` AbstractModel | Impor dan pratinjau butuh tempat sementara (*wizard*); status monev butuh layanan tanpa tabel (sama dengan `labfik.org.monev` Tata Kelola) |
+| Singleton menjadi pengaturan | PengaturanPraktikum | `labfik.praktikum.pengaturan` (satu rekaman, data XML, tulis hanya KaLab) | `res.config.settings` hanya bisa disimpan admin Odoo (`execute()` memeriksa `env.is_admin()`) |
+| Model hasil desain | — | `labfik.praktikum.impor.jadwal` (+ `.baris`) TransientModel; `labfik.praktikum.monev` TransientModel | Impor dan pratinjau butuh tempat sementara (*wizard*); status monev butuh layanan tanpa tabel (sama dengan `labfik.org.monev` Tata Kelola) |
 | Rujukan Personel menjadi atribut bertipe | peran pengaju, pemutus, penyetuju, pengirim, petugas, penetap, pic, penilai, penerbit | `hr.employee` | Model bawaan Odoo boleh ditulis sebagai atribut bertipe (CLAUDE.md bagian 5) |
 | Enumerasi menjadi `Selection` | Semua «enumeration» | `fields.Selection` | — |
 
@@ -256,7 +256,7 @@ Diperbarui 20 Nov 2026 (wawancara P11, AB-PRK-35). Ketiganya method biasa di `la
 | `buat_/ubah_/rincian_/daftar_<konsep>` (Mata Kuliah, Kelas) | `create()`, `write()`, `read()`, `search_read()` |
 | `hapus_<konsep>` | `unlink()` «override» (AB-PRK-31) |
 | `arsipkan_<konsep>` | `action_archive()` (`active`) |
-| `rincian_pengaturan`, `ubah_pengaturan` | `res.config.settings` (`get_values()`/`set_values()` bawaan) |
+| `rincian_pengaturan`, `ubah_pengaturan` | `labfik.praktikum.pengaturan.get_pengaturan()` / `write()` |
 
 Semua 21 command, 32 query khusus, 6 operasi pola «CRUDL», dan 2 operasi pengaturan terpetakan. Penyimpangan CQS `create()` Odoo diterima, sama dengan Tata Kelola (SSD bagian 5).
 
@@ -271,9 +271,9 @@ Semua 21 command, 32 query khusus, 6 operasi pola «CRUDL», dan 2 operasi penga
 | AB-PRK-03 | `melebihi_kapasitas` {compute}; status baris impor; peringatan `melebihi_kapasitas` pemakaian (`jumlah_peserta` > `ruang_id.kapasitas`) | `labfik.sesi` (perluasan), impor, `labfik.praktikum.pemakaian` |
 | AB-PRK-04 | `_cek_terkunci(periode, kelas)`: terkunci bila periode punya jadwal `diajukan`/`disahkan` ; Sesi yang sudah dirujuk jurnal, kesiapan, atau perubahan dilewati (FK `ondelete=restrict`); `unlink()` «override» Sesi | impor, `labfik.sesi` (perluasan) |
 | AB-PRK-05 | `_cek_kelengkapan()` (Sesi, `jumlah_mahasiswa`, `dosen_ids`) + `_cek_satu_aktif_per_periode()` @constrains (paling banyak satu jadwal berstatus `draf`/`diajukan`/`disahkan` per periode); wewenang lewat `approval.mixin` | `labfik.praktikum.jadwal` |
-| AB-PRK-06 | `is_terpublikasi` {compute, search}; `tanggal_publikasi` {related} | `labfik.sesi` (perluasan), jadwal |
+| AB-PRK-06 | `is_terpublikasi` {compute, search}; `tanggal_publikasi` Sesi {compute}: `tanggal_sah` terkecil dari penetapan periode itu yang ≥ `create_date` Sesi | `labfik.sesi` (perluasan), jadwal |
 | AB-PRK-07 | `action_terbitkan()` mengganti versi `berlaku` lama | `labfik.praktikum.modul` |
-| AB-PRK-08 | `_cek_isi()` @constrains + `_sql_constraints` unique(MK, periode, nomor_versi) | `labfik.praktikum.modul` |
+| AB-PRK-08 | `_cek_isi()` @constrains; `write()` «override» menolak perubahan isi setelah terbit + `_sql_constraints` unique(MK, periode, nomor_versi) | `labfik.praktikum.modul` |
 | AB-PRK-09 | `_cek_koordinator()` di `action_terbitkan()` + *record rule* grup dosen; `penerbit_id` dan `tanggal_terbit` readonly = persetujuan modul | `labfik.praktikum.modul` |
 | AB-PRK-10 | `_cek_wewenang()` + alasan wajib di `action_putuskan()` | pengajuan mixin |
 | AB-PRK-11 (O) | `action_tarik()`: pengaju (atau laboran pencatat), hanya saat `diajukan` | pengajuan mixin |
@@ -286,13 +286,13 @@ Semua 21 command, 32 query khusus, 6 operasi pola «CRUDL», dan 2 operasi penga
 | AB-PRK-18 | `_cek_jam()` @constrains | `labfik.praktikum.jurnal`, `labfik.sesi` |
 | AB-PRK-19 | `get_kekurangan()` di `action_kirim()` | `labfik.praktikum.jurnal` |
 | AB-PRK-20 (O) | `sesuai_penugasan` {compute} dari `sesi.get_petugas_ditugaskan()` | `labfik.praktikum.jurnal.petugas` |
-| AB-PRK-21 (O) | `terlambat` {compute, store} dari `prk_batas_hari_jurnal` dan `waktu_kirim` pertama | `labfik.praktikum.jurnal` |
+| AB-PRK-21 (O) | `terlambat` {compute, store} dari `batas_hari_jurnal` dan `waktu_kirim` pertama | `labfik.praktikum.jurnal` |
 | AB-PRK-35 | `action_verifikasi()`, `action_kembalikan(alasan)` dengan `_cek_dosen_kelas()`; langkah 4 `action_kirim()`; `_tandai_terlaksana()` hanya dari `action_verifikasi()`; `labfik.praktikum.jurnal.riwayat` | `labfik.praktikum.jurnal` (+ `.riwayat`) |
-| AB-PRK-22 | `durasi_memenuhi` {compute}; `get_cek_monev('18')` (moda, `prk_sesi_daring_sah`, pengganti sebelum tanggal selesai periode) | jurnal, `labfik.sesi` (perluasan) |
+| AB-PRK-22 | `durasi_memenuhi` {compute}; `get_cek_monev('18')` (moda, `sesi_daring_sah`, pengganti sebelum tanggal selesai periode) | jurnal, `labfik.sesi` (perluasan) |
 | AB-PRK-23 | `_sql_constraints` unique(kelas_id); `tautan_leads` `required` | `labfik.praktikum.penilaian` |
 | ~~AB-PRK-24~~, ~~AB-PRK-25~~ | Dihapus 20 Nov 2026 bersama impor nilai | — |
 | AB-PRK-36 (O) | `_cek_rekap()` @constrains: `berkas_rekap` dan `jumlah_lengkap` diisi bersama, 0 ≤ `jumlah_lengkap` ≤ `kelas_id.jumlah_mahasiswa`; `persen_lengkap` {compute} | `labfik.praktikum.penilaian` |
-| AB-PRK-26 | `action_tetapkan()` → `get_kekurangan_penetapan()` + `penetap.job_id.punya_wewenang('mengesahkan', 'survei_kepuasan')` | `survey.survey` |
+| AB-PRK-26 | `write()` «override» survei dan butir (terkunci setelah ditetapkan); `action_tetapkan()` → `get_kekurangan_penetapan()` + `penetap.job_id.punya_wewenang('mengesahkan', 'survei_kepuasan')` | `survey.survey` |
 | AB-PRK-27 (O) | `action_batalkan_penetapan()`: hanya sebelum `tanggal_buka` | `survey.survey` |
 | AB-PRK-28 | `access_mode = 'public'`, tanpa `partner_id`; `_create_answer()` «override» cek masa buka dan menolak pengguna yang tidak publik (bukan uji coba KaLab) | `survey.survey` |
 | AB-PRK-29 | `_cek_setelah_tutup()` @constrains (tutup terlewati, `answer_done_count` > 0) + unique(survey_id); `_cek_baris_lengkap()` RTL | evaluasi survei, RTL |
@@ -448,12 +448,12 @@ Ditambahkan 20 November 2026 untuk catatan bimbingan Pak Widi 19 November 2026 (
 | `labfik.praktikum.kesiapan` (+ `.butir` E) | ✓ | **✓** | — | — | — | — | UC-PRK-11, 12 |
 | `labfik.praktikum.jurnal` (+ `.petugas`, `.logbook`, `.riwayat` E) | ✓ | **✓** | ✓ per status | — | — | Laporan pelaksanaan (O) | UC-PRK-13, 29 |
 | `labfik.praktikum.penilaian` | ✓ | ✓ | — | — | — | — | UC-PRK-17 |
-| `res.config.settings` | — | ◐ | — | — | — | — | UC-PRK-28 |
+| `labfik.praktikum.pengaturan` | — | ✓ | — | — | — | — | UC-PRK-28 |
 | `survey.survey`, `survey.question` | ◐ | ◐ | — | — | — | Laporan survei (UC-PRK-25) | UC-PRK-19–22, 25 |
 | `labfik.praktikum.evaluasi.survei` (+ `.kesimpulan`, `.rtl` E) | ✓ | **✓** | — | — | — | — | UC-PRK-23, 24 |
 | `labfik.praktikum.monev` | — | — | — | — | — | Status monev (HTML), laporan bukti (PDF) | UC-PRK-26, 27 |
 
-`labfik.praktikum.monev` adalah AbstractModel tanpa tabel, jadi tidak bisa punya list atau pivot; status monev cukup laporan QWeb dari `get_status()`. Formulir survei untuk responden (UC-PRK-22) memakai halaman publik bawaan addon `survey`.
+`labfik.praktikum.monev` adalah wizard (TransientModel) untuk memilih periode dan tanggal acuan; status monev cukup laporan QWeb dari `get_status()`. Formulir survei untuk responden (UC-PRK-22) memakai halaman publik bawaan addon `survey`.
 
 ### 11.3 Alasan view tambahan
 
@@ -552,3 +552,19 @@ Peninjau kedua membaca naskah tanpa konteks; setiap temuannya diverifikasi ke na
 | Tombol *Nilai Efektivitas* tampil sebelum survei berikutnya dievaluasi | `invisible`; screenshot 08 diambil ulang |
 
 Tidak diubah: verifikasi oleh koordinator (P11) tidak ditambahkan karena laboran dapat memperbarui dosen kelas (KF-PRK-01); rekaman konflik tetap dari penolakan dan sesi yang dipindah, karena bentrok yang dicegah saat pengajuan tidak pernah menjadi konflik jadwal.
+
+### 11.10 Audit independen kedua (25 November 2026, malam)
+
+Setiap temuan diverifikasi sebelum diubah (kode Odoo 17.0, naskah, instrumen, wawancara).
+
+| Temuan | Perbaikan |
+|---|---|
+| **KaLab tidak bisa menyimpan pengaturan**: `res.config.settings.execute()` menolak selain admin Odoo | `labfik.praktikum.pengaturan`, satu rekaman, tulis hanya grup KaLab |
+| **Kelas susulan menggugurkan C1**: jadwal dicabut lalu disahkan ulang mengganti tanggal publikasi semua sesi | `tanggal_publikasi` Sesi {compute} = pengesahan pertama sejak sesi itu ada (AB-PRK-06); diuji di BB-07 |
+| Perubahan disetujui saat jurnal sudah terkirim | AB-PRK-12 diperiksa dua kali; ditulis juga di naskah |
+| Isi modul terbit dan survei ditetapkan masih bisa diubah | `write()` «override» (AB-PRK-08, 26) |
+| Status Monev tanpa tempat memilih periode dan tanggal acuan | TransientModel dengan `action_lihat()`, `action_terbitkan_bukti()` |
+| Dasar AB-PRK-10 salah rujuk (P3, P12 tidak menyebut KaLab) | P19; KaLab untuk sementara |
+| S3 tanpa syarat populasi | Ditambahkan |
+
+Tidak diubah: KF-PRK-46 tetap Inti (alurnya terputus bila sesi tetap terbaca ditunda; definisi Inti di 2.2.2 disamakan dengan brief). KF-PRK-07 tetap KaLab (UC-02 Tata Kelola, Pengelola Lab).

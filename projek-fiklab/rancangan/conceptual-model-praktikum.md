@@ -244,7 +244,7 @@ Perubahan 20 Nov 2026 (wawancara KaLab):
 | `/is_terpublikasi`, `/is_ditunda`, `/is_terlewat`, `/berasisten`, `/memenuhi_*` di Sesi | Membutuhkan PenetapanJadwal, PerubahanSesi, Jurnal (di `labfik_praktikum`) dan Penugasan (di `labfik_sdm`). Jadi field `compute` ini ditambahkan **oleh `labfik_praktikum`** lewat `_inherit = 'labfik.sesi'`, bukan di Core. Hanya `is_diganti` yang bisa dihitung di Core. Lihat isu terbuka no. 2 |
 | Survei, ButirSurvei, Respons, Jawaban | `survey.survey` (+ `labfik.criteria.mixin`), `survey.question` (+ `aspek`), `survey.user_input` dan `survey.user_input.line` bawaan addon `survey` |
 | EvaluasiSurvei, KesimpulanAspek, RTL | Model baru `labfik.praktikum.*`; RTL One2many dari evaluasi |
-| PengaturanPraktikum | `res.config.settings` + `ir.config_parameter` |
+| PengaturanPraktikum | `labfik.praktikum.pengaturan` (satu rekaman) |
 | Bahan | Many2one ke `labfik.bahan` (Core C-13) |
 
 ---

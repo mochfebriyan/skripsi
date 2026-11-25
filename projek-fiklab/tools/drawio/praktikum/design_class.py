@@ -180,7 +180,7 @@ def stack(page, columns, specs, top=60, gap=50):
 
 LEG = ("<b>Notasi</b> (Wazlawick 2024, §13.6; CLAUDE.md bagian 5)<br>"
        "• «AbstractModel» (nama miring) = <i>mixin</i> tanpa tabel; segitiga kosong = <code>_inherit = [mixin, …]</code>.<br>"
-       "• «Odoo» = model bawaan; «Core» / «SDM» = model addon lain yang dipakai; kelas tanpa stereotype = model baru milik modul. "
+       "• «TransientModel» = wizard, data sementara. «Odoo» = model bawaan; «Core» / «SDM» = model addon lain yang dipakai; kelas tanpa stereotype = model baru milik modul. "
        "Segitiga kosong berlabel «_inherit» = <code>_inherit</code> tanpa <code>_name</code> baru (perluasan model milik addon lain).<br>"
        "• Panah terbuka = Many2one/Many2many berarah, label = nama field + multiplisitas. Belah ketupat hitam = One2many + "
        "Many2one (anak ikut terhapus). Putus-putus = field/rujukan <code>compute</code> atau pemanggilan method.<br>"
@@ -225,7 +225,7 @@ S = {
              "# _compute_is_diganti()"], 340, "core"),
     "rng": (core("labfik.ruang", "Ruang Lab [M]"), ["+ kode, name: Char", "+ kapasitas: Integer"], [], 240, "core"),
     "sesx": (cm("labfik.sesi", "Sesi diperluas [T]", stereo=f10("{_inherit: labfik.sesi} di labfik_praktikum")),
-             ["+ is_terpublikasi: Boolean {compute, search} (AB-PRK-06)", "+ is_ditunda: Boolean {compute, search}",
+             ["+ is_terpublikasi: Boolean {compute, search} (AB-PRK-06)", "+ tanggal_publikasi: Date {compute} (AB-PRK-06)", "+ is_ditunda: Boolean {compute, search}",
               "+ is_terlewat: Boolean {compute, search}", "+ berasisten: Boolean {compute}",
               "+ melebihi_kapasitas: Boolean {compute}", "+ memenuhi_pkg15 … pkg18: Boolean {compute, search}"],
              ["@model + cari_bentrok(ruang, tanggal, jam_mulai,", "&nbsp;&nbsp;&nbsp;jam_selesai, kecuali): list (AB-PRK-01, luring)",
@@ -388,7 +388,7 @@ S = {
              "<i>_sql_constraints: unique(mata_kuliah_id,</i>", "<i>&nbsp;&nbsp;&nbsp;periode_id, nomor_versi)</i>"],
             ["+ action_terbitkan() (AB-PRK-07, 08, 09)", "@model + get_berlaku(mata_kuliah, tanggal): modul",
              "# _cek_koordinator(employee): bool (AB-PRK-09)", "# _cek_isi() @constrains (AB-PRK-08)",
-             "+ unlink() «override» (hanya draf)"], 360, "c"),
+             "+ write(), unlink() «override» (hanya draf, AB-PRK-08)"], 360, "c"),
     "msw": (cm("labfik.praktikum.modul.software", "Kebutuhan Software [T]"),
             ["+ name: Char", "+ versi: Char", "+ berbayar: Boolean = False"], [], 280, "c"),
     "mbh": (cm("labfik.praktikum.modul.bahan", "Kebutuhan Bahan [T]"), ["+ pertemuan_ke: Integer", "+ jumlah_per_mahasiswa: Float"], [], 280, "c"),
@@ -449,9 +449,9 @@ S = {
             ["+ employee_id: hr.employee", "+ peran: Selection {asisten, laboran}", "+ kelas_id / ruang_id (sasaran)",
              "+ berlaku_mulai, berlaku_sampai: Date", "<i>surat_tugas_id.state = disahkan</i>"], [], 280, "core"),
     "kls": (core("labfik.kelas", "Kelas [M] · rincian: DCD-1"), ["<i>dosen_ids, dosen_koordinator_id</i>"], [], 280, "core"),
-    "cfg": (odoo("res.config.settings", "Pengaturan Praktikum", "{_inherit} di labfik_praktikum"),
-            ["+ prk_ambang_durasi: Float (%)", "+ prk_batas_hari_jurnal: Integer", "+ prk_sesi_daring_sah: Boolean",
-             "<i>config_parameter → ir.config_parameter</i>"], [], 280, "odoo"),
+    "cfg": (cm("labfik.praktikum.pengaturan", "Pengaturan Praktikum [M] · satu rekaman"),
+            ["+ ambang_durasi: Float (%) = 80", "+ batas_hari_jurnal: Integer = 2", "+ sesi_daring_sah: Boolean = True"],
+            ["@model + get_pengaturan()"], 280, "c"),
     "jur": (cm("labfik.praktikum.jurnal", "Jurnal Sesi [T]", "evidence"),
             ["+ jam_mulai_aktual, jam_selesai_aktual: Float", "+ topik: Text", "+ jumlah_hadir: Integer",
              "+ tautan_presensi: Char [0..1]", "+ kendala: Text [0..1]",
@@ -522,7 +522,7 @@ p.notes.append(("<b>Urutan tetap</b> <code>action_kirim()</code>: 1. state draf;
     "<code>_beri_tahu_pengirim()</code> (O). Riwayat Jurnal = PengirimanJurnal + PemeriksaanJurnal CM (kejadian berulang).<br>"
     "• <code>sesuai_penugasan</code> membaca <code>sesi.get_petugas_ditugaskan()</code> (asisten lewat kelas, laboran lewat ruang, "
     "Surat Tugas disahkan dan berlaku pada tanggal sesi). Hanya penanda (AB-PRK-20).<br>"
-    "• <code>terlambat</code>, <code>durasi_memenuhi</code> membaca pengaturan dari <code>ir.config_parameter</code>. "
+    "• <code>terlambat</code>, <code>durasi_memenuhi</code> membaca <code>pengaturan.get_pengaturan()</code> (bukan <code>res.config.settings</code>, yang hanya bisa disimpan admin Odoo). "
     "Rekap kelengkapan (O): 0 ≤ jumlah_lengkap ≤ kelas.jumlah_mahasiswa, berkas dan jumlah diisi bersama; tanpa NIM, nama, "
     "atau nilai individu (AB-PRK-36, KNF-PRK-03).", 230))
 pages.append(p)
@@ -542,10 +542,11 @@ S = {
              "<i>&nbsp;&nbsp;&nbsp;answer_done_count, access_mode = public (anonim)</i>"],
             ["+ action_tetapkan() (AB-PRK-26)", "+ action_batalkan_penetapan() (O, AB-PRK-27)",
              "+ get_kekurangan_penetapan(): list (AB-PRK-26)", "+ get_rekap(): dict", "+ get_survei_berikutnya(): survey.survey",
-             "# _cek_k1(tanggal) … _cek_k4(tanggal) «override»", "&nbsp;&nbsp;&nbsp;(AB-PRK-34)", "# _create_answer() «override» (AB-PRK-28)", "+ unlink() «override» (hanya draf, AB-PRK-31)"], 440, "odoo"),
+             "# _cek_k1(tanggal) … _cek_k4(tanggal) «override»", "&nbsp;&nbsp;&nbsp;(AB-PRK-34)", "# _create_answer() «override» (AB-PRK-28)", "+ write(), unlink() «override»", "&nbsp;&nbsp;&nbsp;(hanya draf, AB-PRK-26, 31)"], 440, "odoo"),
     "q": (odoo("survey.question", "Butir Survei", "{_inherit} di labfik_praktikum"),
           ["+ aspek: Selection {alat, bahan, layanan,", "&nbsp;&nbsp;&nbsp;keselamatan, akses, pengalaman_belajar}",
-           "+ rerata: Float {compute}", "<i>bawaan: title, question_type, sequence</i>"], [], 340, "odoo"),
+           "+ rerata: Float {compute}", "<i>bawaan: title, question_type, sequence</i>"],
+          ["+ write(), unlink() «override» (AB-PRK-26)"], 340, "odoo"),
     "ui": (odoo("survey.user_input", "Respons (bawaan, tanpa perluasan)"), ["<i>state, create_date; tanpa partner dan email</i>"],
            [], 340, "odoo"),
     "uil": (odoo("survey.user_input.line", "Jawaban (bawaan)"), ["<i>value_numerical_box / value_text_box, …</i>"], [], 340, "odoo"),
@@ -563,9 +564,10 @@ S = {
              "+ penilai_id: hr.employee [0..1] (readonly)", "+ tanggal_nilai: Date [0..1] (readonly)",
              "+ status: Selection {terbuka, dinilai} {compute}"],
             ["# _cek_baris_lengkap() @constrains (AB-PRK-29)"], 360, "c"),
-    "mon": (am("labfik.praktikum.monev", "Status Monev Praktikum [R] (layanan, tanpa tabel)"), ["<i>(tidak menyimpan data)</i>"],
-            ["@model + get_status(periode, tanggal_acuan): dict", "@model + terbitkan_laporan_bukti(periode,",
-             "&nbsp;&nbsp;&nbsp;tanggal_acuan): report", "@model # _persentase(pkg, periode,", "&nbsp;&nbsp;&nbsp;tanggal_acuan): dict (AB-PRK-32)",
+    "mon": (cm("labfik.praktikum.monev", "Status Monev Praktikum [R] (wizard)", stereo="«TransientModel»"),
+            ["+ tanggal_acuan: Date = hari ini"],
+            ["+ action_lihat(): report (UC-PRK-26)", "+ action_terbitkan_bukti(): report (UC-PRK-27)",
+             "@model + get_status(periode, tanggal_acuan): dict", "@model # _persentase(pkg, periode,", "&nbsp;&nbsp;&nbsp;tanggal_acuan): dict (AB-PRK-32)",
              "@model # _status_pkg19(periode): dict (AB-PRK-33)",
              "@model # _status_pkg20(periode,", "&nbsp;&nbsp;&nbsp;tanggal_acuan): dict (AB-PRK-34)"], 340, "new"),
     "evr": EVR,
@@ -579,10 +581,11 @@ S = {
 }
 for k, w in (("cri", 345), ("per", 240), ("mon", 345), ("srv", 370), ("q", 370), ("ui", 345), ("uil", 345), ("evs", 350), ("ksa", 230), ("rtl", 350)):
     S[k] = (*S[k][:3], w, S[k][4])
-put(p, S, {"cri": (40, 60), "per": (40, ("cri", 40)), "mon": (40, ("per", 40)), "srv": (480, 60),
+put(p, S, {"cri": (40, 60), "per": (40, ("cri", 40)), "mon": (40, ("per", 60)), "srv": (480, 60),
            "evr": (970, 60), "evs": (970, ("evr", 55)), "ksa": (970, ("evs", 55)), "rtl": (970, ("ksa", 45)), "v-frm": (970, ("rtl", 45))})
 sb = p.geo["srv"][1] + p.geo["srv"][3]
 put(p, S, {"rses": (40, ("mon", 60)), "rpnl": (195, ("mon", 60)), "ui": (40, ("rses", 45)), "uil": (40, ("ui", 60))})
+p.e("mon-per", "mon", "per", NAV, "*", "periode_id 1", exit=((p.mid("per")[0] - p.geo["mon"][0]) / p.geo["mon"][2], 0), entry=(0.5, 1))
 p.e("mon-ses", "mon", "rses", DER, None, "PKG-15–18", **p.vt("mon", "rses", p.mid("rses")[0]))
 p.e("mon-pnl", "mon", "rpnl", DER, None, "PKG-19", **p.vt("mon", "rpnl", p.mid("rpnl")[0]))
 p.cls("q", *S["q"][:3], 480, p.mid("uil")[1] - 75, *S["q"][3:])
