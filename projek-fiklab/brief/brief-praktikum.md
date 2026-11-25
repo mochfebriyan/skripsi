@@ -18,6 +18,7 @@
 - **Benang merah:** setiap sesi praktikum bisa ditelusuri dari **rencana → kesiapan → pelaksanaan → penilaian**, direkam saat terjadi oleh orang yang bertugas, bukan dikumpulkan menjelang monev atau untuk keperluan honor saja.
 - **Status:** keenam package sudah dianalisis (Langkah 0) dan rancangan TO-BE sudah sampai Langkah 10 (design class diagram, 16 Nov 2026), lalu disesuaikan dengan jawaban wawancara KaLab (20 Nov 2026). Belum ada kode. Jawaban wawancara sebagian besar berupa **arahan tata kelola yang dianjurkan**, bukan uraian praktik saat ini (Panduan Validasi di lembar wawancara); kondisi *as-is* tetap bersumber dari studi dokumen.
 - **Usulan judul (draf, perlu persetujuan Pak Widi):** Kustomisasi Modul Odoo untuk Pengelolaan Pelaksanaan Praktikum Berbasis Instrumen Monev Laboratorium (Studi Kasus: Laboratorium FIK UPN "Veteran" Jakarta) **[KONFIRMASI]**
+- **Judul yang dipakai naskah sejak 25 November 2026 (usulan, perlu persetujuan Pak Widi):** Pengembangan Modul Odoo untuk Pelaksanaan Praktikum Berbasis Instrumen Monev pada Laboratorium FIK UPN "Veteran" Jakarta (13 kata dan tiga baris, sesuai batas template, sepola dengan judul Febriyan).
 
 ## Indikator yang dipegang
 

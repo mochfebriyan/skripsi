@@ -74,7 +74,7 @@ Bukti dukung: (1) *checklist* sebelum sesi, (2) uji fungsi, (3) status kalibrasi
 
 ## 2. Aturan "memenuhi"
 
-Satu sesi yang dilaksanakan (Sesi dengan Jurnal Sesi terkirim, PKG-18) dinyatakan **memenuhi** bila keempat cek lolos.
+Satu sesi yang dilaksanakan (Sesi luring yang jurnalnya **diverifikasi** dosen kelas, PKG-18; sejak 20 Nov 2026, sesi daring dikecualikan 25 Nov 2026) dinyatakan **memenuhi** bila keempat cek lolos.
 
 | Cek | Arti | Cek oleh sistem | Cek oleh penilai |
 |---|---|---|---|
