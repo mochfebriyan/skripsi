@@ -42,6 +42,7 @@ class Sesi:
     moda: str = "luring"
     state: str = "terjadwal"
     asal: object = None
+    sejak: int = 0                # jumlah pengesahan saat sesi dibangkitkan
 
     @property
     def waktu_mulai(self):
@@ -149,7 +150,7 @@ class Praktikum:
         self.ambang, self.batas_hari, self.daring_sah = ambang, batas_hari, daring_sah
         self.kelas, self.sesi, self.modul, self.pengajuan = [], [], [], []
         self.kesiapan, self.jurnal, self.penilaian, self.survei = {}, {}, {}, []
-        self.jadwal, self.tgl_sah = None, None
+        self.jadwal, self.sah = None, []       # sah: riwayat tanggal pengesahan
 
     # ---------- jadwal (AB-01..06)
     def bentrok(self, ruang, tgl, mulai, selesai, kecuali=()):
@@ -182,6 +183,8 @@ class Praktikum:
                 warn.append(k)
             if k not in self.kelas:
                 self.kelas.append(k)
+            for c in calon:
+                c.sejak = len(self.sah)
             self.sesi += calon
             baru += calon
         return baru, warn
@@ -193,7 +196,12 @@ class Praktikum:
 
     def sahkan_jadwal(self, tgl):
         perlu(self.jadwal == "diajukan", "AB-PRK-05")
-        self.jadwal, self.tgl_sah = "disahkan", tgl
+        self.jadwal = "disahkan"
+        self.sah.append(tgl)
+
+    def publikasi(self, s):
+        """Tanggal pengesahan pertama sejak sesi itu dibangkitkan; tetap walau jadwal dicabut lalu disahkan ulang (AB-PRK-06)."""
+        return self.sah[s.sejak] if self.terpublikasi and len(self.sah) > s.sejak else None
 
     def cabut_jadwal(self):
         self.jadwal = "dicabut"
@@ -375,7 +383,8 @@ class Praktikum:
     def cek15(self, s):
         m = self.berlaku(s.kelas.mk, s.tgl)
         g = []
-        if not (self.terpublikasi and self.tgl_sah < s.tgl):
+        t = self.publikasi(s)
+        if not (t and t < s.tgl):
             g.append("C1")
         if s.moda == "luring" and s.state != "batal":     # sesi daring dan Batal tidak memakai ruang
             lain = [x for x in self.sesi if x is not s and x.moda == "luring" and x.state != "batal"]

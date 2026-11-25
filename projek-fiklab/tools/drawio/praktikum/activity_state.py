@@ -561,7 +561,7 @@ s3.v("eva", "Dievaluasi<br><font style='font-size:10px;font-weight:normal'>(K3 l
 s3.v("sel", "Siklus Selesai<br><font style='font-size:10px;font-weight:normal'>(K4 lengkap)</font>", STATE_T, 1190, 225, 160, 50)
 s3.v("f1", "", ST["final"], 1256, 380, 28, 28)
 s3.e("t0", "init", "dra", "buat", style=TR)
-s3.e("t1", "dra", "tet", "tetapkan [enam aspek ∧ butir terbuka<br>∧ target respons ∧ jabatan berwenang]", [(205, 170), (550, 170)], style=TR, exit=(0.5, 0), entry=(0.5, 0))
+s3.e("t1", "dra", "tet", "tetapkan [enam aspek ∧ butir terbuka ∧ populasi<br>∧ target respons ∧ jabatan berwenang]", [(205, 170), (550, 170)], style=TR, exit=(0.5, 0), entry=(0.5, 0))
 s3.e("t2", "tet", "dra", "batalkan penetapan<br>[sebelum tanggal buka] *", [(550, 330), (205, 330)], style=TRN, exit=(0.5, 1), entry=(0.5, 1))
 s3.e("t3", "tet", "eva", "catat evaluasi + RTL<br>[tanggal tutup terlewati ∧ ada respons]", style=TR, exit=(1, 0.5), entry=(0, 0.5))
 s3.e("t4", "eva", "sel", "nilai efektivitas semua RTL<br>[survei periode berikutnya dievaluasi]", style=TR, exit=(1, 0.5), entry=(0, 0.5))

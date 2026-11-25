@@ -183,7 +183,7 @@ C = create, R = retrieve, U = update, D = delete, L = list. **X** = tidak diizin
 
 Catatan:
 1. Mata Kuliah dan Kelas hanya bisa dihapus bila belum dipakai Sesi; selebihnya diarsipkan.
-2. Sesi hanya terhapus lewat impor ulang selama jadwal periode tidak sedang diajukan atau disahkan dan Sesi belum punya jurnal (AB-PRK-04; aturan pakai bersama Sesi, kontrak Core C-9).
+2. Sesi hanya terhapus lewat impor ulang selama jadwal periode tidak sedang diajukan atau disahkan dan Sesi belum dirujuk rekaman lain (AB-PRK-04; aturan pakai bersama Sesi, kontrak Core C-9).
 3. Rekaman bukti tidak dihapus, hanya dikoreksi, dan setiap koreksi terlacak (KNF-PRK-07, KF-PRK-44).
 4. Respons survei anonim tidak diubah atau dihapus oleh lab.
 

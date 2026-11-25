@@ -159,7 +159,12 @@ def _():
     assert p.terpublikasi
     p.cabut_jadwal()
     assert not p.terpublikasi
+    c = Kelas("C", "web", 9, ("dosa",), "dosa")
+    p.impor([(c, SEN, 15, 17, "R")])               # kelas susulan
     p.ajukan_jadwal()          # setelah dicabut boleh disusun ulang
+    p.sahkan_jadwal(SEN + timedelta(weeks=3))
+    assert p.publikasi(S(p, a, 1)) == SAH and not p.cek15(S(p, a, 1))     # sesi lama tetap memenuhi C1
+    assert "C1" in p.cek15(S(p, c, 1)) and "C1" not in p.cek15(S(p, c, 6))
 
 
 @bb("BB-08")

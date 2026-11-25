@@ -74,7 +74,7 @@ Catatan:
 |---|---|---|---|---|---|---|
 | KF-PRK-12 | Dosen koordinator MK dapat **menerbitkan Versi Modul** per MK per periode: berkas atau tautan modul, nomor versi, berkas rubrik, daftar *software* (nama, versi minimal, bebas/berbayar), daftar bahan per pertemuan (nama, jumlah), dan **catatan revisi** (wajib untuk versi kedua dan seterusnya). Penerbitan oleh koordinator MK dicatat sebagai **persetujuan modul** (penerbit dan tanggal terbit; wawancara P4, P5) | Dosen | `labfik.praktikum.modul` | PKG-15 C4; PKG-16 S3; PKG-17 B1; PKG-19 P2 | E | W |
 | KF-PRK-13 | Sistem menjaga **satu versi berlaku** per MK per periode; saat versi baru terbit, versi lama berstatus *diganti* | Sistem | `labfik.praktikum.modul` | PKG-15 C4, ISO 7.2.1.3 | H | W |
-| KF-PRK-14 | Dosen, Asisten, dan Laboran dapat **membuka Versi Modul berlaku** untuk MK yang diampu atau diasistensi sebelum sesi | Dosen, Asisten, Laboran | `labfik.praktikum.modul` | PKG-15 C4 ("dapat diakses") | E | W |
+| KF-PRK-14 | Dosen, Asisten, dan Laboran dapat **membuka Versi Modul berlaku** untuk MK yang diampu, diasistensi, atau diperiksa kesiapannya sebelum sesi | Dosen, Asisten, Laboran | `labfik.praktikum.modul` | PKG-15 C4 ("dapat diakses") | E | W |
 
 Akses modul oleh praktikan: **lewat LeADS UPNVJ** (keterangan Herrens, 14 Nov 2026), bukan lewat sistem lab. Versi Modul menyimpan tautan LeADS atau berkasnya; sistem lab tidak membagikan modul ke praktikan.
 
@@ -130,7 +130,7 @@ Akses modul oleh praktikan: **lewat LeADS UPNVJ** (keterangan Herrens, 14 Nov 20
 | KF-PRK-40 | Sistem menghitung **persentase kelas berbukti** PKG-19 (kelas dengan tautan dan rubrik ÷ seluruh kelas); bila rekap kelengkapan diisi (KF-PRK-55), juga **persentase indikatif per praktikan** (Σ jumlah lengkap ÷ Σ jumlah mahasiswa kelas berrekap). Skor PKG-19 tetap ditetapkan penilai setelah memeriksa LeADS | Sistem | [R] | PKG-19 | H | W |
 | KF-PRK-41 | Sistem menampilkan **kriteria tertinggi K1–K4** PKG-20 yang lengkap secara data untuk survei periode itu dan periode sebelumnya, dengan tautan bukti | Sistem | `labfik.criteria.mixin` | PKG-20 | H | W |
 | KF-PRK-42 | KaLab dapat **menerbitkan laporan bukti** per indikator per periode sebagai PDF (ringkasan skor/kriteria, daftar unit, tautan rekaman) untuk diserahkan ke penilai | KaLab | [R] QWeb | Semua ("bukti dapat diverifikasi") | E | W |
-| KF-PRK-43 | KaLab dapat mengatur **pengaturan modul**: ambang durasi minimal sesi, batas hari pengisian jurnal, sah tidaknya sesi daring (batas lulus PKG-19 dihapus 20 Nov 2026 bersama impor nilai) | KaLab | Pengaturan | PKG-18 C3 | E | W |
+| KF-PRK-43 | KaLab dapat mengatur **pengaturan modul**: ambang durasi minimal sesi, batas hari pengisian jurnal, sah tidaknya sesi daring (batas lulus PKG-19 dihapus 20 Nov 2026 bersama impor nilai) | KaLab | Pengaturan | PKG-18 C2–C3 | E | W |
 | KF-PRK-44 | Sistem mencatat **jejak audit** perubahan field penting dan menolak penghapusan rekaman bukti | Sistem | `mail.thread`, `labfik.evidence.mixin` | Keterlacakan bukti | H | W |
 
 ### H. Ditemukan di Langkah 5 (tabel status × transisi)
