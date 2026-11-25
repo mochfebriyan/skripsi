@@ -116,7 +116,7 @@ Nama model mengikuti pola `labfik.praktikum.*` (kontrak Core bagian 5) dan nama 
 1. `state` harus `diajukan`.
 2. `_cek_wewenang(pemutus)` → `pemutus.job_id.punya_wewenang('mengesahkan', self._jenis_pengajuan())` (AB-PRK-10). Pemutus = `hr.employee` pengguna.
 3. Bila `hasil = ditolak`: `alasan` wajib (AB-PRK-10); tulis `state`, `pemutus_id`, `tanggal_putus`, `alasan_tolak`, `karena_bentrok`; ke langkah 7.
-4. `_sebelum_disetujui(pengganti)` {hook}: cek bentrok (AB-PRK-01) dan, untuk perubahan, Sesi masih `terjadwal` (AB-PRK-12).
+4. `_sebelum_disetujui(pengganti)` {hook}: cek bentrok (AB-PRK-01) dan, untuk perubahan, Sesi masih `terjadwal` tanpa jurnal (AB-PRK-12).
 5. Tulis `state = disetujui`, `pemutus_id`, `tanggal_putus`.
 6. `_efek_disetujui(pengganti)` {hook}.
 7. `_beri_tahu()` (O, KF-PRK-49).
@@ -132,7 +132,7 @@ Diperbarui 20 Nov 2026 (wawancara P11, AB-PRK-35). Ketiganya method biasa di `la
 
 `action_kirim()`:
 1. `state = draf`; `_cek_sesi()`: Sesi `terjadwal`, `is_terpublikasi`, `tanggal ≤ hari ini` (AB-PRK-17).
-2. `get_kekurangan()` kosong: presensi dosen dan laboran, asisten bila `sesi_id.berasisten`, `jumlah_hadir`, `modul_id`, ≥ 1 log book (AB-PRK-19).
+2. `get_kekurangan()` kosong: presensi dosen dan laboran, asisten bila `sesi_id.berasisten`, `jumlah_hadir`, `topik`, `modul_id`, ≥ 1 log book (AB-PRK-19).
 3. Tulis `state = terkirim`, `pengirim_id`; `waktu_kirim` hanya diisi pada pengiriman pertama (dasar `terlambat`, AB-PRK-21 [ASUMSI]); `_catat_riwayat('kirim')`.
 4. Bila `_cek_dosen_kelas(pengirim)`: langsung `action_verifikasi()` (V2 UC-PRK-13).
 
@@ -151,7 +151,7 @@ Diperbarui 20 Nov 2026 (wawancara P11, AB-PRK-35). Ketiganya method biasa di `la
 | Model | Hook / abstract | Isi |
 |---|---|---|
 | `labfik.praktikum.jadwal` (approval) | `_jenis_dokumen()` | `jadwal_praktikum` |
-| | `_cek_kelengkapan()` | setiap Kelas periode itu punya Sesi (AB-PRK-05) |
+| | `_cek_kelengkapan()` | setiap Kelas periode itu punya Sesi, jumlah mahasiswa, dan dosen kelas (AB-PRK-05) |
 | | `_dokumen_diganti()` | tidak diisi (satu aktif per periode, `_cek_satu_aktif_per_periode()`; jadwal yang dicabut disusun ulang sebagai rekaman baru) |
 | | `_setelah_disahkan()` | **tidak diisi**: `is_terpublikasi` Sesi dihitung dari `state` jadwal |
 | `kesiapan`, `jurnal`, `penilaian`, `evaluasi.survei` (evidence) | `_boleh_dikoreksi()` | kesiapan dan penilaian selalu boleh; jurnal hanya saat `draf` (belum dikirim atau dikembalikan). Jurnal terkirim diperbaiki lewat pengembalian oleh dosen kelas (wawancara P11); jurnal diverifikasi hanya dikoreksi grup KaLab lewat `action_koreksi()` beralasan **[USULAN PENULIS]** |
@@ -232,7 +232,7 @@ Diperbarui 20 Nov 2026 (wawancara P11, AB-PRK-35). Ketiganya method biasa di `la
 | Operasi SSD | Method / ORM |
 |---|---|
 | `buat_survei` | `survey.survey.create()` |
-| `simpan_butir_survei` | `write({'question_ids': [...]})` |
+| `simpan_butir_survei` | `write({'question_and_page_ids': [...]})` |
 | `rincian_survei` | `read()` |
 | `cek_kelengkapan_survei` | `get_kekurangan_penetapan()` |
 | `tetapkan_survei` | `action_tetapkan()` |
@@ -266,18 +266,18 @@ Semua 21 command, 32 query khusus, 6 operasi pola «CRUDL», dan 2 operasi penga
 
 | AB | Mekanisme | Tempat |
 |---|---|---|
-| AB-PRK-01 | `cari_bentrok()` (Sesi `terjadwal` bermoda `luring` + pemakaian `disetujui`) dipanggil `action_pratinjau()`, `_cek_jam_bentrok()` @constrains, dan *hook* `_sebelum_disetujui()` | `labfik.sesi` (perluasan), impor, pemakaian, perubahan |
+| AB-PRK-01 | `cari_bentrok()` (Sesi bermoda `luring` yang tidak `batal` + pemakaian `disetujui`) dipanggil `action_pratinjau()`, `_cek_jam_bentrok()` @constrains, dan *hook* `_sebelum_disetujui()` | `labfik.sesi` (perluasan), impor, pemakaian, perubahan |
 | AB-PRK-02 | `_cek_pertemuan_unik()` @constrains (Sesi tanpa `sesi_asal_id`); `_bangkitkan_sesi()` memberi jenis UTS/UAS pada pertemuan 8 dan 16 | `labfik.sesi` (Core), impor |
 | AB-PRK-03 | `melebihi_kapasitas` {compute}; status baris impor; peringatan `melebihi_kapasitas` pemakaian (`jumlah_peserta` > `ruang_id.kapasitas`) | `labfik.sesi` (perluasan), impor, `labfik.praktikum.pemakaian` |
-| AB-PRK-04 | `_cek_terkunci(periode, kelas)`: terkunci bila periode punya jadwal `diajukan`/`disahkan` atau Sesi kelas sudah berjurnal; `unlink()` «override» Sesi | impor, `labfik.sesi` (perluasan) |
-| AB-PRK-05 | `_cek_kelengkapan()` + `_cek_satu_aktif_per_periode()` @constrains (paling banyak satu jadwal berstatus `draf`/`diajukan`/`disahkan` per periode); wewenang lewat `approval.mixin` | `labfik.praktikum.jadwal` |
+| AB-PRK-04 | `_cek_terkunci(periode, kelas)`: terkunci bila periode punya jadwal `diajukan`/`disahkan` ; Sesi yang sudah dirujuk jurnal, kesiapan, atau perubahan dilewati (FK `ondelete=restrict`); `unlink()` «override» Sesi | impor, `labfik.sesi` (perluasan) |
+| AB-PRK-05 | `_cek_kelengkapan()` (Sesi, `jumlah_mahasiswa`, `dosen_ids`) + `_cek_satu_aktif_per_periode()` @constrains (paling banyak satu jadwal berstatus `draf`/`diajukan`/`disahkan` per periode); wewenang lewat `approval.mixin` | `labfik.praktikum.jadwal` |
 | AB-PRK-06 | `is_terpublikasi` {compute, search}; `tanggal_publikasi` {related} | `labfik.sesi` (perluasan), jadwal |
 | AB-PRK-07 | `action_terbitkan()` mengganti versi `berlaku` lama | `labfik.praktikum.modul` |
 | AB-PRK-08 | `_cek_isi()` @constrains + `_sql_constraints` unique(MK, periode, nomor_versi) | `labfik.praktikum.modul` |
 | AB-PRK-09 | `_cek_koordinator()` di `action_terbitkan()` + *record rule* grup dosen; `penerbit_id` dan `tanggal_terbit` readonly = persetujuan modul | `labfik.praktikum.modul` |
 | AB-PRK-10 | `_cek_wewenang()` + alasan wajib di `action_putuskan()` | pengajuan mixin |
 | AB-PRK-11 (O) | `action_tarik()`: pengaju (atau laboran pencatat), hanya saat `diajukan` | pengajuan mixin |
-| AB-PRK-12 | `_cek_usulan()` @constrains; `_sebelum_disetujui()`; `_efek_disetujui()` | `labfik.praktikum.perubahan` |
+| AB-PRK-12 | `_cek_usulan()` @constrains (Sesi `terjadwal` tanpa jurnal); `_sebelum_disetujui()`; `_efek_disetujui()` | `labfik.praktikum.perubahan` |
 | AB-PRK-13 | `_sql_constraints` unique(sesi_id); `_cek_sesi()` @constrains (Sesi `terjadwal` dan `is_terpublikasi`; ditambahkan saat audit 16 Nov 2026); `tepat_waktu` {compute, store} | `labfik.praktikum.kesiapan` |
 | AB-PRK-14 | `get_form()` dari `sesi.get_modul_berlaku()`; `_cek_isian_kategori()` (lisensi software berbayar); bagian Alat (O): `_compute_ketersediaan_alat()` hanya memanggil `labfik.alat.check_ketersediaan_sesi()` dan tidak menulis ke `labfik.alat` (I-13) | kesiapan, butir |
 | AB-PRK-15 | `_cek_keputusan()` @constrains; `get_keputusan_tersedia()` | `labfik.praktikum.kesiapan` |
@@ -294,11 +294,11 @@ Semua 21 command, 32 query khusus, 6 operasi pola «CRUDL», dan 2 operasi penga
 | AB-PRK-36 (O) | `_cek_rekap()` @constrains: `berkas_rekap` dan `jumlah_lengkap` diisi bersama, 0 ≤ `jumlah_lengkap` ≤ `kelas_id.jumlah_mahasiswa`; `persen_lengkap` {compute} | `labfik.praktikum.penilaian` |
 | AB-PRK-26 | `action_tetapkan()` → `get_kekurangan_penetapan()` + `penetap.job_id.punya_wewenang('mengesahkan', 'survei_kepuasan')` | `survey.survey` |
 | AB-PRK-27 (O) | `action_batalkan_penetapan()`: hanya sebelum `tanggal_buka` | `survey.survey` |
-| AB-PRK-28 | `access_mode = 'public'`, tanpa `partner_id`; `_create_answer()` «override» cek masa buka | `survey.survey` |
-| AB-PRK-29 | `_cek_setelah_tutup()` @constrains + unique(survey_id); `_cek_baris_lengkap()` RTL | evaluasi survei, RTL |
+| AB-PRK-28 | `access_mode = 'public'`, tanpa `partner_id`; `_create_answer()` «override» cek masa buka dan menolak pengguna yang tidak publik (bukan uji coba KaLab) | `survey.survey` |
+| AB-PRK-29 | `_cek_setelah_tutup()` @constrains (tutup terlewati, `answer_done_count` > 0) + unique(survey_id); `_cek_baris_lengkap()` RTL | evaluasi survei, RTL |
 | AB-PRK-30 | `action_nilai_efektivitas()`: survei berikutnya `status_lab ≥ dievaluasi`; `rerata_sebelum`/`rerata_sesudah` {compute} | evaluasi survei, RTL |
 | AB-PRK-31 | `evidence.mixin.unlink()` (ditolak) + `action_koreksi()`; `unlink()` «override» master (dirujuk Sesi) | Core mixin, MK, Kelas |
-| AB-PRK-32 | `labfik.sesi.get_cek_monev(pkg)` + `monev._persentase()` | perluasan Sesi, monev |
+| AB-PRK-32 | `labfik.sesi.get_cek_monev(pkg)` + `monev._persentase(…, tanggal_acuan)` | perluasan Sesi, monev |
 | AB-PRK-33 | `penilaian.berbukti` {compute, store} + `monev._status_pkg19()` | penilaian, monev |
 | AB-PRK-34 | `criteria.mixin.get_kriteria()` + `_cek_k1()`–`_cek_k4()` | `survey.survey` |
 
@@ -354,6 +354,19 @@ Belum ada DCD sebelumnya untuk modul ini. Perubahan pada langkah sebelumnya yang
 | `labfik.praktikum.pemakaian` (DCD-2) | 5 field | + `jumlah_peserta`, `kebutuhan_fasilitas`, `melebihi_kapasitas` {compute} | R8; AB-PRK-03 |
 | `survey.survey` (DCD-5) | `jenis_responden` {praktikan, dosen, asisten} | + `pengguna_ruang` | R11 |
 
+**Perbaikan logika, 25 Nov 2026** (audit; aturan dijalankan dengan [cek_logika.py](../tools/praktikum/cek_logika.py): 52 skenario dan 13 kondisi status monev lolos):
+
+| Bagian | Sebelum | Sesudah | Alasan |
+|---|---|---|---|
+| `labfik.praktikum.modul.bahan` (DCD-3) | `jumlah_per_mahasiswa` | + `pertemuan_ke` | KF-PRK-12 dan analisis PKG-17 meminta bahan per pertemuan; tanpa ini semua sesi MK itu terhitung berbahan |
+| `labfik.praktikum.kesiapan.keputusan` (DCD-3) | wajib | `[0..1]` | Pemeriksaan tersimpan tanpa keputusan selama substitusi menunggu (AB-PRK-15, 16) |
+| `_cek_sesi()` kesiapan; `get_kekurangan()` jurnal | Semua sesi | Pemeriksaan hanya sesi luring; presensi laboran wajib hanya untuk sesi luring | Sesi daring tidak memakai ruang lab (AB-PRK-13, 19; OD-16) |
+| `labfik.sesi` perluasan (DCD-1) | — | + `@model get_jadwal_terpadu(awal, akhir)` | Laporan Jadwal (UC-PRK-10): sesi luring + pemakaian disetujui dalam satu daftar (PKG-15 bukti 1) |
+| `sesi_view_calendar` (DCD-1) | Kalender Jadwal Terpadu | Kalender Sesi | Kalender hanya memuat sesi; jadwal terpadu ada di Laporan Jadwal |
+| `labfik.praktikum.evaluasi.survei` (DCD-5) | — | + `_cek_enam_aspek()` | AB-PRK-29; PKG-20 bukti 4 |
+| `labfik.praktikum.monev` (DCD-5) | `_persentase(pkg, periode)` | + `tanggal_acuan`; + `_status_pkg20(periode, tanggal_acuan)` | AB-PRK-32, 34 |
+| `kesiapan_view_form`, `evaluasi_survei_view_form` | — | Kolom butir dilengkapi (`kondisi_baik`, `berlabel`, `bahan_pengganti_id`); kesimpulan menjadi bagian isi, bukan tab | Sesuai wireframe |
+
 **Lapisan antarmuka, 20 Nov 2026** (catatan bimbingan 19 Nov 2026; bagian 11):
 
 | Bagian | Sebelum | Sesudah | Dasar |
@@ -389,7 +402,7 @@ Belum ada DCD sebelumnya untuk modul ini. Perubahan pada langkah sebelumnya yang
 - [ ] Rekaman konflik dari impor tidak tersimpan **[ASUMSI; KONFIRMASI pembimbing]**
 - [ ] `kontrak-core-sdm.md` bagian 2.3 masih memakai 6 status Sesi. SDM cukup membaca `state` (Core); `is_terpublikasi` dan atribut hitung lain berada di `labfik_praktikum` dan tidak terbaca SDM **[KONFIRMASI Zahir]** (isu CM no. 7)
 - [ ] Data wewenang Praktikum (Kepala Laboratorium, `mengesahkan`, empat `jenis_dokumen`) dan grup `labfik_dosen`/`labfik_asisten` sudah tercatat di kontrak Core bagian 4; kontrak Core bagian 5 masih menulis *hook* `_setelah_disahkan()` "menandai Sesi terpublikasi" **[KONFIRMASI Febriyan]**
-- [ ] Kalender jadwal terpadu memakai dua calendar terpisah (Sesi dan Pemakaian) yang sama-sama bisa difilter per ruang. Menggabungkan keduanya dalam satu calendar butuh model laporan SQL (`_auto = False`) **[KONFIRMASI pembimbing]**
+- [x] Jadwal terpadu (25 Nov 2026): kalender memuat sesi, sedangkan gabungan sesi dan pemakaian disetujui ditampilkan Laporan Jadwal (`get_jadwal_terpadu()`), sehingga model laporan SQL tidak diperlukan
 - [ ] Status monev sebagai laporan QWeb HTML; bila pembimbing meminta tampilan *dashboard*, perlu satu TransientModel tambahan **[USULAN PENULIS]**
 
 ---
@@ -426,7 +439,7 @@ Ditambahkan 20 November 2026 untuk catatan bimbingan Pak Widi 19 November 2026 (
 |---|---|---|---|---|---|---|---|
 | `labfik.mata.kuliah` (Core) | ✓ | ✓ | — | — | — | — | UC-PRK-01 |
 | `labfik.kelas` (Core) | ✓ | ✓ | — | — | — | — | UC-PRK-02 |
-| `labfik.sesi` (Core + perluasan) | ✓ | ✓ | — | **✓ jadwal terpadu** | **✓ pelaksanaan per kelas** | Laporan jadwal (UC-PRK-10) | UC-PRK-03, 10, 16 |
+| `labfik.sesi` (Core + perluasan) | ✓ | ✓ | — | **✓ kalender sesi** | **✓ pelaksanaan per kelas** | Laporan jadwal (UC-PRK-10) | UC-PRK-03, 10, 16 |
 | `labfik.praktikum.jadwal` | ✓ | ✓ + tab Riwayat | ✓ per status | — | — | Jadwal resmi (UC-02 Tata Kelola) | UC-PRK-04, UC-01–06 |
 | `labfik.praktikum.impor.jadwal` (+ `.baris` E) | — | ✓ wizard | — | — | — | — | UC-PRK-03 |
 | `labfik.praktikum.pemakaian` | ✓ | ✓ | **✓ per status** | ✓ per ruang | — | — | UC-PRK-07, 08, 09 |
@@ -446,7 +459,7 @@ Ditambahkan 20 November 2026 untuk catatan bimbingan Pak Widi 19 November 2026 (
 
 | View | Model | Isi | Alasan |
 |---|---|---|---|
-| Calendar | Sesi | `date_start: tanggal`, warna per ruang, panel filter ruang dan kelas | Jadwal terpadu (UC-PRK-10, PKG-15 C2); **pengganti Gantt** |
+| Calendar | Sesi | `date_start: tanggal`, warna per ruang, panel filter ruang dan kelas | Kalender sesi (UC-PRK-10, PKG-15 C2); **pengganti Gantt**. Jadwal terpadu (sesi + pemakaian) ada di Laporan Jadwal QWeb |
 | Pivot | Sesi | Baris kelas, kolom `state`, ukuran jumlah sesi | Laporan pelaksanaan UC-PRK-16 (PKG-18): sesi terlaksana, batal, dan masih terjadwal per kelas |
 | Kanban per status | Pemakaian, Perubahan | Kolom diajukan · disetujui · ditolak · ditarik; kartu tidak bisa diseret | KaLab melihat pengajuan yang menunggu keputusan (UC-PRK-08, 15). Status hanya berubah lewat `action_putuskan()` agar cek wewenang (AB-PRK-10) tidak terlewat. Satu pola untuk semua turunan `pengajuan.mixin` |
 | Kanban per status | Jurnal | Kolom draf · terkirim · diverifikasi | Dosen melihat jurnal yang perlu diverifikasi (UC-PRK-29, AB-PRK-35) |
@@ -461,13 +474,81 @@ Ditambahkan 20 November 2026 untuk catatan bimbingan Pak Widi 19 November 2026 (
 
 | # | Kelas view | Halaman | UC kunci | Menunjukkan |
 |---|---|---|---|---|
-| V1 | `sesi_view_calendar` «calendar» | DCD-1 | UC-PRK-10 | Jadwal terpadu (pengganti Gantt) |
+| V1 | `sesi_view_calendar` «calendar» | DCD-1 | UC-PRK-10 | Kalender sesi (pengganti Gantt) |
 | V2 | `sesi_view_pivot` «pivot» | DCD-1 | UC-PRK-16 | Rekap pelaksanaan sesi per kelas |
 | V3 | `pemakaian_view_kanban` «kanban» | DCD-2 | UC-PRK-07, 08, 09 | Kanban per status (pola semua pengajuan) |
 | V4 | `kesiapan_view_form` «form» | DCD-3 | UC-PRK-11, 12 | *Master-detail*: tab butir pemeriksaan, persetujuan substitusi |
 | V5 | `jurnal_view_form` «form» | DCD-4 | UC-PRK-13, 29 | Statusbar dan tombol kirim, verifikasi, kembalikan; tab petugas, log book, riwayat |
 | V6 | `evaluasi_survei_view_form` «form» | DCD-5 | UC-PRK-23, 24 | *Master-detail*: kesimpulan per aspek, RTL, penilaian efektivitas |
 
-Wireframe dibuat untuk V1–V6 ditambah satu contoh list (Kelas), kanban jurnal, dan laporan status monev (UC-PRK-26). Hasilnya di [wireframe-praktikum/](wireframe-praktikum/), addon tiruannya di [prototipe/labfik_wireframe_praktikum/](../prototipe/labfik_wireframe_praktikum/).
+Wireframe dibuat untuk V1–V6 ditambah satu contoh list (Kelas), kanban jurnal, laporan jadwal terpadu (UC-PRK-10), dan laporan status monev (UC-PRK-26). Datanya dibangkitkan [buat_data_wireframe.py](../tools/praktikum/buat_data_wireframe.py) dari model aturan, sehingga angka antarlayar konsisten (25 Nov 2026). Hasilnya di [wireframe-praktikum/](wireframe-praktikum/), addon tiruannya di [prototipe/labfik_wireframe_praktikum/](../prototipe/labfik_wireframe_praktikum/).
 
-Kelas view disisipkan ke `class-praktikum.drawio` dengan [tambah_kelas_view.py](../tools/drawio/praktikum/tambah_kelas_view.py) (ID `prk-dcdN-v-*`). `validate.py` dengan prefiks `prk-`: **OK**; `cek_tampilan.py`: **0** garis menembus kotak; tidak ada kotak bertumpuk. Kelima halaman dilihat lewat ekspor PNG draw.io desktop, 20 November 2026. Bila `design_class.py` dijalankan ulang, kelas view hilang; jalankan `tambah_kelas_view.py` lagi sesudahnya.
+Kelas view digambar langsung oleh [design_class.py](../tools/drawio/praktikum/design_class.py) sejak 25 November 2026 (ID `prk-dcdN-v-*`). `validate.py` dengan prefiks `prk-`: **OK**; `cek_tampilan.py`: **0** garis menembus kotak; tidak ada kotak bertumpuk. Kelima halaman dilihat lewat ekspor PNG draw.io desktop, 20 November 2026.
+
+### 11.5 Tata letak ulang (25 November 2026)
+
+Kelima halaman DCD ditata ulang agar relasi terbaca di A4 tegak. Isi model, *field*, dan *method* tidak berubah.
+
+| Halaman | Sebelum | Sesudah |
+|---|---|---|
+| Semua | Lebar 1.300–2.020 satuan, huruf 11; tercetak sekitar 2,5 pt | Lebar sekitar 1.230–1.300 satuan, huruf 12; tercetak sekitar 4,2 pt; garis hampir semuanya lurus |
+| DCD-1 | Garis impor ke periode memutar halaman; dua garis «view» menyilang garis `periode_id` | Tanpa garis silang; filter kalender ditambah *Tidak batal* sesuai layar |
+| DCD-2 | Garis «view» menyilang pewarisan perubahan sesi | Tanpa garis silang; `hr.job` di bawah *mixin* |
+| DCD-3 | *Mixin* bukti hanya disebut `{inherit: evidence}` | `labfik.evidence.mixin` digambar dengan panah pewarisan |
+| DCD-4 | Garis «view» menyilang `kelas_id`; pengaturan tanpa garis | Tanpa garis silang; *mixin* bukti dan pembacaan ambang dari pengaturan digambar |
+| DCD-5 | *Mixin* bukti tidak digambar | *Mixin* bukti digambar; tanpa garis silang |
+
+### 11.6 Pemeriksaan relasi dan teknis Odoo (25 November 2026)
+
+| Temuan | Perbaikan |
+|---|---|
+| `is_ditunda` dan `memenuhi_pkg15`–`pkg18` dipakai sebagai filter (kalender, pivot) tetapi hanya {compute}; Odoo tidak dapat memfilter *field* hitung tanpa `search` | {compute, search} |
+| Jurnal draf boleh belum lengkap (AB-PRK-19 diperiksa saat kirim), tetapi multiplisitas `modul_id` 1, `petugas_ids` 1..*, `logbook_ids` 1..* | `modul_id` 0..1, `petugas_ids` *, `logbook_ids` *; kelengkapan dijaga `get_kekurangan()` di `action_kirim()` |
+| `penerbit_id` versi modul kosong selama draf | [0..1] |
+| Tanda tangan *override* berbeda dengan *hook* di *mixin*: `_sebelum_disetujui()`, `_cek_k1()`–`_cek_k4()` | Disamakan: `_sebelum_disetujui(pengganti)`, `_cek_k1(tanggal)`–`_cek_k4(tanggal)` |
+| Status Monev hanya digambar membaca survei | Ditambah dependensi ke `labfik.sesi` (PKG-15–18) dan `labfik.praktikum.penilaian` (PKG-19) |
+| Komposisi survei memakai `question_ids`, di Odoo 17 *field* itu hitung; One2many tersimpan adalah `question_and_page_ids` (dicek ke sumber Odoo 17.0) | `question_and_page_ids` |
+| AB-PRK-06, 14, 20, 21, 22, 23 belum tampak di DCD | Kode AB ditulis pada *field* atau *method*-nya; 34 AB kini tampak semua |
+
+### 11.7 Audit akhir (25 November 2026)
+
+| Temuan | Perbaikan |
+|---|---|
+| `labfik.sesi._cek_jam()` merujuk AB-PRK-18, padahal aturan itu tentang jam **aktual** jurnal | Rujukan dihapus di Sesi (tetap di Jurnal) |
+| `kesiapan_view_form` tidak memuat `tanggal_kedaluwarsa` dan `alasan_substitusi`, padahal dibutuhkan PKG-17 B2 dan AB-PRK-16 | Ditambahkan (kolom opsional di form) |
+| Catatan moderasi (KF-PRK-31) tidak tampak di Penilaian Kelas | Ditulis: `keterangan` (warisan) = catatan moderasi |
+| Wireframe form kesiapan dan evaluasi menampilkan ikon hapus dan "Tambahkan baris" (bertentangan dengan AB-PRK-14, 29, 31); judul sesi terpotong di kalender | Kode addon tiruan diperbaiki; screenshot diambil ulang (25 Nov 2026 17.20) |
+| A1 tanpa tugas *Lengkapi kolom ruang*; A4 *Ubah status sesi asal* (sesi daring tidak berganti status); S1 dua simpul awal (UML: satu per region); gambar metode tanpa simpul gabungan sebelum *Sprint planning* | Diperbaiki di skrip dan gambar |
+
+### 11.8 Uji kelayakan teknis (25 November 2026)
+
+Addon sekali pakai (bukan implementasi modul, tidak disimpan di repo) dijalankan di image `odoo:17` (Python 3.10) dengan data fiktif. Lima uji, 0 gagal. Yang dibuktikan hanya bahwa mekanisme rancangan didukung Odoo 17 Community.
+
+| Mekanisme rancangan | Hasil |
+|---|---|
+| Impor jadwal `.xlsx` dan `.csv`, pembangkitan 16 sesi per kelas, cek bentrok | 74 kelas menjadi 1.184 sesi dalam 0,1 detik; satu baris bentrok ditolak |
+| Pustaka baca Excel | `openpyxl` **tidak ada** di image; `xlrd` 1.2.0 ada dan sudah disesuaikan oleh addon bawaan `base_import`. Pakai jalur itu, atau CSV tanpa pustaka |
+| `is_terpublikasi`, `memenuhi_pkg18` {compute, search} sebagai filter; pencabutan tanpa mengubah `state` | Berjalan |
+| Mixin pengesahan dan bukti, `_sql_constraints`, `@api.constrains`, penolakan `unlink()` | Berjalan |
+| Jurnal: kirim, kembalikan beralasan, kirim ulang, verifikasi hanya dosen kelas, riwayat, *record rule* per kelas | Berjalan |
+| `_inherit = ['survey.survey', 'labfik.criteria.mixin']`, K1–K4, rekap per aspek, *override* `_create_answer()` | Berjalan |
+| Survei publik tanpa login | Satu respons, tanpa partner dan tanpa email |
+| Laporan PDF QWeb | Berjalan (`wkhtmltopdf` sudah ada di image) |
+| API atau layanan luar | Tidak ada yang dipakai |
+
+### 11.9 Audit independen (25 November 2026, malam)
+
+Peninjau kedua membaca naskah tanpa konteks; setiap temuannya diverifikasi ke naskah, instrumen, dan wawancara sebelum diubah.
+
+| Temuan | Perbaikan |
+|---|---|
+| **Anonimitas bocor**: `survey._create_answer()` Odoo 17 mengisi `partner_id`, `email`, `nickname`, dan `create_uid` bila responden sedang *login*; dosen dan asisten punya akun. Dibuktikan di Odoo 17 (nama dan email tersimpan) | `_create_answer()` menolak pengguna yang tidak publik; diuji ulang: respons saat *login* 0, respons publik tanpa identitas, `create_uid` dan penulis pesan = pengguna publik |
+| `periode_id` 1 pada `survey.survey` membuat survei Odoo lain wajib berperiode | `periode_id` 0..1; diwajibkan di form lab dan `action_tetapkan()`; *override* hanya berlaku bila `periode_id` terisi |
+| `survey.survey` tanpa penjaga hapus (AB-PRK-31) | `unlink()` «override»: hanya draf |
+| `dosen_ids` 1..* di Kelas tidak sesuai kontrak Core (Many2many tanpa wajib), sehingga kelas tanpa dosen membuat jurnal tidak bisa diverifikasi | `[*]`; kelengkapan dijaga AB-PRK-05 |
+| Impor ulang setelah jadwal dicabut dapat menghapus sesi yang sudah diperiksa atau dipindah | AB-PRK-04 diperketat; S1 *hapus [… ∧ sesi belum dirujuk]* |
+| Perubahan atas sesi yang jurnalnya sudah ada membuat jurnal terkatung | AB-PRK-12: tanpa jurnal |
+| A3 tidak menggambar cabang pengisi dosen kelas; S2 *tolak* tanpa wewenang; S3 tanpa syarat ada respons | Diperbaiki |
+| Tombol *Nilai Efektivitas* tampil sebelum survei berikutnya dievaluasi | `invisible`; screenshot 08 diambil ulang |
+
+Tidak diubah: verifikasi oleh koordinator (P11) tidak ditambahkan karena laboran dapat memperbarui dosen kelas (KF-PRK-01); rekaman konflik tetap dari penolakan dan sesi yang dipindah, karena bentrok yang dicegah saat pengajuan tidak pernah menjadi konflik jadwal.

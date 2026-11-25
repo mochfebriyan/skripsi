@@ -61,7 +61,7 @@ Stub: Periode, Ruang, Personel (Core), DokumenDisahkan (Tata Kelola).
 |---|---|---|
 | **VersiModul** | Transaksi | `nomor_versi`, `berkas`, `tautan_leads`, `rubrik`, `tanggal_terbit`, `catatan_revisi` [0..1] (wajib untuk versi kedua dst., AB-PRK-08), `status` {draf, berlaku, diganti}; `mata_kuliah` 1, `periode` 1, `penerbit` 1 = dosen koordinator MK, atau dosen kelas MK bila belum ada koordinator; terbit = persetujuan modul (AB-PRK-09, wawancara P4–P5). MataKuliah punya `/versi_berlaku [periode]` (AB-PRK-07) |
 | **KebutuhanSoftware** | Bagian VersiModul | `nama`, `versi`, `berbayar` (PKG-16 S3) |
-| **KebutuhanBahan** | Bagian VersiModul | `jumlah_per_mahasiswa`; `bahan` 1 → master **Bahan** Core (C-13) |
+| **KebutuhanBahan** | Bagian VersiModul | `pertemuan_ke` (ditambahkan 25 Nov 2026: KF-PRK-12 dan pembagi PKG-17 membutuhkannya), `jumlah_per_mahasiswa`; `bahan` 1 → master **Bahan** Core (C-13) |
 | **PemeriksaanKesiapan** | Turunan RekamanBukti | 0..1 per Sesi (AB-PRK-13). `waktu_periksa`, `keputusan`, `/tepat_waktu` (S1), `/jumlah_pc_tersedia` (O, isian awal `jumlah_berfungsi`). Pemeriksa = `pelapor` warisan |
 | ***ButirPemeriksaan*** | Abstrak, bagian Pemeriksaan | `hasil` {baik, diperbaiki, bermasalah}, `keterangan` |
 | **ButirUtilitas** | Turunan butir | `kategori` {jaringan, listrik, proyektor_audio} |

@@ -84,7 +84,7 @@ Katalog ini mencakup **semua** use case. Operasi untuk use case tanpa SSD dituru
 
 | Operasi | Jenis | UC | AB | Keterangan |
 |---|---|---|---|---|
-| `dto_form_kesiapan = form_kesiapan(sesi)` | Q | UC-PRK-11 | AB-PRK-13, 14 | Butir dihitung dari kategori tetap + Versi Modul berlaku, belum disimpan. (O, KF-PRK-52) Alat ruang Sesi dibaca lewat `check_ketersediaan_sesi()` Core untuk peringatan dan isian awal jumlah PC |
+| `dto_form_kesiapan = form_kesiapan(sesi)` | Q | UC-PRK-11 | AB-PRK-13, 14 | Butir dihitung dari kategori tetap + Versi Modul berlaku (bahan hanya untuk pertemuan sesi itu), belum disimpan. (O, KF-PRK-52) Alat ruang Sesi dibaca lewat `check_ketersediaan_sesi()` Core untuk peringatan dan isian awal jumlah PC |
 | `keputusan_boleh* = keputusan_tersedia(sesi, dto_hasil_butir*)` | Q | UC-PRK-11 | AB-PRK-15, 16 | Keputusan yang sah untuk hasil butir itu |
 | `catat_pemeriksaan(sesi, dto_hasil_butir*, keputusan, user_id)` | C | UC-PRK-11 | AB-PRK-13, 14, 15, 16 | Menyimpan pemeriksaan, butir, dan waktu periksa |
 | `dto_pemeriksaan = rincian_pemeriksaan(sesi)` | Q | UC-PRK-11 | AB-PRK-13 | Kunci alami: satu pemeriksaan per Sesi |
@@ -184,7 +184,7 @@ Notasi: `‹…›` = gabungan data, `*` = koleksi, `(O)` = hanya bila KF Peleng
 
 | DTO | Isi |
 |---|---|
-| `dto_versi_modul` | ‹mata_kuliah, periode, nomor_versi, berkas, tautan_leads, rubrik, software*: ‹nama, versi, berbayar›, bahan*: ‹bahan, jumlah_per_mahasiswa›, tanggal_terbit, status›. `bahan` = master Bahan Core (C-13); nama dan satuan dibaca dari sana (diperbarui 16 Nov 2026 di langkah 9, [KONFIRMASI kelompok]) |
+| `dto_versi_modul` | ‹mata_kuliah, periode, nomor_versi, berkas, tautan_leads, rubrik, software*: ‹nama, versi, berbayar›, bahan*: ‹pertemuan_ke, bahan, jumlah_per_mahasiswa›, tanggal_terbit, status›. `bahan` = master Bahan Core (C-13); nama dan satuan dibaca dari sana (diperbarui 16 Nov 2026 di langkah 9, [KONFIRMASI kelompok]) |
 | `dto_info_modul` | ‹mata_kuliah, periode, versi_berlaku: dto_versi_modul, riwayat_versi*: ‹nomor_versi, tanggal_terbit, status›, pengguna_mengampu› |
 
 ### 4.3 Pengajuan

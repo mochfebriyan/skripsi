@@ -151,7 +151,7 @@ p.cls("e7", "Interval&lt;T&gt;", ["awal: T", "akhir: T", "{awal &lt; akhir}"], 1
 p.e("mk-kls", "mk", "kls", ASSOC, "1 mata_kuliah", "* kelas", exit=(0.5, 1), entry=(0.5, 0))
 p.e("kls-per", "kls", "per", ASSOC, "*", "1", pts=[(330, 256)], exit=(1, 0.1), entry=(0, 0.5))
 p.e("kls-psl1", "kls", "psl", ASSOC, "*", "0..1 dosen_koordinator", pts=[(24, 270), (24, 1005)], exit=(0, 0.3), entry=(0, 0.5))
-p.e("kls-psl2", "kls", "psl", ASSOC, "*", "1..* dosen", pts=[(10, 300), (10, 960), (324, 960)], exit=(0, 0.75), entry=(0.1, 0))
+p.e("kls-psl2", "kls", "psl", ASSOC, "*", "* dosen", pts=[(10, 300), (10, 960), (324, 960)], exit=(0, 0.75), entry=(0.1, 0))
 p.e("kls-ses", "kls", "ses", ASSOC, "1 kelas", "* sesi", exit=(1, 0.5), entry=(0, 0.22))
 p.e("ses-rng", "ses", "rng", ASSOC, "*", "1 ruang", exit=(0.4, 1), entry=(0.5, 0))
 p.e("ses-asal", "ses", "ses", DER, None, "0..1 /sesi_asal", pts=[(370, 425), (370, 490), (460, 490)],
@@ -215,7 +215,7 @@ p.cls("vm", "VersiModul", ["nomor_versi: String", "berkas: Berkas [0..1]", "taut
                            "rubrik: Berkas [0..1]", "tanggal_terbit: Date", "catatan_revisi: Text [0..1]",
                            "status: StatusVersiModul = draf"], 720, 60, 280)
 p.cls("ksw", "KebutuhanSoftware", ["nama: String", "versi: String", "berbayar: Boolean = false"], 720, 250, 220)
-p.cls("kbh", "KebutuhanBahan", ["jumlah_per_mahasiswa: Real"], 1100, 420, 220)
+p.cls("kbh", "KebutuhanBahan", ["pertemuan_ke: Integer", "jumlah_per_mahasiswa: Real"], 1100, 420, 220)
 p.stub("mk", "MataKuliah", ["rincian: CM-1"], 1180, 50, 200)
 p.stub("per", "Periode", ["master Core"], 1180, 170, 200)
 p.stub("psl", "Personel", ["master Core"], 1400, 300, 220)
