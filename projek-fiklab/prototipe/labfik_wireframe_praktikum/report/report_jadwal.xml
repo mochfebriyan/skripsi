@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Laporan Jadwal (UC-PRK-10): jadwal terpadu sesi + pemakaian disetujui, dan rekaman konflik -->
+    <record id="report_jadwal" model="ir.actions.report">
+        <field name="name">Laporan Jadwal</field>
+        <field name="model">labfik.periode</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">labfik_wireframe_praktikum.report_jadwal_doc</field>
+        <field name="binding_model_id" ref="model_labfik_periode"/>
+    </record>
+    <template id="report_jadwal_doc">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page" style="font-family: 'Times New Roman', serif; padding: 24px;">
+                    <t t-set="sesi" t-value="docs.env['labfik.sesi']"/>
+                    <h3 class="text-center mb-1">Laporan Jadwal Terpadu Laboratorium</h3>
+                    <p class="text-center text-muted mb-4">Periode <span t-field="docs.name"/> · Minggu 13–18 September 2027 · Semua ruang · Jadwal disahkan 1 September 2027</p>
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-light">
+                            <tr><th>Hari, tanggal</th><th>Jam</th><th>Ruang</th><th>Kegiatan</th><th>Jenis</th><th>Penanggung jawab</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="sesi.get_jadwal_terpadu('2027-09-13', '2027-09-18')" t-as="b">
+                                <td t-foreach="b" t-as="c"><span t-esc="c"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h5 class="mt-4">Rekaman konflik</h5>
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-light"><tr><th>Waktu semula</th><th>Ruang</th><th>Kegiatan</th><th>Penyelesaian</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="sesi.get_rekaman_konflik('2027-09-13', '2027-09-18')" t-as="b">
+                                <td t-foreach="b" t-as="c"><span t-esc="c"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-muted">Memuat sesi praktikum yang sudah dipublikasikan dan pemakaian laboratorium yang disetujui.</p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

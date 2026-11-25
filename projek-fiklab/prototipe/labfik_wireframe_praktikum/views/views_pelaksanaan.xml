@@ -14,6 +14,26 @@
         <field name="res_model">labfik.praktikum.modul</field>
         <field name="view_mode">tree,form</field>
     </record>
+    <record id="modul_view_form" model="ir.ui.view">
+        <field name="name">labfik.praktikum.modul.form</field>
+        <field name="model">labfik.praktikum.modul</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><field name="state" widget="statusbar"/></header>
+                <sheet>
+                    <group><group><field name="mata_kuliah_id"/><field name="periode_id"/><field name="nomor_versi"/></group>
+                        <group><field name="penerbit_id"/><field name="tanggal_terbit"/><field name="tautan_leads"/></group></group>
+                    <group><field name="catatan_revisi"/></group>
+                    <notebook>
+                        <page string="Perangkat Lunak"><field name="software_ids"><tree editable="bottom"><field name="name"/>
+                            <field name="versi"/><field name="berbayar"/></tree></field></page>
+                        <page string="Bahan per Pertemuan"><field name="bahan_ids"><tree editable="bottom"><field name="pertemuan_ke"/>
+                            <field name="bahan_id"/><field name="jumlah_per_mahasiswa"/></tree></field></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
 
     <!-- V4 Form Pemeriksaan Kesiapan -->
     <record id="kesiapan_view_form" model="ir.ui.view">
@@ -31,25 +51,30 @@
                         <h1><field name="sesi_id" readonly="1" options="{'no_open': True}"/></h1>
                     </div>
                     <group>
-                        <group><field name="waktu_periksa"/><field name="pelapor_id" string="Pemeriksa"/><field name="tepat_waktu"/></group>
+                        <group><field name="waktu_periksa"/><field name="pelapor_id" string="Pemeriksa" options="{'no_open': True}"/><field name="tepat_waktu" readonly="1"/></group>
                         <group><field name="keputusan" widget="radio"/><field name="jumlah_pc_tersedia"/></group>
                     </group>
                     <notebook>
                         <page string="Butir Pemeriksaan">
                             <field name="butir_ids">
-                                <tree editable="bottom" decoration-danger="hasil == 'bermasalah'" decoration-warning="status_substitusi == 'menunggu'">
-                                    <field name="kategori"/>
+                                <tree editable="bottom" create="0" delete="0" decoration-danger="hasil == 'bermasalah'" decoration-warning="status_substitusi == 'menunggu'">
+                                    <field name="display_name" string="Butir" readonly="1" width="300px"/>
+                                    <field name="berbayar" column_invisible="1"/>
+                                    <field name="kategori" column_invisible="1"/>
                                     <field name="hasil"/>
                                     <field name="jumlah_berfungsi" invisible="kategori != 'stasiun_kerja'"/>
-                                    <field name="jumlah_dibutuhkan" invisible="kategori not in ('stasiun_kerja', 'bahan')"/>
-                                    <field name="lisensi_sah" invisible="kategori != 'software'"/>
                                     <field name="jumlah_tersedia" invisible="kategori != 'bahan'"/>
-                                    <field name="tanggal_kedaluwarsa" invisible="kategori != 'bahan'"/>
-                                    <field name="keterangan"/>
-                                    <field name="alasan_substitusi"/>
-                                    <field name="status_substitusi" widget="badge" invisible="status_substitusi == 'tidak_ada'" decoration-warning="status_substitusi == 'menunggu'"
+                                    <field name="jumlah_dibutuhkan" invisible="kategori not in ('stasiun_kerja', 'bahan')"/>
+                                    <field name="lisensi_sah" invisible="not berbayar"/>
+                                    <field name="kondisi_baik" invisible="kategori != 'bahan'"/>
+                                    <field name="berlabel" invisible="kategori != 'bahan'"/>
+                                    <field name="tanggal_kedaluwarsa" optional="hide" invisible="kategori != 'bahan'"/>
+                                    <field name="keterangan" width="205px"/>
+                                    <field name="bahan_pengganti_id" options="{'no_open': True}"/>
+                                    <field name="alasan_substitusi" optional="hide"/>
+                                    <field name="status_substitusi" width="105px" widget="badge" invisible="status_substitusi == 'tidak_ada'" decoration-warning="status_substitusi == 'menunggu'"
                                            decoration-success="status_substitusi == 'disetujui'"/>
-                                    <button name="action_setujui_substitusi" string="Setujui" type="object" icon="fa-check"
+                                    <button name="action_setujui_substitusi" string="Setujui" type="object"
                                             invisible="status_substitusi != 'menunggu'"/>
                                 </tree>
                             </field>
@@ -120,31 +145,31 @@
                     </div>
                     <group>
                         <group string="Pelaksanaan">
-                            <field name="modul_id"/>
-                            <field name="jam_mulai_aktual" widget="float_time"/>
-                            <field name="jam_selesai_aktual" widget="float_time"/>
-                            <field name="jumlah_hadir"/>
-                            <field name="tautan_presensi" widget="url"/>
+                            <field name="modul_id" readonly="state != 'draf'" options="{'no_open': True}"/>
+                            <field name="jam_mulai_aktual" widget="float_time" readonly="state != 'draf'"/>
+                            <field name="jam_selesai_aktual" widget="float_time" readonly="state != 'draf'"/>
+                            <field name="jumlah_hadir" readonly="state != 'draf'"/>
+                            <field name="tautan_presensi" widget="url" readonly="state != 'draf'"/>
                         </group>
                         <group string="Pengiriman dan verifikasi">
                             <field name="pengirim_id"/><field name="waktu_kirim"/>
                             <field name="pemverifikasi_id"/><field name="waktu_verifikasi"/>
                         </group>
                     </group>
-                    <group><field name="topik"/><field name="kendala"/></group>
+                    <group><field name="topik" readonly="state != 'draf'"/><field name="kendala" readonly="state != 'draf'"/></group>
                     <notebook>
                         <page string="Petugas">
-                            <field name="petugas_ids">
+                            <field name="petugas_ids" readonly="state != 'draf'">
                                 <tree editable="bottom"><field name="employee_id" widget="many2one_avatar_employee"/>
                                     <field name="peran"/><field name="kehadiran"/><field name="sesuai_penugasan"/></tree>
                             </field>
                         </page>
                         <page string="Log Book">
-                            <field name="logbook_ids">
+                            <field name="logbook_ids" readonly="state != 'draf'">
                                 <tree editable="bottom"><field name="waktu" widget="float_time"/><field name="uraian"/></tree>
                             </field>
                         </page>
-                        <page string="Foto"><field name="bukti_ids" widget="many2many_binary"/></page>
+                        <page string="Foto"><field name="bukti_ids" widget="many2many_binary" readonly="state != 'draf'"/></page>
                         <page string="Riwayat">
                             <field name="riwayat_ids" readonly="1">
                                 <tree><field name="waktu"/><field name="jenis"/><field name="employee_id"/><field name="alasan"/></tree>

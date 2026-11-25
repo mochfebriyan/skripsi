@@ -2,7 +2,7 @@
 <odoo>
     <menuitem id="menu_root" name="Praktikum Lab" web_icon="hr,static/description/icon.png" sequence="6"/>
     <menuitem id="menu_jadwal" name="Jadwal" parent="menu_root" sequence="10"/>
-    <menuitem id="menu_sesi" name="Jadwal Terpadu" parent="menu_jadwal" action="action_sesi" sequence="10"/>
+    <menuitem id="menu_sesi" name="Kalender Sesi" parent="menu_jadwal" action="action_sesi" sequence="10"/>
     <menuitem id="menu_pemakaian" name="Pemakaian Lab" parent="menu_jadwal" action="action_pemakaian" sequence="20"/>
     <menuitem id="menu_perubahan" name="Perubahan Sesi" parent="menu_jadwal" action="action_perubahan" sequence="30"/>
     <menuitem id="menu_pelaksanaan" name="Pelaksanaan" parent="menu_root" sequence="20"/>

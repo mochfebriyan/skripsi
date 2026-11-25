@@ -13,6 +13,7 @@
         "views/views_pelaksanaan.xml",
         "views/views_survei.xml",
         "report/report_status_monev.xml",
+        "report/report_jadwal.xml",
         "views/menu.xml",
         "data/data_master.xml",
         "data/data_sesi.xml",

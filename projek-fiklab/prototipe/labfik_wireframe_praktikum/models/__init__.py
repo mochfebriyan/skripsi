@@ -88,10 +88,37 @@ class Sesi(models.Model):
     is_terlewat = fields.Boolean("Terlewat")
     memenuhi_pkg18 = fields.Boolean("Memenuhi PKG-18")
 
-    @api.depends("kelas_id", "pertemuan_ke", "jam_mulai")
+    @api.depends("kelas_id", "pertemuan_ke")
     def _compute_display_name(self):
         for r in self:
-            r.display_name = f"{r.kelas_id.display_name} · P{r.pertemuan_ke} · {jam(r.jam_mulai)}"
+            r.display_name = f"{r.kelas_id.display_name} · P{r.pertemuan_ke}"
+
+    @api.model
+    def get_jadwal_terpadu(self, awal, akhir):
+        """Sesi luring dan pemakaian disetujui dalam satu daftar (UC-PRK-10)."""
+        hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+        dom = [("tanggal", ">=", awal), ("tanggal", "<=", akhir)]
+        baris = [(s.tanggal, s.jam_mulai, s.jam_selesai, s.ruang_id.display_name,
+                  f"{s.kelas_id.display_name}, pertemuan {s.pertemuan_ke}" + (" (sesi pengganti)" if s.sesi_asal_id else ""),
+                  "Praktikum", ", ".join(s.kelas_id.dosen_ids.mapped("name")))
+                 for s in self.search(dom + [("state", "!=", "batal"), ("moda", "=", "luring"), ("is_terpublikasi", "=", True)])]
+        baris += [(p.tanggal, p.jam_mulai, p.jam_selesai, p.ruang_id.display_name, p.keperluan, "Pemakaian lain",
+                   p.unit_pemohon) for p in self.env["labfik.praktikum.pemakaian"].search(dom + [("state", "=", "disetujui")])]
+        return [(f"{hari[b[0].weekday()]}, {b[0]:%d/%m/%Y}", f"{jam(b[1])}–{jam(b[2])}") + b[3:] for b in sorted(baris)]
+
+    @api.model
+    def get_rekaman_konflik(self, awal, akhir):
+        """Pemakaian yang ditolak karena bentrok dan sesi yang diganti (KF-PRK-11)."""
+        dom = [("tanggal", ">=", awal), ("tanggal", "<=", akhir)]
+        hasil = [(f"{p.tanggal:%d/%m/%Y} {jam(p.jam_mulai)}–{jam(p.jam_selesai)}", p.ruang_id.display_name,
+                  f"Pemakaian {p.unit_pemohon}", f"Ditolak: {p.alasan_tolak}")
+                 for p in self.env["labfik.praktikum.pemakaian"].search(dom + [("karena_bentrok", "=", True)])]
+        for s in self.search(dom + [("is_diganti", "=", True)]):
+            g = self.search([("sesi_asal_id", "=", s.id)], limit=1)
+            hasil.append((f"{s.tanggal:%d/%m/%Y} {jam(s.jam_mulai)}–{jam(s.jam_selesai)}", s.ruang_id.display_name,
+                          f"Sesi {s.kelas_id.display_name}, pertemuan {s.pertemuan_ke}",
+                          f"Dipindah ke {g.tanggal:%d/%m/%Y} {jam(g.jam_mulai)}–{jam(g.jam_selesai)} ({g.ruang_id.display_name})"))
+        return hasil
 
 
 class EvidenceMixin(models.AbstractModel):
@@ -189,11 +216,49 @@ class Modul(models.Model):
     penerbit_id = fields.Many2one("hr.employee", "Penerbit")
     tautan_leads = fields.Char("Tautan LeADS")
     catatan_revisi = fields.Text("Catatan revisi")
+    software_ids = fields.One2many("labfik.praktikum.modul.software", "modul_id", "Perangkat lunak")
+    bahan_ids = fields.One2many("labfik.praktikum.modul.bahan", "modul_id", "Bahan")
 
     @api.depends("mata_kuliah_id", "nomor_versi")
     def _compute_display_name(self):
         for r in self:
             r.display_name = f"Modul {r.mata_kuliah_id.name} v{r.nomor_versi}"
+
+
+class Bahan(models.Model):
+    _name = "labfik.bahan"
+    _description = "Bahan Praktikum (Core, tiruan)"
+    kode = fields.Char("Kode", required=True)
+    name = fields.Char("Nama", required=True)
+    satuan = fields.Char("Satuan")
+
+
+class ModulSoftware(models.Model):
+    _name = "labfik.praktikum.modul.software"
+    _description = "Kebutuhan Perangkat Lunak"
+    modul_id = fields.Many2one("labfik.praktikum.modul", required=True, ondelete="cascade")
+    name = fields.Char("Nama", required=True)
+    versi = fields.Char("Versi")
+    berbayar = fields.Boolean("Berbayar")
+
+    @api.depends("name", "versi")
+    def _compute_display_name(self):
+        for r in self:
+            r.display_name = f"{r.name} {r.versi or ''}".strip()
+
+
+class ModulBahan(models.Model):
+    _name = "labfik.praktikum.modul.bahan"
+    _description = "Kebutuhan Bahan"
+    modul_id = fields.Many2one("labfik.praktikum.modul", required=True, ondelete="cascade")
+    pertemuan_ke = fields.Integer("Pertemuan ke-", required=True)
+    bahan_id = fields.Many2one("labfik.bahan", "Bahan", required=True)
+    jumlah_per_mahasiswa = fields.Float("Jumlah per mahasiswa")
+
+    @api.depends("bahan_id")
+    def _compute_display_name(self):
+        for r in self:
+            r.display_name = r.bahan_id.name
 
 
 class Kesiapan(models.Model):
@@ -220,21 +285,34 @@ class KesiapanButir(models.Model):
     _description = "Butir Pemeriksaan"
     kesiapan_id = fields.Many2one("labfik.praktikum.kesiapan", required=True, ondelete="cascade")
     kategori = fields.Selection([("stasiun_kerja", "Stasiun kerja"), ("jaringan", "Jaringan"), ("listrik", "Listrik"),
-                                 ("proyektor_audio", "Proyektor/audio"), ("software", "Software"),
+                                 ("proyektor_audio", "Proyektor/audio"), ("software", "Perangkat lunak"),
                                  ("bahan", "Bahan")], "Kategori")
+    modul_software_id = fields.Many2one("labfik.praktikum.modul.software", "Perangkat lunak")
+    modul_bahan_id = fields.Many2one("labfik.praktikum.modul.bahan", "Bahan")
+    berbayar = fields.Boolean(related="modul_software_id.berbayar")  # hanya untuk menyembunyikan kolom lisensi
     hasil = fields.Selection([("baik", "Baik"), ("diperbaiki", "Diperbaiki"), ("bermasalah", "Bermasalah")], "Hasil")
     jumlah_berfungsi = fields.Integer("Berfungsi")
     jumlah_dibutuhkan = fields.Float("Dibutuhkan")
     lisensi_sah = fields.Boolean("Lisensi sah")
     jumlah_tersedia = fields.Float("Tersedia")
+    kondisi_baik = fields.Boolean("Kondisi baik")
+    berlabel = fields.Boolean("Berlabel")
     tanggal_kedaluwarsa = fields.Date("Kedaluwarsa")
+    bahan_pengganti_id = fields.Many2one("labfik.bahan", "Bahan pengganti")
     keterangan = fields.Char("Keterangan")
     alasan_substitusi = fields.Char("Alasan substitusi")
     status_substitusi = fields.Selection([("tidak_ada", "—"), ("menunggu", "Menunggu"), ("disetujui", "Disetujui")],
                                          "Substitusi", default="tidak_ada")
 
+    @api.depends("kategori", "modul_software_id", "modul_bahan_id")
+    def _compute_display_name(self):
+        for r in self:
+            rinci = r.modul_software_id.display_name or r.modul_bahan_id.display_name
+            kat = dict(self._fields["kategori"].selection).get(r.kategori, "")
+            r.display_name = f"{kat}: {rinci}" if rinci else kat
+
     def action_setujui_substitusi(self):
-        self.write({"status_substitusi": "disetujui"})
+        self.write({"status_substitusi": "disetujui", "hasil": "baik"})
 
 
 # ---------- Jurnal ----------
@@ -336,6 +414,12 @@ class EvaluasiSurvei(models.Model):
     def _compute_display_name(self):
         for r in self:
             r.display_name = f"Evaluasi {r.survey_id.title or ''}"
+
+    bisa_dinilai = fields.Boolean(compute="_compute_bisa_dinilai")  # tampilnya tombol, AB-PRK-30
+
+    def _compute_bisa_dinilai(self):
+        for r in self:
+            r.bisa_dinilai = bool(self.search([("survey_id.tanggal_buka", ">", r.survey_id.tanggal_tutup)], limit=1))
 
     def action_nilai_efektivitas(self):
         return True
