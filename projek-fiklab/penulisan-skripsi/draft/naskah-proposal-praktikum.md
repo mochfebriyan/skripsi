@@ -952,4 +952,4 @@ Setiap kebutuhan diberi jenis *evident* (E) atau *hidden* (H) dan lapis Inti ata
 
 ## **Lampiran 3: Surat Permohonan Riset**
 
-Surat permohonan riset kepada Dekan FIK dilampirkan setelah ditandatangani.
+Surat permohonan riset kepada Dekan FIK yang telah ditandatangani dilampirkan pada halaman berikut. Surat tersebut dibuat pada 19 November 2026 dengan judul usulan awal, yaitu Kustomisasi Modul Odoo untuk Pengelolaan Pelaksanaan Praktikum Berbasis Instrumen Monev Laboratorium (Studi Kasus: Laboratorium Fakultas Ilmu Komputer UPN "Veteran" Jakarta). Judul tersebut kemudian diringkas menjadi judul proposal ini agar memenuhi batas panjang judul pada template, tanpa mengubah lingkup penelitian.
