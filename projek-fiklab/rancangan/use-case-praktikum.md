@@ -249,7 +249,7 @@ Semua KF yang berlaku (54 nomor; KF-PRK-50 dihapus) tertutup oleh use case atau 
 
 | | Tata Kelola (`febriyan-skripsi`) | Praktikum |
 |---|---|---|
-| Jumlah use case | 28 | 28 + 4 milik Tata Kelola dipakai ulang |
+| Jumlah use case | 28 | 28 + 6 milik Tata Kelola dipakai ulang (UC-01–06) |
 | Aktor abstrak | *Pengelola Lab* (KaLab, Laboran) | *Petugas Praktikum* (Asisten, Dosen, Laboran) |
 | Penjadwal | Ada (kedaluwarsa dokumen) | Tidak ada |
 | Pengesahan | Paket sendiri (UC-01–07) | Memakai paket Tata Kelola untuk jadwal |
