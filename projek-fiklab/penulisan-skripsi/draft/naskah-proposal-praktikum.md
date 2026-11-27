@@ -741,7 +741,7 @@ Gambar 2.26 menunjukkan laporan jadwal terpadu untuk satu minggu yang menggabung
 
 Gambar 2.27 Tampilan Laporan Status Monev
 
-Gambar 2.27 adalah laporan status monev per periode. Setiap indikator ditampilkan dengan jenis skor, status, rincian unit yang belum memenuhi, dan sumber datanya. PKG-16 memakai 12 sesi luring yang Terlaksana sebagai pembagi, sedangkan PKG-18 memakai 18 sesi rencana sampai tanggal acuan; PKG-20 ditampilkan per survei dan skor akhir ditetapkan penilai (UC-PRK-26).
+Gambar 2.27 adalah laporan status monev per periode. Setiap indikator ditampilkan dengan jenis skor, status, rincian unit yang belum memenuhi, jumlah sesi daring yang tidak dihitung, dan sumber datanya. PKG-16 memakai 12 sesi luring yang Terlaksana sebagai pembagi, sedangkan PKG-18 memakai 18 sesi rencana sampai tanggal acuan; PKG-20 ditampilkan per survei dan skor akhir ditetapkan penilai (UC-PRK-26).
 
 ## **2.4.	Rencana Pengujian**
 

@@ -39,7 +39,7 @@ Gambar 2.1–2.6, 2.8, 2.9, 2.11, 2.12, dan 2.14–2.18 diganti `-v8` (25 Novemb
 | 2.24 | Tampilan Kalender Sesi | `wireframe-praktikum/02-kalender-sesi.png` | [wf-02-kalender-sesi-v11.png](https://drive.google.com/file/d/1c_lNt7LY-G00X5nLJqSD1Qx9Lep8weuN/view) |
 | 2.25 | Tampilan Pivot Laporan Pelaksanaan | `wireframe-praktikum/03-pivot-pelaksanaan.png` (dipotong) | [wf-03-pivot-pelaksanaan-v11.png](https://drive.google.com/file/d/1y7kcFyt0ojP1BvtxtvQJU0uEFhuPNgpr/view) |
 | 2.26 | Tampilan Laporan Jadwal Terpadu | `wireframe-praktikum/10-laporan-jadwal-terpadu.png` (dipotong) | [wf-10-laporan-jadwal-terpadu-v7.png](https://drive.google.com/file/d/1OwIEM0_PHx-CXuH3ByQhRud1IbwQ_mqh/view) |
-| 2.27 | Tampilan Laporan Status Monev | `wireframe-praktikum/09-laporan-status-monev.png` (dipotong) | [wf-09-laporan-status-monev-v7.png](https://drive.google.com/file/d/1TapUTCkgbZbPKA2apQpWe203LwLn1w79/view) |
+| 2.27 | Tampilan Laporan Status Monev | `wireframe-praktikum/09-laporan-status-monev.png` (dipotong) | [wf-09-laporan-status-monev-v14.png](https://drive.google.com/file/d/1yFpCyd1wIQRgQvLaRDtnaOklXnL0Zv6D/view) |
 
 ## Screenshot antarmuka
 

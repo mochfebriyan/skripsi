@@ -254,13 +254,14 @@ st = [j.state for j in p.jurnal.values()]
 n19, k19, _ = p.pkg19()
 k20 = p.pkg20(2)
 bh = ", ".join(nm(s) for s in p.pembagi(17, ACUAN))
+n_daring = sum(1 for s in p.sesi if s.moda == "daring" and s.state == "terlaksana" and s.tgl <= ACUAN)   # AB-PRK-32: sesi daring tidak dihitung, disebutkan
 rows = [("15", "Persiapan 15 (jadwal dan modul)", "Persentase · sesi rencana", pct(h15),
          f"{h15[1]} sesi rencana sampai tanggal acuan: jadwal disahkan dan dipublikasikan, tanpa bentrok, sesuai kapasitas, modul berlaku tersedia.",
          "Penetapan Jadwal, Sesi, Versi Modul"),
         ("16", "Persiapan 16 (kesiapan alat, perangkat lunak, utilitas)", "Persentase · sesi luring terlaksana", pct(h16),
-         f"Gagal S1 (diperiksa setelah jam mulai): {', '.join(nm(s) for s, _ in h16[2])}.", "Pemeriksaan Kesiapan"),
+         f"Gagal S1 (diperiksa setelah jam mulai): {', '.join(nm(s) for s, _ in h16[2])}. Sesi daring tidak dihitung: {n_daring}.", "Pemeriksaan Kesiapan"),
         ("17", "Persiapan 17 (bahan, bersyarat)", "Persentase · sesi luring terlaksana yang berbahan", pct(h17),
-         f"{bh}: bahan diperiksa sebelum sesi, jumlah dan mutu sesuai.", "Butir Pemeriksaan (bahan)"),
+         f"{bh}: bahan diperiksa sebelum sesi, jumlah dan mutu sesuai. Sesi daring tidak dihitung: {n_daring}.", "Butir Pemeriksaan (bahan)"),
         ("18", "Proses 18 (sesi terlaksana)", "Persentase · sesi rencana", pct(h18),
          f"{h18[0]} sesi berjurnal terverifikasi (1 melalui sesi pengganti). Gagal C1: {st.count('terkirim')} jurnal menunggu verifikasi dan {st.count('draf')} jurnal masih draf.",
          "Sesi, Jurnal Sesi, Perubahan Sesi"),
