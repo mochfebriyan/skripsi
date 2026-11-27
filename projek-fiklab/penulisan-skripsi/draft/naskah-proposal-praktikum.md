@@ -138,7 +138,7 @@ Manfaat penelitian ini adalah sebagai berikut:
 
 ## **1.5.	Jadwal Kegiatan**
 
-Penelitian ini memakai metode pengembangan *Water-Scrum-Fall* yang diuraikan pada subbab 2.2.4. Tahap analisis dan perancangan dilaksanakan sebelum *sprint* dan menghasilkan rancangan pada Bab II, sedangkan pengembangan dibagi menjadi empat *sprint* berdurasi satu bulan. Setiap *sprint* memuat penyesuaian desain berdasarkan hasil *sprint review* sebelumnya, sehingga rancangan utama tidak disusun ulang. Penyusunan laporan dimulai sejak *sprint* ketiga dan diselesaikan setelah pengujian akhir. Jadwal kegiatan ditunjukkan pada Tabel 1.1; kegiatan yang belum berjalan masih berupa rencana, sedangkan persetujuan akhir lembar wawancara masih menunggu KaLab.
+Penelitian ini memakai metode pengembangan *Water-Scrum-Fall* yang diuraikan pada subbab 2.2.4. Tahap analisis dan perancangan dilaksanakan sebelum *sprint* dan menghasilkan rancangan pada Bab II, sedangkan pengembangan dibagi menjadi empat *sprint* berdurasi satu bulan. Setiap *sprint* memuat penyesuaian desain berdasarkan hasil *sprint review* sebelumnya, sehingga rancangan utama tidak disusun ulang. Penyusunan laporan dimulai sejak *sprint* ketiga dan diselesaikan setelah pengujian akhir. Jadwal kegiatan ditunjukkan pada Tabel 1.1; kegiatan yang belum berjalan masih berupa rencana.
 
 Tabel 1.1 Jadwal Kegiatan Penelitian
 
@@ -818,7 +818,7 @@ Tabel 2.16 Skenario Pengujian Kecocokan Status Monev
 
 # **DAFTAR PUSTAKA**
 
-Aditia, S., Miharja, M. N. D., & Aguswin, A. (2023). Implementasi sistem kehadiran praktikum berbasis QR-code dengan WhatsApp gateway menggunakan metode Rapid Application Development (RAD). *Jurnal Ilmiah Rekayasa dan Manajemen Sistem Informasi, 9*(2), 82–88. https\://doi.org/10.24014/rmsi.v9i2.23693
+Aditia, S., Miharja, M. N. D., & Aguswin, A. (2023). Implementasi sistem kehadiran praktikum berbasis QR-code dengan WhatsApp gateway menggunakan metode Rapid Application Development (RAD). *Jurnal Ilmiah Rekayasa dan Manajemen Sistem Informasi, 9*(2), 82–88. https\://ejournal.uin-suska.ac.id/index.php/RMSI/article/view/23693
 
 Aji, H. S., Aji, A., & Restadianto, Z. (2024). Sistem informasi penjadwalan praktikum berbasis Android pada Laboratorium Geografi Fakultas Ilmu Sosial Universitas Negeri Semarang. *Indonesian Journal of Laboratory, 7*(2), 59–65. https\://doi.org/10.22146/ijl.v5i2.76651
 
