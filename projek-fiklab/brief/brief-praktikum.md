@@ -224,7 +224,7 @@ Yang **tidak dirancang** tercantum di batasan masalah.
 | M3. Kesiapan sarana dicatat asisten sesudah sesi, tidak konsisten, dan tanpa keputusan tunda (PKG-16 A3) | T3. Pemeriksaan kesiapan oleh laboran sebelum sesi dengan keputusan siap/tunda | Pemeriksaan kesiapan |
 | M4. Pencatatan pelaksanaan dibuat untuk honor, sehingga kelas tanpa asisten tidak terekam dan kualitas rekaman rendah (PKG-18 A1–A9) | T4. Satu jurnal per sesi untuk semua kelas, diverifikasi dosen kelas, dengan presensi petugas dan perubahan sesi yang disetujui | Jurnal sesi, verifikasi jurnal, perubahan sesi |
 | M5. Bukti penilaian individual dan kepuasan pengguna tidak ada di lab (PKG-19 A1–A2, PKG-20 A5) | T5. Bukti penilaian individual tertaut ke LeADS per kelas, dan survei kepuasan per periode beserta tindak lanjutnya | Penilaian kelas (tautan, rekap kelengkapan), survei, evaluasi survei |
-| M6. Status indikator dihitung manual dan tidak tertelusur ke bukti | T6. Status monev: persentase per indikator dan K1–K4 PKG-20, tertaut ke bukti | Status monev |
+| M6. Status indikator dicocokkan manual dari beberapa media dan tidak tertelusur ke bukti | T6. Status monev: persentase per indikator dan K1–K4 PKG-20, tertaut ke bukti | Status monev |
 
 **Klaim kondisi** di M1–M6 bersumber dari dokumen dan data nyata. Lembar wawancara KaLab (20 Nov 2026) mendukung arah masalah (P18: data jadwal dari banyak pihak, pencatatan tersebar, bukti tidak dalam satu repositori) tetapi menyatakan daftar kendala aktual masih perlu divalidasi; Bab I mengutipnya sebagai hasil wawancara, bukan sebagai data kuantitatif **[KONFIRMASI]**.
 

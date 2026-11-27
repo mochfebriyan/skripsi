@@ -191,7 +191,7 @@ Ditambahkan 14 November 2026 dari [proses-bisnis-praktikum.md](proses-bisnis-pra
 | M3. Kesiapan dicatat asisten sesudah sesi, tanpa keputusan tunda | T3. Pemeriksaan kesiapan oleh laboran sebelum sesi | KF-PRK-15–21 |
 | M4. Pencatatan pelaksanaan untuk honor; kelas tanpa asisten tidak terekam; kualitas rekaman rendah | T4. Satu jurnal per sesi untuk semua kelas, diverifikasi dosen kelas; perubahan sesi disetujui | KF-PRK-22–30, 53, 54, KNF-PRK-05–07 |
 | M5. Bukti penilaian dan kepuasan tidak ada di lab | T5. Bukti penilaian individual tertaut ke LeADS per kelas (rekap kelengkapan bila tersedia); survei dan tindak lanjut per periode | KF-PRK-31–38, 55 |
-| M6. Status indikator dihitung manual dan tidak tertelusur | T6. Status monev tertaut ke bukti | KF-PRK-39–44 |
+| M6. Status indikator dicocokkan manual dari beberapa media dan tidak tertelusur | T6. Status monev tertaut ke bukti | KF-PRK-39–44 |
 
 ## 5. Keterlacakan kriteria instrumen → kebutuhan
 
