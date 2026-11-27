@@ -1,7 +1,7 @@
 # Rencana Pengujian Black Box (Daftar Lengkap) Modul Pelaksanaan Praktikum
 
 24 November 2026 · Herrens · PKG-15, 16, 17, 18, 19, 20
-**Status: DRAF.** Bahan kerja. Daftar lengkap 52 skenario *black box*. Naskah proposal (Bab II 2.4.1, Tabel 2.14) meringkasnya per *use case*; BB-50 sampai BB-52 ditambahkan 25 November 2026. Logika setiap skenario sudah dijalankan pada model aturan ([cek_logika.py](../tools/praktikum/cek_logika.py)); ini pemeriksaan rancangan, bukan hasil pengujian sistem. BB-01 sampai BB-49 dipindahkan dari naskah versi 23 November 2026 tanpa perubahan isi.
+**Status: DRAF.** Bahan kerja. Daftar lengkap 52 skenario *black box*. Naskah proposal (Bab II 2.4.1, Tabel 2.15; nomor bergeser 27 Nov 2026 karena Tabel 2.14 Kriteria Keberhasilan) meringkasnya per *use case*; BB-50 sampai BB-52 ditambahkan 25 November 2026. Logika setiap skenario sudah dijalankan pada model aturan ([cek_logika.py](../tools/praktikum/cek_logika.py)); ini pemeriksaan rancangan, bukan hasil pengujian sistem. BB-01 sampai BB-49 dipindahkan dari naskah versi 23 November 2026 tanpa perubahan isi.
 
 | ID | Fitur/Use Case | Skenario Pengujian | Kondisi Awal | Input/Tindakan | Hasil yang Diharapkan |
 |---|---|---|---|---|---|

@@ -1,5 +1,5 @@
 """Periksa rancangan Praktikum: 52 skenario black box (rencana-uji-praktikum.md) dan 13 kondisi kecocokan status monev
-(Tabel 2.15 naskah) dijalankan pada model aturan logika_praktikum.py.
+(Tabel 2.16 naskah) dijalankan pada model aturan logika_praktikum.py.
 
     python3 projek-fiklab/tools/praktikum/cek_logika.py
 
@@ -566,7 +566,7 @@ def _():
           [dict(aspek="alat", prioritas="tinggi", tindakan="x", pic="y", tenggat="z")])
 
 
-# ---------------------------------------------------------------- kecocokan status monev (Tabel 2.15)
+# ---------------------------------------------------------------- kecocokan status monev (Tabel 2.16)
 def monev(no, dapat, harap):
     hasil.append((f"SM-{no:02d}", dapat == harap, "" if dapat == harap else f"{dapat} != {harap}"))
 

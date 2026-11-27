@@ -172,7 +172,7 @@ Ditambahkan 14 November 2026 dari [proses-bisnis-praktikum.md](proses-bisnis-pra
 | KNF-PRK-06 | Validasi input mencegah jam tidak valid dan laporan ganda (studi dokumen A17) | Nonfungsional (KF-PRK-25) | Usability (user error protection) |
 | KNF-PRK-07 | Rekaman bukti (jurnal terkirim, pemeriksaan, evaluasi) **tidak dapat dihapus**; perubahan tercatat | Suplementer | Security (accountability, nonrepudiation) |
 | KNF-PRK-08 | Model memakai **inheritance**: *mixin* Core (`approval`, `evidence`, `criteria`) dan perluasan addon LGPL (`hr`, `survey`), sesuai arahan Pak Widi | Suplementer, teknologis | Maintainability (reusability, modularity) |
-| KNF-PRK-09 | Modul lain (SDM, Aset) dapat merujuk Sesi tanpa menambah field ke `labfik.sesi` | Suplementer | Maintainability (modularity) **[KONFIRMASI kelompok]** |
+| KNF-PRK-09 | Modul lain (SDM, Aset) dapat merujuk Sesi tanpa mengubah model `labfik.sesi` di `labfik_core`; *field* tambahan ditambahkan lewat `_inherit` di *addon* masing-masing (diselaraskan 27 Nov 2026 dengan aturan kepemilikan bersama `labfik_core`, masukan pembimbing kedua) | Suplementer | Maintainability (modularity) **[KONFIRMASI kelompok]** |
 | KNF-PRK-10 | **Tanpa integrasi** langsung dengan SIAKAD, LeADS, SIMPEL; data kelas lewat impor berkas, bukti lewat tautan | Suplementer | Compatibility (interoperability) |
 | KNF-PRK-11 | Antarmuka berbahasa **Indonesia** | Suplementer | Usability |
 | KNF-PRK-12 | Ambang durasi, batas hari pengisian jurnal, dan sah tidaknya sesi daring adalah **pengaturan** yang dapat diubah KaLab (*transient*). Enam aspek survei dan aturan kriteria mengikuti instrumen (*permanent*) | Nonfungsional | Portability (adaptability) |

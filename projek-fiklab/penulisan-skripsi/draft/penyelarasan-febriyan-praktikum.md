@@ -42,7 +42,8 @@ Diagram yang tidak dimasukkan ke naskah: *sequence diagram*/SSD (keputusan kelom
 | 2.3.3 Aturan bisnis: Tabel 2.11, Tabel 2.12 Isi Wajib, Tabel 2.13 Pemeriksaan K1–K4 | Tabel 2.11, Tabel 2.12 Pemeriksaan Kriteria Instrumen | Isi wajib sudah menjadi aturan AB-PRK di Tabel 2.11, sehingga tidak dibuat tabel tersendiri |
 | 2.3.4 DCD, Tabel 2.14 Mixin, Keterlacakan | 2.3.4 DCD, Tabel 2.13 Mixin, 2.3.4.6 Keterlacakan | — |
 | 2.3.5 Desain antarmuka | Sama | Urutan tampilan disamakan |
-| 2.4.1 Black box, 2.4.2 Kecocokan, 2.4.3 UAT | Sama | Tabel 2.15 disamakan kolomnya (No, Indikator, Kondisi Data Uji, Hasil) |
+| 2.4.1 Black box, 2.4.2 Kecocokan, 2.4.3 UAT | Sama | Tabel 2.16 (sebelumnya 2.15) disamakan kolomnya (No, Indikator, Kondisi Data Uji, Hasil) |
+| 2.4 Tabel Kriteria Keberhasilan Penelitian (revisi pembimbing kedua, 27 Nov 2026) | 2.4 Tabel 2.14 Kriteria Keberhasilan Penelitian | Ditambahkan mengikuti revisi Febriyan; tabel 2.4 sesudahnya bergeser menjadi 2.15 dan 2.16 |
 | 2.4.4 Uji alur dokumen nyata | Tidak ada | Laboratorium tidak memegang jadwal bertanggal yang nyata, sehingga uji serupa tidak dapat dijanjikan |
 
 ## 3. Perbedaan yang sengaja dipertahankan
