@@ -824,7 +824,7 @@ Aji, H. S., Aji, A., & Restadianto, Z. (2024). Sistem informasi penjadwalan prak
 
 Anandar, R. (2026). *Pengembangan modul perencanaan asisten praktikum berbasis Odoo OpenEduCat (Studi kasus: Laboratorium Fakultas Ilmu Komputer UPN "Veteran" Jakarta)* \[Skripsi, Universitas Pembangunan Nasional "Veteran" Jakarta\]. http\://repository.upnvj.ac.id/id/eprint/51635
 
-Badan Standardisasi Nasional. (2018). *Persyaratan umum kompetensi laboratorium pengujian dan laboratorium kalibrasi (SNI ISO/IEC 17025:2017)*. Badan Standardisasi Nasional.
+Badan Standardisasi Nasional. (2018). *Persyaratan umum kompetensi laboratorium pengujian dan laboratorium kalibrasi (SNI ISO/IEC 17025:2017)*.
 
 Bangor, A., Kortum, P. T., & Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. *International Journal of Human–Computer Interaction, 24*(6), 574–594. https\://doi.org/10.1080/10447310802205776
 
@@ -838,7 +838,7 @@ Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design patterns: Elem
 
 Hidayati, A., Argianto, & Rini, B. P. (2025). Inovasi sistem penjadwalan laboratorium terpadu melalui aplikasi M-Room berbasis Google Spreadsheet di Poltekkes Kemenkes Jakarta I. *Jurnal Pengelolaan Laboratorium Pendidikan, 7*(2), 139–150. https\://ejournal2.undip.ac.id/index.php/jplp/article/view/27113
 
-International Organization for Standardization. (2011). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — System and software quality models* (ISO/IEC Standard No. 25010:2011). ISO.
+International Organization for Standardization. (2011). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — System and software quality models* (ISO/IEC Standard No. 25010:2011).
 
 Iswanto, D., & Mulyono, H. B. (2021). Analisis manajemen laboratorium terpadu mikroskopis di Fakultas Kedokteran Universitas Cenderawasih Jayapura Papua (Studi kasus). *Indonesian Journal of Laboratory, 4*(1), 21–29. https\://journal.ugm.ac.id/ijl/article/view/65346
 
