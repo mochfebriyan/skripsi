@@ -49,7 +49,7 @@ Rancangan dan naskah **tidak menunggu** daftar ini: setiap butir sudah memakai r
 
 - *Sequence diagram* tidak dipakai di naskah (keputusan kelompok, 19 Nov 2026). SSD dan katalog operasinya tetap bahan kerja.
 - Verifikasi jurnal oleh dosen kelas, penghapusan impor nilai, persetujuan modul oleh dosen koordinator MK, pemeriksaan kesiapan per sesi, PKG-17 bersyarat (rekonsiliasi R1–R9, R11).
-- Register insiden, survei pelaksanaan asisten, dan penyelarasan EDOM tidak dirancang (batasan masalah 6).
+- Register insiden, survei pelaksanaan asisten, dan penyelarasan EDOM tidak dirancang (batasan masalah 4).
 
 ---
 
