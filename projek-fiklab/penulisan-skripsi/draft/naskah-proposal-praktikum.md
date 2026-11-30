@@ -157,7 +157,7 @@ Keterangan: ■ *Sprint 1*   ■ *Sprint 2*   ■ *Sprint 3*   ■ *Sprint 4*   
 
 # **BAB 2\. RANCANGAN PROYEK**
 
-## **2.1.	Observasi Kondisi Berjalan (AS-IS)**
+## **2.1.	Observasi**
 
 Observasi menggambarkan pengelolaan praktikum LabFIK yang berjalan saat ini (*as-is*) dan membandingkannya dengan kriteria Instrumen Monev. Observasi dilakukan melalui studi dokumen dan data, wawancara terstruktur secara tertulis dengan KaLab, serta telaah Instrumen Monev dan SNI ISO/IEC 17025:2017. Hasilnya menjadi dasar masalah pada subbab 1.2 dan usulan solusi pada subbab 2.2.
 
