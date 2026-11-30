@@ -69,9 +69,9 @@ Tabel 2.16 Skenario Pengujian Kecocokan Status Monev
 
 # **DAFTAR LAMPIRAN**
 
-Lampiran 1 Daftar Pertanyaan dan Jawaban Tertulis Wawancara Kepala Laboratorium  
-Lampiran 2 Daftar Kebutuhan Fungsional  
-Lampiran 3 Surat Permohonan Riset
+Lampiran 1 Surat Permohonan Riset  
+Lampiran 2 Daftar Pertanyaan dan Jawaban Tertulis Wawancara Kepala Laboratorium  
+Lampiran 3 Daftar Kebutuhan Fungsional
 
 # **BAB 1\. PENDAHULUAN**
 
@@ -178,7 +178,7 @@ Tabel 2.1 Dokumen yang Dikaji
 
 Dokumen nyata tidak ditemukan untuk jadwal kuliah praktikum bertanggal, daftar perangkat lunak beserta lisensinya, stok bahan, rubrik penilaian, rekap nilai, maupun hasil survei kepuasan.
 
-Wawancara dengan KaLab dilaksanakan sebagai wawancara terstruktur secara tertulis. Daftar pertanyaan, yang terdiri atas 10 pertanyaan umum (U1–U10) dan 19 pertanyaan pelaksanaan praktikum (P1–P19), diserahkan saat pertemuan dengan KaLab pada 5 November 2026, dijawab secara tertulis melalui Google Sheets atas permintaan narasumber, dan diterima pada 19 November 2026. Daftar pertanyaan dan jawaban tersebut dimuat pada Lampiran 1 sebagaimana diterima, tanpa penyuntingan. Sebagian besar jawaban berupa usulan tata kelola, bukan uraian praktik yang sudah berjalan, sehingga kondisi saat ini ditetapkan melalui studi dokumen dan data. Sesuai panduan validasi pada lembar wawancara, jawaban dibedakan menjadi tiga jenis: fakta yang bersumber dari situs resmi FIK, yang diperlakukan sebagai dokumen publik; usulan tata kelola, yang dipakai sebagai arahan rancangan dan tidak dianggap praktik yang sudah berjalan; serta hal yang masih perlu dikonfirmasi kepada pemilik dokumen. Selain itu, wawancara dipakai untuk menggali kendala yang dipandang narasumber berpotensi muncul serta batasan sistem. Wawancara dengan laboran belum dilaksanakan. Kriteria PKG-15 sampai PKG-20 beserta klausul SNI ISO/IEC 17025:2017 yang dirujuknya dipakai sebagai patokan untuk menilai kesenjangan.
+Wawancara dengan KaLab dilaksanakan sebagai wawancara terstruktur secara tertulis. Daftar pertanyaan, yang terdiri atas 10 pertanyaan umum (U1–U10) dan 19 pertanyaan pelaksanaan praktikum (P1–P19), diserahkan saat pertemuan dengan KaLab pada 5 November 2026, dijawab secara tertulis melalui Google Sheets atas permintaan narasumber, dan diterima pada 19 November 2026. Daftar pertanyaan dan jawaban tersebut dimuat pada Lampiran 2 sebagaimana diterima, tanpa penyuntingan. Sebagian besar jawaban berupa usulan tata kelola, bukan uraian praktik yang sudah berjalan, sehingga kondisi saat ini ditetapkan melalui studi dokumen dan data. Sesuai panduan validasi pada lembar wawancara, jawaban dibedakan menjadi tiga jenis: fakta yang bersumber dari situs resmi FIK, yang diperlakukan sebagai dokumen publik; usulan tata kelola, yang dipakai sebagai arahan rancangan dan tidak dianggap praktik yang sudah berjalan; serta hal yang masih perlu dikonfirmasi kepada pemilik dokumen. Selain itu, wawancara dipakai untuk menggali kendala yang dipandang narasumber berpotensi muncul serta batasan sistem. Wawancara dengan laboran belum dilaksanakan. Kriteria PKG-15 sampai PKG-20 beserta klausul SNI ISO/IEC 17025:2017 yang dirujuknya dipakai sebagai patokan untuk menilai kesenjangan.
 
 ### **2.1.2.	Kondisi Saat Ini**
 
@@ -279,7 +279,7 @@ Tabel 2.4 Pemetaan Masalah, Tujuan, dan Fitur
 
 ### **2.2.3.	Kebutuhan Sistem**
 
-Kebutuhan fungsional (KF) diturunkan dari kriteria dan bukti dukung instrumen, lalu dibedakan menjadi kebutuhan *evident*, yang dikerjakan pengguna melalui antarmuka, dan kebutuhan *hidden*, yang dikerjakan sistem sebagai akibat fungsi lain (Wazlawick, 2024). Contoh kebutuhan *hidden* adalah penolakan sesi yang bentrok dan perhitungan status monev. Modul ini memiliki 54 kebutuhan fungsional, terdiri atas 43 lapis Inti dan 11 lapis Pelengkap. Tiga kebutuhan, yaitu KF-PRK-53 sampai 55, ditambahkan dari hasil wawancara KaLab, sedangkan kebutuhan impor nilai per praktikan (KF-PRK-50) dihapus tanpa memakai ulang nomornya. Ringkasannya per area ditunjukkan pada Tabel 2.5, sedangkan daftar lengkapnya, beserta jenis dan lapisnya, dimuat pada Lampiran 2\.
+Kebutuhan fungsional (KF) diturunkan dari kriteria dan bukti dukung instrumen, lalu dibedakan menjadi kebutuhan *evident*, yang dikerjakan pengguna melalui antarmuka, dan kebutuhan *hidden*, yang dikerjakan sistem sebagai akibat fungsi lain (Wazlawick, 2024). Contoh kebutuhan *hidden* adalah penolakan sesi yang bentrok dan perhitungan status monev. Modul ini memiliki 54 kebutuhan fungsional, terdiri atas 43 lapis Inti dan 11 lapis Pelengkap. Tiga kebutuhan, yaitu KF-PRK-53 sampai 55, ditambahkan dari hasil wawancara KaLab, sedangkan kebutuhan impor nilai per praktikan (KF-PRK-50) dihapus tanpa memakai ulang nomornya. Ringkasannya per area ditunjukkan pada Tabel 2.5, sedangkan daftar lengkapnya, beserta jenis dan lapisnya, dimuat pada Lampiran 3\.
 
 Tabel 2.5 Ringkasan Kebutuhan Fungsional
 
@@ -851,7 +851,11 @@ Wijaya, G. F., Oktadini, N. R., Sevtiyuni, P. E., & Buchari, M. A. (2022). Adopt
 
 # **LAMPIRAN**
 
-## **Lampiran 1: Daftar Pertanyaan dan Jawaban Tertulis Wawancara Kepala Laboratorium**
+## **Lampiran 1: Surat Permohonan Riset**
+
+Surat permohonan riset kepada Dekan FIK yang telah ditandatangani dilampirkan pada halaman berikut. Surat tersebut dibuat pada 19 November 2026 dengan judul usulan awal, yaitu Kustomisasi Modul Odoo untuk Pengelolaan Pelaksanaan Praktikum Berbasis Instrumen Monev Laboratorium (Studi Kasus: Laboratorium Fakultas Ilmu Komputer UPN "Veteran" Jakarta). Judul tersebut kemudian diringkas menjadi judul proposal ini agar memenuhi batas panjang judul pada templat, tanpa mengubah lingkup penelitian.
+
+## **Lampiran 2: Daftar Pertanyaan dan Jawaban Tertulis Wawancara Kepala Laboratorium**
 
 Narasumber wawancara adalah Kepala Laboratorium FIK UPN "Veteran" Jakarta. Daftar pertanyaan diserahkan saat pertemuan dengan narasumber pada 5 November 2026, dijawab secara tertulis melalui Google Sheets atas permintaan narasumber, dan diterima pada 19 November 2026. Jawaban dimuat sebagaimana diterima, tanpa penyuntingan. Lampiran ini memuat bagian umum (U1–U10) dan bagian pelaksanaan praktikum (P1–P19); bagian modul lain tidak disertakan. Jawaban yang berisi alur, kontrol, pembagian peran, maupun rekomendasi sistem adalah usulan tata kelola, bukan pernyataan bahwa praktik tersebut sudah berjalan.
 
@@ -889,7 +893,7 @@ Narasumber wawancara adalah Kepala Laboratorium FIK UPN "Veteran" Jakarta. Dafta
 | P18. Apa kendala terbesar yang dihadapi saat ini dalam: a. menyiapkan praktikum (jadwal, modul, kesiapan PC dan software)? b. menjalankan dan merekam sesi praktikum? c. mengevaluasi praktikum (penilaian dan kepuasan pengguna), termasuk saat bukti diminta untuk monev? | Kendala yang perlu diidentifikasi: (a) persiapan—data jadwal dan kebutuhan software/perangkat datang dari beberapa pihak, waktu instalasi terbatas, dan kondisi PC/jaringan tidak seragam; (b) pelaksanaan—gangguan teknis, perubahan jadwal, ketidakhadiran petugas, serta pencatatan yang tersebar; (c) evaluasi—bukti tidak terkumpul dalam satu repositori, format laporan berbeda, data kepuasan belum selalu terhubung dengan tindak lanjut, dan akses nilai mahasiswa harus dijaga. Daftar kendala aktual perlu divalidasi melalui pengalaman semester berjalan. |
 | P19. Jika pelaksanaan praktikum nanti tercatat dalam satu sistem, siapa saja yang boleh mengisi, menyetujui, dan melihat datanya? Rekap atau laporan apa yang paling Bapak butuhkan, misalnya daftar sesi yang tidak terlaksana, rekap kesiapan per ruang, atau rekap kepuasan per semester, dan mana yang paling mendesak? | Hak akses sebaiknya berbasis peran: dosen mengelola jadwal/modul dan memverifikasi sesi mata kuliahnya; asisten mengisi presensi/catatan sesi sesuai penugasan; laboran mengisi checklist, inventaris, dan insiden teknis; admin mengelola formulir dan arsip; Kepala Laboratorium memantau serta menyetujui sesuai kewenangan; pimpinan dan auditor melihat laporan sesuai kebutuhan. Laporan prioritas: jadwal dan sesi terlaksana/tidak terlaksana, kesiapan ruang/perangkat, insiden dan waktu penyelesaian, penugasan petugas, serta rekap kepuasan per semester. |
 
-## **Lampiran 2: Daftar Kebutuhan Fungsional**
+## **Lampiran 3: Daftar Kebutuhan Fungsional**
 
 Setiap kebutuhan diberi jenis *evident* (E) atau *hidden* (H) dan lapis Inti atau Pelengkap. Nomor KF-PRK-50 tidak dipakai karena kebutuhan impor nilai dihapus.
 
@@ -958,7 +962,3 @@ Setiap kebutuhan diberi jenis *evident* (E) atau *hidden* (H) dan lapis Inti ata
 | KF-PRK-53 (E, Inti) | Dosen kelas memverifikasi jurnal yang dikirim asisten atau laboran; setelah diverifikasi, sesi menjadi Terlaksana | Dosen | PKG-18 C1, C5 |
 | KF-PRK-54 (E, Inti) | Dosen kelas mengembalikan jurnal yang tidak sesuai dengan alasan wajib; jurnal kembali ke Draf dan riwayatnya tercatat | Dosen | PKG-18 C1 |
 | KF-PRK-55 (E, Pelengkap) | Dosen atau petugas bermandat melampirkan rekap kelengkapan penilaian per kelas berupa berkas rekap dan jumlah praktikan yang dinilai lengkap, tanpa data per praktikan | Dosen, Laboran | PKG-19 P1–P4 (indikatif) |
-
-## **Lampiran 3: Surat Permohonan Riset**
-
-Surat permohonan riset kepada Dekan FIK yang telah ditandatangani dilampirkan pada halaman berikut. Surat tersebut dibuat pada 19 November 2026 dengan judul usulan awal, yaitu Kustomisasi Modul Odoo untuk Pengelolaan Pelaksanaan Praktikum Berbasis Instrumen Monev Laboratorium (Studi Kasus: Laboratorium Fakultas Ilmu Komputer UPN "Veteran" Jakarta). Judul tersebut kemudian diringkas menjadi judul proposal ini agar memenuhi batas panjang judul pada templat, tanpa mengubah lingkup penelitian.
