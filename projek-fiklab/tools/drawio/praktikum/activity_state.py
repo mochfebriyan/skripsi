@@ -162,7 +162,7 @@ SRC = "Draf 14 Nov 2026, diperbarui 20 Nov 2026 setelah wawancara KaLab · Herre
 # ------------------------------------------------------------------ A1
 a = Activity("prk-act-a1", "Activity TO-BE (1-5) - Persiapan Jadwal dan Modul", "prk-act-a1-",
              "A1 · Persiapan Jadwal dan Modul Periode (PKG-15)",
-             [("f", "Tim Jadwal Fakultas", 260, 1), ("l", "Laboran", 280, 1), ("s", "Sistem", 300, 1),
+             [("f", "Prodi/Akademik", 260, 1), ("l", "Laboran", 280, 1), ("s", "Sistem", 300, 1),
               ("k", "KaLab", 280, 1), ("d", "Dosen Koordinator MK", 260, 1)])
 a.n("st", "f", 0, "start")
 a.n("fk", "f", 1, "fork")
@@ -174,7 +174,7 @@ a.n("ij", "l", 6, "user", "Impor jadwal kelas")
 a.n("bs", "s", 7, "service", "Bangkitkan sesi kelas")
 a.n("pb", "s", 8, "service", "Periksa bentrok ruang")
 a.n("d1", "s", 9, "dec")
-a.n("sb", "l", 10, "manual", "Sampaikan bentrok ke fakultas")
+a.n("sb", "l", 10, "manual", "Klarifikasi bentrok dengan prodi")
 a.n("pk", "s", 10, "service", "Periksa kapasitas ruang")
 a.n("pj", "l", 11, "user", "Susun penetapan jadwal")
 a.n("a1", "k", 12, "call", "Sahkan dokumen (A1 Tata Kelola)<br>penyetuju: KaLab")
@@ -208,7 +208,7 @@ a.finish(17, [
      "C3 kapasitas: <i>Periksa kapasitas ruang</i>, hanya peringatan (KF-PRK-05)<br>"
      "C4 modul berlaku: <i>Terbitkan versi modul</i> oleh dosen koordinator MK (= persetujuan modul, wawancara P4, P5) + <i>Ganti versi modul lama</i> (KF-PRK-12, 13)<br>"
      "Rekaman konflik (bukti 5, KF-PRK-11) diambil dari penolakan pemakaian beralasan bentrok (A2) dan sesi yang diganti (A4)", 200),
-    ("<b>Jadwal disusun tim jadwal fakultas</b> (di luar sistem); KaLab hanya menyetujui (keterangan Herrens, 14 Nov 2026). "
+    ("<b>Jadwal bersumber dari jadwal akademik/prodi</b> (di luar sistem); lab memetakan kelas ke ruang dan mengklarifikasi bentrok dengan prodi/dosen (wawancara KaLab P2). "
      "<b>[ASUMSI]</b> Jadwal masuk lewat <b>impor berkas</b> (Excel/CSV: kode MK, kelas, hari, jam, ruang, dosen), tanpa API. "
      "Jadwal berupa <b>pola mingguan tetap per kelas</b> selama satu semester (mis. Senin 13.00 untuk 16 pertemuan); satu baris per kelas. "
      "Pertemuan 8 (UTS) dan 16 (UAS) tetap di kelas pada jadwal yang sama (ujian atau presentasi proyek), jadi ikut dibangkitkan dengan jenis UTS/UAS. "
@@ -217,7 +217,7 @@ a.finish(17, [
     ("<b>«call behavior»</b> memanggil activity <b>A1 Pengesahan Dokumen</b> milik modul Tata Kelola "
      "(<code>labfik.approval.mixin</code>): ajukan, unggah PDF bertanda tangan, sahkan. Tidak digambar ulang.", 80),
     ("<b>Tidak digambar</b> (§3.4, cukup dikelola): data Mata Kuliah dan Kelas («CRUDL»).", 50),
-    ("<b>[KONFIRMASI]</b> Bentuk berkas jadwal dari fakultas dan pejabat pengesah jadwal: wawancara P2 dan P5 menyebut koordinasi prodi dan lab, pejabat belum ditetapkan.", 60),
+    ("<b>[KONFIRMASI]</b> Bentuk berkas jadwal dari prodi/akademik dan pejabat pengesah jadwal: wawancara P2 dan P5 menyebut koordinasi prodi dan lab, pejabat belum ditetapkan.", 60),
     (SRC, 50),
 ])
 pages.append(a)

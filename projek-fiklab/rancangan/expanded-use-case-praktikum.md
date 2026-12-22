@@ -113,7 +113,7 @@ Semua use case selain «CRUDL» dan «report». Tanda ★ = alurnya dirinci di b
 
 | UC | Tujuan | Aktor | Prakondisi | Pascakondisi sukses | Eksepsi |
 |---|---|---|---|---|---|
-| UC-PRK-03 ★ Impor Jadwal Kelas | Membangkitkan Sesi bertanggal semua kelas satu periode dari berkas jadwal fakultas | Laboran | Periode, Ruang Lab, dan Personel dosen terdaftar | Mata Kuliah dan Kelas yang belum ada tercatat; 16 Sesi `terjadwal` per kelas; peringatan kapasitas tercatat | AB-PRK-01, 02, 03, 04 |
+| UC-PRK-03 ★ Impor Jadwal Kelas | Membangkitkan Sesi bertanggal semua kelas satu periode dari berkas jadwal kelas | Laboran | Periode, Ruang Lab, dan Personel dosen terdaftar | Mata Kuliah dan Kelas yang belum ada tercatat; 16 Sesi `terjadwal` per kelas; peringatan kapasitas tercatat | AB-PRK-01, 02, 03, 04 |
 | UC-PRK-04 Susun Penetapan Jadwal | Menyiapkan dokumen jadwal periode untuk disahkan | Laboran | Ada Sesi untuk periode itu | Penetapan Jadwal berstatus Draf dengan daftar Sesi; selanjutnya diajukan dan disahkan lewat use case Tata Kelola | AB-PRK-05 (sudah ada penetapan aktif untuk periode itu) |
 | UC-PRK-05 Terbitkan Versi Modul | Menyediakan modul berlaku dan disetujui sebelum sesi | Dosen (koordinator MK) | Dosen menjadi koordinator MK itu di periode tersebut | Versi baru berlaku; versi lama Diganti | AB-PRK-07, 08, 09 |
 | UC-PRK-06 Baca Modul Berlaku | Membaca modul yang berlaku untuk MK yang diampu atau diasistensi | Petugas Praktikum | — | Tidak ada perubahan data | — |
@@ -153,7 +153,7 @@ Dipilih karena mengubah status, membangkitkan data, atau memuat banyak aturan. M
 - **V1 Tanpa berkas (jalan pengganti).** V1.1 Laboran menyerahkan satu kelas beserta pola mingguannya (hari, jam mulai, jam selesai, ruang) dan tanggal pertemuan pertama. V1.2 Kembali ke langkah 2.
 
 **Eksepsi**
-- **E1 Bentrok ruang (AB-PRK-01).** E1.1 Sistem menampilkan pasangan yang bentrok (kelas, tanggal, jam, ruang); karena Sesinya tidak dibangkitkan, bentrok ini tidak tersimpan sebagai rekaman konflik **[ASUMSI; KONFIRMASI pembimbing]**. E1.2 Use case gagal untuk kelas yang bentrok; laboran menyampaikan bentrok ke fakultas (di luar sistem).
+- **E1 Bentrok ruang (AB-PRK-01).** E1.1 Sistem menampilkan pasangan yang bentrok (kelas, tanggal, jam, ruang); karena Sesinya tidak dibangkitkan, bentrok ini tidak tersimpan sebagai rekaman konflik **[ASUMSI; KONFIRMASI pembimbing]**. E1.2 Use case gagal untuk kelas yang bentrok; laboran mengklarifikasi bentrok dengan prodi/dosen (di luar sistem, wawancara P2).
 - **E2 Jadwal periode sudah diajukan atau disahkan (AB-PRK-04).** Sesi yang sudah dirujuk rekaman lain dilewati satu per satu. E2.1 Sistem menampilkan kelas yang terkunci. E2.2 Kelas itu dilewati; perubahan Sesi yang ada lewat UC-PRK-14. Kelas baru setelah jadwal disahkan menunggu jadwal dicabut lalu disusun ulang (UC-06 Tata Kelola, UC-PRK-04).
 - **E3 Baris tidak valid** (ruang atau dosen tidak dikenal, jam selesai ≤ jam mulai). E3.1 Sistem menampilkan baris dan kolom bermasalah. E3.2 Kembali ke langkah 1.
 
@@ -189,7 +189,7 @@ Catatan: bila keputusan *tunda*, laboran melanjutkan dengan UC-PRK-14 (use case 
 2. Sistem menampilkan daftar Sesi: MK, kelas, pertemuan ke-, jenis pertemuan, tanggal, jam rencana, ruang, moda, dan penanda terlewat.
 3. Petugas Praktikum memilih satu Sesi.
 4. Sistem menampilkan identitas Sesi, Versi Modul berlaku, petugas yang ditugaskan (dari SDM, bila ada), dan jumlah mahasiswa kelas. [E1]
-5. Petugas Praktikum menyerahkan jam mulai dan selesai aktual, topik, Versi Modul yang dipakai, jumlah praktikan hadir, tautan presensi SIMPEL (opsional), kendala, foto, presensi petugas (personel, peran, kehadiran penuh / sebagian / tidak), dan entri *log book* (waktu, uraian). [V1]
+5. Petugas Praktikum menyerahkan jam mulai dan selesai aktual, topik, Versi Modul yang dipakai, jumlah praktikan hadir, tautan presensi (opsional), kendala, foto, presensi petugas (personel, peran, kehadiran penuh / sebagian / tidak), dan entri *log book* (waktu, uraian). [V1]
 6. Sistem menampilkan jurnal lengkap beserta penanda petugas yang tidak sesuai penugasan (O). [E2]
 7. Petugas Praktikum mengirim jurnal.
 8. Sistem menampilkan jurnal Terkirim, waktu kirim, status menunggu verifikasi dosen kelas, dan penanda terlambat bila ada (O). [E3] [V2]
@@ -321,7 +321,7 @@ Setiap AB-PRK dirujuk minimal satu use case (kolom UC di bagian 2). AB-PRK-06 da
 
 ## 8. Isu terbuka
 
-- [ ] Isi berkas jadwal fakultas (jumlah mahasiswa, dosen ada atau tidak) **[KONFIRMASI P2]**
+- [ ] Isi berkas jadwal kelas (jumlah mahasiswa, dosen ada atau tidak) **[KONFIRMASI P2]**
 - [ ] Ambang durasi minimal, batas hari pengisian jurnal, dan sesi daring sah **[KONFIRMASI P12, P13]**
 - [ ] Apakah pemeriksaan kesiapan yang terlambat masih boleh dicatat (AB-PRK-13 mengizinkan dengan penanda); wawancara P8 hanya menegaskan pemeriksaan sebelum setiap sesi
 - [x] Batas lulus PKG-19 dihapus dari pengaturan (20 Nov 2026)

@@ -205,7 +205,7 @@ Yang **tidak dirancang** tercantum di batasan masalah.
 ## Batasan masalah (usulan)
 
 1. **Indikator:** PKG-15 s.d. 20. Baris "Ketercapaian CPMK praktikum dianalisis" (Evaluasi 19 yang lain) tidak dicakup.
-2. **Tanpa integrasi** dengan SIAKAD, SIMPEL, LeADS, atau sistem jadwal fakultas. Data kelas diimpor dari berkas; presensi rinci dan bukti penilaian berupa tautan.
+2. **Tanpa integrasi** dengan SIAKAD, SIMPEL, LeADS, atau sistem penyusun jadwal kelas. Data kelas diimpor dari berkas; presensi rinci dan bukti penilaian berupa tautan.
 3. **Data per praktikan tidak disimpan:** presensi praktikan berupa jumlah. Penilaian (PKG-19) berupa tautan LeADS per kelas dan rekap kelengkapan per kelas; nilai resmi tetap di sistem akademik/LeADS dan tidak disalin (wawancara P14–P15). Pemberitahuan perubahan sesi ke praktikan tetap lewat LeADS/kanal resmi.
 4. **Tanpa master baru** untuk *software* dan bahan: *software* ditulis per Versi Modul; bahan merujuk master Bahan Core (`labfik.bahan`, C-13, usulan kelompok Aset & Safety **[KONFIRMASI kelompok]**; bila tidak disetujui, ditulis per modul sebagai teks). Master Alat dan stok adalah wilayah kelompok Aset.
 5. **Rekap honor asisten** (tarif, rekening, pengajuan) tidak dirancang. Penggantian formulir asistensi dengan jurnal sesi butuh persetujuan unit berwenang (wawancara P13; OD-06).

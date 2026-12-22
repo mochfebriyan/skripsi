@@ -280,7 +280,7 @@ p.stub("pgs", "BarisPenugasan", ["modul SDM (PKG-04), baris Surat Tugas:", "pera
                                  "asisten → kelas, laboran → ruang"], 40, 170, 240)
 p.stub("psl", "Personel", ["master Core"], 40, 420, 240)
 p.cls("jur", "JurnalSesi", ["jam_aktual: Interval&lt;Jam&gt;", "topik: Text", "jumlah_hadir: Natural",
-                            "tautan_presensi_simpel: URL [0..1]", "kendala: Text [0..1]", "/status: StatusJurnal",
+                            "tautan_presensi: URL [0..1]", "kendala: Text [0..1]", "/status: StatusJurnal",
                             "/durasi_memenuhi: Boolean"], 400, 50, 300)
 p.stub("rb", "RekamanBukti", ["abstrak: tanggal, bukti [*], keterangan;", "peran pelapor. CM-1 Tata Kelola"], 800, 50, 260)
 p.stub("vm", "VersiModul", ["rincian: CM-2"], 800, 180, 260)

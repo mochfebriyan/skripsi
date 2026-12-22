@@ -22,8 +22,8 @@ Input: [proses-bisnis-praktikum.md](proses-bisnis-praktikum.md) (activity A1–A
 | *Essential*: tanpa teknologi antarmuka | §4.3.4 | "Terbitkan Laporan Bukti" (hasilnya dokumen resmi untuk penilai), bukan "Cetak/Ekspor PDF"; "Lihat Laporan …" «report» |
 | Hindari «include»/«extend» kecuali bagian bersama yang utuh | §4.3 | Tidak dipakai. Keputusan *tunda* di Periksa Kesiapan diteruskan dengan Ajukan Perubahan Sesi sebagai use case terpisah |
 | Konsep yang hanya dikelola menjadi «CRUDL» | §4.3 | Mata Kuliah, Kelas, Pengaturan Praktikum |
-| Aktor = peran, bukan profil keamanan; sistem luar menjadi aktor hanya bila berinteraksi langsung | §4.2 | Aktor abstrak *Petugas Praktikum*; LeADS, SIAKAD, SIMPEL, tim jadwal fakultas bukan aktor (impor berkas dan tautan) |
-| Batas sistem: hanya use case yang diotomasi | §4.3.6 | Tugas «manual» (susun jadwal fakultas, laksanakan praktikum, tanda tangan) di luar batas |
+| Aktor = peran, bukan profil keamanan; sistem luar menjadi aktor hanya bila berinteraksi langsung | §4.2 | Aktor abstrak *Petugas Praktikum*; LeADS, SIAKAD, SIMPEL, penyusun jadwal kelas di prodi/akademik bukan aktor (impor berkas dan tautan) |
+| Batas sistem: hanya use case yang diotomasi | §4.3.6 | Tugas «manual» (susun jadwal kelas oleh prodi/akademik, laksanakan praktikum, tanda tangan) di luar batas |
 | Matriks konsep × CRUDL untuk menemukan use case yang hilang | §4.8.2 | Bagian 6 |
 
 ---
@@ -40,7 +40,7 @@ Input: [proses-bisnis-praktikum.md](proses-bisnis-praktikum.md) (activity A1–A
 | ~~Pengguna Lab~~ | Bukan aktor | — | Tidak punya akun Odoo (keterangan Herrens, 16 Nov 2026); laboran mencatat permintaannya (§4.2: hanya yang berinteraksi langsung yang menjadi aktor) |
 | **Responden** | Manusia | — | Praktikan, dosen, asisten, pengguna ruang (wawancara P17); mengisi survei lewat tautan tanpa login |
 
-Bukan aktor: tim jadwal fakultas (berkasnya diimpor laboran), Dekan dan pejabat penanda tangan, penilai monev (menerima PDF), pihak eksternal (kontrak Core I-9), LeADS/SIAKAD/SIMPEL. **Tidak ada aktor «system» Penjadwal**, karena status yang bergantung waktu dihitung (`is_terlewat`, dibuka/ditutup survei), tidak dijadwalkan.
+Bukan aktor: penyusun jadwal kelas di prodi/akademik (berkasnya diimpor laboran), Dekan dan pejabat penanda tangan, penilai monev (menerima PDF), pihak eksternal (kontrak Core I-9), LeADS/SIAKAD/SIMPEL. **Tidak ada aktor «system» Penjadwal**, karena status yang bergantung waktu dihitung (`is_terlewat`, dibuka/ditutup survei), tidak dijadwalkan.
 
 Grup akses mengikuti kontrak Core bagian G: `labfik_pengguna`, `labfik_laboran`, `labfik_kalab` di Core; `labfik_dosen`, `labfik_asisten` di `labfik_praktikum`.
 
@@ -120,7 +120,7 @@ Kolom **Lapis**: W = Inti, O = Pelengkap. Lapis hanya dicatat di tabel ini; diag
 | A5 | Catat evaluasi survei, Tetapkan RTL (KaLab) | UC-PRK-23 | Berurutan, satu sesi |
 | A5 | Nilai efektivitas tindak lanjut (KaLab) | UC-PRK-24 | Periode berikutnya |
 
-Tugas «manual» (susun jadwal kelas dan kirim berkas oleh fakultas, sampaikan bentrok ke fakultas, laksanakan praktikum) berada di luar batas sistem (§4.3.6).
+Tugas «manual» (susun jadwal kelas dan kirim berkas oleh prodi/akademik, klarifikasi bentrok dengan prodi, laksanakan praktikum) berada di luar batas sistem (§4.3.6).
 
 ### 4.2 Dari state machine (§4.6)
 

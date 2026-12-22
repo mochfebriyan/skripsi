@@ -211,7 +211,7 @@ Notasi: `‹…›` = gabungan data, `*` = koleksi, `(O)` = hanya bila KF Peleng
 | DTO | Isi |
 |---|---|
 | `dto_konteks_jurnal` | ‹sesi: dto_sesi_ringkas, versi_modul_berlaku, petugas_ditugaskan*: ‹personel, peran› (dari Surat Tugas SDM yang disahkan dan berlaku pada tanggal sesi: asisten lewat kelas, laboran lewat ruang; diperjelas 16 Nov 2026 di langkah 9), jumlah_mahasiswa, berasisten› |
-| `dto_jurnal` | ‹jam_mulai_aktual, jam_selesai_aktual, topik, versi_modul_dipakai, jumlah_hadir, tautan_presensi_simpel, kendala, foto, presensi*: ‹personel, peran, kehadiran (penuh / sebagian / tidak)›, log_book*: ‹waktu, uraian›› |
+| `dto_jurnal` | ‹jam_mulai_aktual, jam_selesai_aktual, topik, versi_modul_dipakai, jumlah_hadir, tautan_presensi, kendala, foto, presensi*: ‹personel, peran, kehadiran (penuh / sebagian / tidak)›, log_book*: ‹waktu, uraian›› |
 | `dto_rincian_jurnal` | ‹dto_jurnal, status (draf / terkirim / diverifikasi), waktu_kirim, terlambat (O), petugas_tidak_sesuai* (O), pemverifikasi, waktu_verifikasi, riwayat*: ‹jenis (kirim / verifikasi / kembalikan), waktu, personel, alasan›› (diperbarui 20 Nov 2026) |
 | `dto_kelengkapan` | ‹bagian, keterangan_kurang› (dipakai juga untuk survei) |
 | `dto_laporan_pelaksanaan` (O) | ‹kesiapan_per_ruang*: ‹ruang, butir_bermasalah_per_kategori, jumlah_tunda›, keterlaksanaan_per_kelas*: ‹kelas, rencana, terlaksana, memenuhi›› |
@@ -333,4 +333,4 @@ Konsep dan atribut yang harus punya tempat di model, diambil dari kamus DTO:
 
 - [ ] Penyimpangan CQS pada `create()` Odoo diterima, sama dengan Tata Kelola **[USULAN PENULIS]**
 - [ ] Rekaman konflik: dihitung ulang atau disimpan sebagai bukti PKG-15 bukti 5? **[KONFIRMASI pembimbing]**
-- [ ] Isi berkas jadwal fakultas (dosen, jumlah mahasiswa) **[KONFIRMASI P2]**
+- [ ] Isi berkas jadwal kelas (dosen, jumlah mahasiswa) **[KONFIRMASI P2]**

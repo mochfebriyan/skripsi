@@ -128,7 +128,7 @@ SRC = ("Sumber: expanded-use-case-praktikum.md (alur lengkap, AB-PRK-01–34). K
 LOGIN = "pengguna sudah teridentifikasi dan <code>user_id</code> diketahui antarmuka. "
 D = [
     SSD(1, "UC-PRK-03", "Impor Jadwal Kelas", ["Laboran"],
-        LOGIN + "Periode, Ruang Lab, dan Personel dosen terdaftar. Berkas jadwal dari tim jadwal fakultas <b>[ASUMSI: impor berkas, tanpa API]</b>.",
+        LOGIN + "Periode, Ruang Lab, dan Personel dosen terdaftar. Berkas jadwal kelas dari prodi/akademik <b>[ASUMSI: impor berkas, tanpa API]</b>.",
         [("ev", "periode, berkas_jadwal, tanggal_pertemuan_pertama"),
          ("txt", "antarmuka membaca baris berkas menjadi dto_baris_jadwal* (fitur impor bawaan Odoo)"),
          ("q", "dto_pratinjau_impor = pratinjau_impor(periode, dto_baris_jadwal*, tanggal_pertemuan_pertama)"),
@@ -141,7 +141,7 @@ D = [
           [("ev", "dto_baris_jadwal (satu kelas: pola mingguan), tanggal_pertemuan_pertama"),
            ("txt", "operasi sama: pratinjau_impor() lalu impor_jadwal() dengan satu baris")]),
          ("«exception» E1", "[ruang bentrok, AB-PRK-01] · langkah 2",
-          [("ret", "dto_konflik*, MSG bentrok"), ("txt", "kelas yang bentrok tidak dibangkitkan; laboran menyampaikan bentrok ke fakultas (di luar sistem)")]),
+          [("ret", "dto_konflik*, MSG bentrok"), ("txt", "kelas yang bentrok tidak dibangkitkan; laboran mengklarifikasi bentrok dengan prodi (di luar sistem)")]),
          ("«exception» E2", "[kelas terkunci: jadwal periode sudah diajukan/disahkan atau Sesi sudah berjurnal, AB-PRK-04] · langkah 2",
           [("ret", "kelas_terkunci*, MSG"), ("txt", "kelas itu dilewati; Sesi yang ada diubah lewat UC-PRK-14; kelas baru menunggu jadwal dicabut (UC-06 Tata Kelola) lalu disusun ulang")]),
          ("«exception» E3", "[baris tidak valid: ruang/dosen tidak dikenal, jam selesai ≤ jam mulai] · langkah 2",

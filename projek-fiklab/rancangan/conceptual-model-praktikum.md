@@ -76,7 +76,7 @@ Stub: Periode, Ruang, Personel (Core), DokumenDisahkan (Tata Kelola).
 
 | Konsep | Jenis | Isi dan alasan |
 |---|---|---|
-| **JurnalSesi** | Turunan RekamanBukti | 0..1 per Sesi (AB-PRK-17). `jam_aktual`, `topik`, `jumlah_hadir`, `tautan_presensi_simpel`, `kendala`, `/status` {draf, terkirim, diverifikasi}, `/durasi_memenuhi`; `versi_modul_dipakai` 1. Foto = `bukti` warisan |
+| **JurnalSesi** | Turunan RekamanBukti | 0..1 per Sesi (AB-PRK-17). `jam_aktual`, `topik`, `jumlah_hadir`, `tautan_presensi`, `kendala`, `/status` {draf, terkirim, diverifikasi}, `/durasi_memenuhi`; `versi_modul_dipakai` 1. Foto = `bukti` warisan |
 | **PengirimanJurnal** | Kejadian, `{ordered} *` per Jurnal | `waktu_kirim`, `/terlambat` (O, dinilai pada pengiriman pertama [ASUMSI]); peran `pengirim`. Lebih dari satu karena jurnal yang dikembalikan dikirim ulang (pola *history*, §11.12.2) |
 | **PemeriksaanJurnal** | Kejadian, 0..1 per Pengiriman | `waktu`, `hasil` {diverifikasi, dikembalikan}, `alasan` [0..1] (wajib bila dikembalikan); peran `pemeriksa` = dosen kelas Sesi. Bila pengirim dosen kelas itu sendiri, pemeriksaan diverifikasi langsung tercatat saat kirim (AB-PRK-35, wawancara P11). Pola sama dengan KeputusanPengajuan (hasil + alasan) |
 | **PresensiPetugas** | Bagian Jurnal | `peran` {dosen, laboran, asisten}, `kehadiran` {penuh, sebagian, tidak}, `/sesuai_penugasan` (O); `petugas` → Personel (I-8) |

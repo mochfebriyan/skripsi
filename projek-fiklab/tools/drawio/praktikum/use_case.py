@@ -113,12 +113,12 @@ p.actor("dos", "Dosen", 1330, 133)
 p.actor("ptg", "Petugas Praktikum", 1330, 440, "a")
 p.links({"lab": [1, 2, 3, 4], "la2": [7], "kal": [8, 10], "dos": [5], "ptg": [6, 9, 10]})
 _n.append("<b>Cara baca</b><br>• <i>Petugas Praktikum</i> = asisten, dosen, atau laboran yang bertugas di sesi (hierarki di halaman 2/3).<br>"
-    "• UC-PRK-03: berkas jadwal dari tim jadwal fakultas (pola mingguan per kelas); sistem membangkitkan 16 sesi per kelas, "
+    "• UC-PRK-03: berkas jadwal kelas dari prodi/akademik (pola mingguan per kelas); sistem membangkitkan 16 sesi per kelas, "
     "memeriksa bentrok dan kapasitas <b>[ASUMSI: impor berkas, tanpa API]</b>.<br>"
     "• UC-PRK-10: jadwal terpadu (sesi + pemakaian disetujui) dan rekaman konflik.<br>"
     "• UC-PRK-07: pengguna lab tidak punya akun; laboran mencatat permintaannya. UC-PRK-09: menarik pengajuan sebelum diputuskan "
     "(laboran turunan Petugas Praktikum). Laboran digambar dua kali hanya agar garis tidak menyilang nama paket.")
-_n.append("<b>Bukan aktor</b>: pengguna lab di luar praktikum (tanpa akun; dicatat laboran), tim jadwal fakultas (berkasnya diimpor laboran), Dekan, penilai monev (menerima PDF), pihak eksternal. "
+_n.append("<b>Bukan aktor</b>: pengguna lab di luar praktikum (tanpa akun; dicatat laboran), penyusun jadwal kelas di prodi/akademik (berkasnya diimpor laboran), Dekan, penilai monev (menerima PDF), pihak eksternal. "
     + SRC)
 notes.append((judul, _n)); pages.append(p)
 
