@@ -15,7 +15,7 @@ Gambar 2.1–2.6, 2.8, 2.9, 2.11, 2.12, dan 2.14–2.18 diganti `-v8` (25 Novemb
 |---|---|---|---|
 | 2.1 | Diagram Package Addon Modul Pelaksanaan Praktikum | `package-praktikum.drawio hlm. 1` | [pkg1-v8.png](https://drive.google.com/file/d/1LEyHIeiT5mVZWUkknqLny4avOYseW9ve/view) |
 | 2.2 | Metode Pengembangan Water-Scrum-Fall | `metode-praktikum.drawio hlm. 1` | [metode1-v10.png](https://drive.google.com/file/d/1aLErfKdO66CleYza7srY_hFWYZgsoEUk/view) |
-| 2.3 | Activity Diagram Persiapan Jadwal dan Modul | `activity-state-praktikum.drawio hlm. 1` | [act1-v10.png](https://drive.google.com/file/d/1bZ6ZILnMY7vjBnCphSwh2g7_Vg4qR6Yf/view) |
+| 2.3 | Activity Diagram Persiapan Jadwal dan Modul | `activity-state-praktikum.drawio hlm. 1` | [act1-v15.png](https://drive.google.com/file/d/1O8g_LoEtTxXGyfeGBtcADe1fVo29vWFx/view) |
 | 2.4 | Activity Diagram Pemakaian Laboratorium | `activity-state-praktikum.drawio hlm. 2` | [act2-v9.png](https://drive.google.com/file/d/1YBbdmVJDlCnoJKZT2E8IJMdIpQ8akzcf/view) |
 | 2.5 | Activity Diagram Pelaksanaan Sesi | `activity-state-praktikum.drawio hlm. 3` | [act3-v12.png](https://drive.google.com/file/d/1fHOuO4-Vgsazx0nz7iFWl6xUrGATkNOi/view) |
 | 2.6 | Activity Diagram Perubahan Sesi | `activity-state-praktikum.drawio hlm. 4` | [act4-v10.png](https://drive.google.com/file/d/1PudMljcPoARvc6lkWSOzcx8AVO90X4vS/view) |
@@ -59,3 +59,5 @@ Sembilan screenshot di `rancangan/wireframe-praktikum/` diperiksa satu per satu 
 | 08-form-evaluasi-survei.png | VALID | Gambar 2.23 |
 | 09-laporan-status-monev.png | VALID | Gambar 2.27 |
 | 10-laporan-jadwal-terpadu.png | VALID | Gambar 2.26 |
+
+Gambar 2.3 diganti `act1-v15` (22 Desember 2026) setelah audit fakta: lajur "Tim Jadwal Fakultas" menjadi "Prodi/Akademik" dan tugas "Sampaikan bentrok ke fakultas" menjadi "Klarifikasi bentrok dengan prodi", mengikuti wawancara P2.

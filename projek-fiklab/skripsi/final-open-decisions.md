@@ -161,6 +161,6 @@ Lanjutan (keputusan Herrens, 22 Des 2026: "ikutin aja sesuai bukti yang ada"):
 
 - **Jadwal:** "jadwal kelas dari fakultas", "tim jadwal (fakultas)", dan "sampaikan bentrok ke fakultas" tidak bersumber. Diganti mengikuti wawancara P2 ("Jadwal bersumber dari jadwal akademik/prodi … konflik diklarifikasi dengan prodi/dosen") dan POB langkah 6 (tabel jadwal kelas ada di luar lab): "jadwal kelas yang disusun di luar laboratorium", "bersumber dari jadwal akademik atau prodi", "laboran mengklarifikasinya dengan prodi atau dosen". Lajur Gambar 2.3 (A1) menjadi "Prodi/Akademik" dan tugas "Klarifikasi bentrok dengan prodi" (`tools/drawio/praktikum/activity_state.py`; catatan SSD dan use case ikut disesuaikan).
 - **LeADS/SIMPEL:** klaim kondisi saat ini kini mengikuti KaLab: nilai resmi di sistem akademik atau LMS (P14), LeADS termasuk sistem akademik yang dipakai (U7). "Presensi rinci di SIMPEL" dihapus karena tidak bersumber; field rancangan menjadi "tautan presensi". Penyebutan SIAKAD, LeADS, dan SIMPEL pada batasan integrasi tetap, karena ketiganya disebut KaLab (U7).
-- Gambar 2.3 di Word/PDF sudah diganti; di Google Docs harus diganti manual dengan `cadangan/bahan-sisipan/gambar-2.3-activity-persiapan-22des.png`.
+- Gambar 2.3 sudah diganti di Word/PDF dan di Google Docs (`act1-v15` di folder sisipan Drive).
 
 Masih bersumber dari keterangan Herrens (14 Nov 2026), belum disebut di 2.1.1: modul diunggah ulang asisten (A10) dan pertemuan 8/16 = UTS/UAS (A11a).
