@@ -136,6 +136,7 @@ Sitasi sebelum 2022 diganti, kecuali standar yang dirujuk instrumen. Perubahan s
 | ISO/IEC 25010:2011 (pengantar Tabel 2.6) | ISO/IEC 25010:2023 (*Product quality model*) | Edisi 2023 menggantikan 2011; Tabel 2.6: Kegunaan → Kapabilitas interaksi, Portabilitas → Fleksibilitas |
 | Iswanto & Mulyono (2021), kegiatan praktikum tumpang tindih (1.1) | Ramadan, Subagio & Fahrudin (2024), JATI 8(6), 11143–11151, doi 10.36040/jati.v8i6.11236 | Abstrak: dokumen dan jadwal kegiatan yang dikelola manual menyulitkan pencarian dokumen dan berpotensi bentrok. Kalimat 1.1 disesuaikan |
 | BSN (2018), SNI ISO/IEC 17025:2017 | **Tetap** | Instrumen Monev dan klausul 6.4.4, 7.5.1, 8.6.2 mengacu ke edisi 2017; SNI ini terbit 2018. Edisi ISO/IEC 17025 yang lebih baru (dilaporkan 2025) belum diadopsi instrumen [VALIDASI] |
+| BSN (2018) pada kalimat persyaratan manajemen 17025 (1.1) | BSN (2018) **ditambah** Subamia, Wahyuni & Pratami (2024), *Jurnal Pendidikan Kimia Undiksha* 8(1), doi 10.23887/jjpk.v8i1.70424 | Mengikuti pola Bab 1 Febriyan. Metadata dari Crossref/OpenAlex; abstrak: ISO/IEC 17025:2017 menuntut dokumen manajemen mutu laboratorium (8 klausul utama → 136 dokumen). Rincian "struktur organisasi, pengendalian dokumen, rekaman" tetap ditopang BSN. Rentang halaman tidak tersedia di metadata dan situs jurnal tidak dapat dibuka dari sini **[VALIDASI]**: salin dari Daftar Pustaka Febriyan atau PDF artikel |
 
 ## Audit fakta naskah proposal, 22 Desember 2026
 
