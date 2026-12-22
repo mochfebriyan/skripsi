@@ -66,7 +66,7 @@ Naskah proposal ditulis ulang dan dipadatkan di tab "Tab 9" dokumen *Pendahuluan
 | OD-14 | Angka agregat data nyata (OD-02) dikutip tanpa penanda | Bab I 1.1, Bab II 2.1.2, Tabel 2.2 | Dikutip sebagai olahan penulis atas D2 dan D3 tanpa identitas pribadi | Tetap minta izin KaLab; bila tidak diizinkan, ganti dengan uraian kualitatif |
 | OD-15 | Lampiran 3 Surat Permohonan Riset | Lampiran | Hanya rujukan ke tab "Surat Riset" | Sisipkan surat yang sudah ditandatangani |
 
-**Untuk disampaikan ke Febriyan (tidak diubah di branch-nya):** daftar pustaka proposal Febriyan menulis "Setyoko, A., Rahardjo, T., & Anita, N. F. (2024)". Nama penulis menurut halaman jurnal JITK 10(1) adalah Aria Setyoko, Teguh Raharjo, dan Anita Nur Fitriani, sehingga entrinya menjadi "Setyoko, A., Raharjo, T., & Fitriani, A. N. (2024)".
+**Untuk disampaikan ke Febriyan (tidak diubah di branch-nya):** daftar pustaka proposal Febriyan menulis "Setyoko, A., Rahardjo, T., & Anita, N. F. (2024)". Nama penulis menurut halaman jurnal JITK 10(1) adalah Aria Setyoko, Teguh Raharjo, dan Anita Nur Fitriani, sehingga entrinya menjadi "Setyoko, A., Raharjo, T., & Fitriani, A. N. (2024)". **Dikoreksi 22 Desember 2026:** catatan ini keliru; Crossref, OpenAlex, Semantic Scholar, dan ORCID penulis ketiga (0000-0003-0274-5068: Nur Anita) menulis Rahardjo dan Anita, N. F. Entri Febriyan yang benar; naskah Herrens sudah disamakan.
 
 ## Pembaruan penyelarasan Febriyan (24 November 2026)
 
@@ -119,7 +119,7 @@ Nilai lama di baris OD-04, OD-09, dan OD-13 di atas digantikan tabel ini.
 | Nurrohmah & Wiratama (2023) | 2022 | PDF: Vol. 13, No. 2, December 2022 |
 | Ulya et al. (2024) | Khair, A., Ulya, D. I., & Amrozi, Y. (2022), 14(2), 9–15 | PDF: urutan penulis dan August 2022 |
 | Wazlawick (2024) | Subjudul *Modeling with BPMN, OCL, IFML, and Python* | Elsevier dan Open Library |
-| Setyoko et al. (2024) | Tetap: Raharjo dan Fitriani | Halaman pertama artikel (kutipan mesin pencari); Crossref menulis Rahardjo dan Anita. PDF tidak dapat dibuka langsung |
+| Setyoko et al. (2024) | Tetap: Raharjo dan Fitriani (**dikoreksi 22 Des 2026 menjadi Rahardjo dan Anita, N. F.**, lihat "Verifikasi akhir") | Halaman pertama artikel (kutipan mesin pencari); Crossref menulis Rahardjo dan Anita. PDF tidak dapat dibuka langsung |
 | Damanik et al. (2026) | Tetap | PDF mencantumkan Damanik pertama |
 | Aditia et al. (2023) | DOI 10.24014/rmsi.v9i2.23693 diganti alamat artikel `ejournal.uin-suska.ac.id/index.php/RMSI/article/view/23693` (28 Nov 2026) | doi.org: handle tidak ditemukan (responseCode 100); halaman jurnal masih mencantumkan DOI tersebut |
 | Klaim Iswanto & Mulyono, Damanik, Aditia | Kalimat disesuaikan dengan isi artikel | PDF |
@@ -165,3 +165,19 @@ Lanjutan (keputusan Herrens, 22 Des 2026: "ikutin aja sesuai bukti yang ada"):
 - Gambar 2.3 sudah diganti di Word/PDF dan di Google Docs (`act1-v15` di folder sisipan Drive).
 
 Masih bersumber dari keterangan Herrens (14 Nov 2026), belum disebut di 2.1.1: modul diunggah ulang asisten (A10) dan pertemuan 8/16 = UTS/UAS (A11a).
+
+## Verifikasi akhir sumber, 22 Desember 2026
+
+Lima hal yang sebelumnya belum terbukti penuh, dicek ulang ke sumber:
+
+| Hal | Hasil | Sumber | Tindakan |
+|---|---|---|---|
+| Nama penulis Setyoko et al. (2024) | Rahardjo, T., & Anita, N. F.; halaman 124–131 | Crossref, OpenAlex (raw: "Teguh Rahardjo", "Nur Fitriani Anita"), Semantic Scholar ("N. Anita"), ORCID 0000-0003-0274-5068 (Nur Anita). Halaman jurnal menolak akses (403) | Entri diganti di Docs, Word/PDF, naskah repo. Sitasi dalam teks tetap "Setyoko et al." |
+| Tahun Nurrohmah & Wiratama | **2022** dipertahankan | PDF artikel halaman 77: "Vol. 13, No. 2 \| December 2022"; label terbitan di situs jurnal "Vol. 13 No. 2 (2022)". Tanggal unggah daring 31 Jan 2023 dan "How to Cite" jurnal menulis 2023 | Tidak diubah; Febriyan memakai 2023 (keduanya punya dasar; APA mengikuti tahun terbitan) |
+| Halaman Subamia et al. (2024) | Tidak tersedia | Crossref dan OpenAlex: halaman kosong; halaman jurnal 403. Entri Febriyan juga tanpa halaman | Dibiarkan tanpa halaman (tidak dikarang) |
+| Penulis ketiga Subamia | "Pratami, P. L." dipertahankan | Crossref (deposit penerbit): Putu Lilik Pratami. OpenAlex menampilkan "Putu Lilik Pratami Kristiyanti" sebagai nama profil, tetapi nama mentahnya "Putu Lilik Pratami" | Tidak diubah |
+| Skor SUS Anandar (2026) 81,88 | Terbukti | Abstrak repositori UPNVJ eprint 51635: "System Usability Scale (SUS) yielded a score of 81.88" | Tidak diubah |
+| Modul diunggah ulang asisten | Terbukti dari data | D3 laporan sesi: 1.062 tautan unik dari 1.064 laporan (bedah dokumen A10, analisis PKG-15 A9) | Tidak diubah |
+| Pertemuan 8 = UTS, 16 = UAS | Terbukti dari dokumen | D2 Sheet Alokasi: kolom "Pertemuan 1–7, UTS, 9–15, UAS" (bedah dokumen baris pemetaan field; analisis PKG-15 A1) | Sumber AB-PRK-02 ditambah D2 |
+| Subjudul Wazlawick (2024) | "Modeling with BPMN, OCL, IFML, and Python" | Halaman toko Elsevier, Open Library ISBN 9780443137396 | Tidak diubah. Proposal Febriyan menulis "Agile Modeling" (kemungkinan dari 00_INDEX_README knowledge pack): untuk disampaikan ke Febriyan |
+

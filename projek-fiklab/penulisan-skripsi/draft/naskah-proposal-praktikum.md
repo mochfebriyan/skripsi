@@ -835,7 +835,7 @@ Nurrohmah, W. M., & Wiratama, J. (2022). Enterprise Resource Planning (ERP) SAP 
 
 Ramadan, F. A., Subagio, R. T., & Fahrudin, R. (2024). Pembuatan sistem manajemen laboratorium berbasis web menggunakan metode Rapid Application Development. *JATI (Jurnal Mahasiswa Teknik Informatika), 8*(6), 11143–11151. https\://doi.org/10.36040/jati.v8i6.11236
 
-Setyoko, A., Raharjo, T., & Fitriani, A. N. (2024). Effectivity improvement of hybrid project management Water-Scrum-Fall with Six Sigma implementation. *JITK (Jurnal Ilmu Pengetahuan dan Teknologi Komputer), 10*(1), 124–131. https\://doi.org/10.33480/jitk.v10i1.5539
+Setyoko, A., Rahardjo, T., & Anita, N. F. (2024). Effectivity improvement of hybrid project management Water-Scrum-Fall with Six Sigma implementation. *JITK (Jurnal Ilmu Pengetahuan dan Teknologi Komputer), 10*(1), 124–131. https\://doi.org/10.33480/jitk.v10i1.5539
 
 Subamia, I. D. P., Wahyuni, N. G. A. N. S., & Pratami, P. L. (2024). Analisis kebutuhan dokumen manajemen mutu laboratorium standar ISO-17025:2017 untuk pengembangan sistem pengelolaan laboratorium kimia terakreditasi. *Jurnal Pendidikan Kimia Undiksha, 8*(1). https://doi.org/10.23887/jjpk.v8i1.70424
 
