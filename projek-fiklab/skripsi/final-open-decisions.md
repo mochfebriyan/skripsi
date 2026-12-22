@@ -123,3 +123,44 @@ Nilai lama di baris OD-04, OD-09, dan OD-13 di atas digantikan tabel ini.
 | Damanik et al. (2026) | Tetap | PDF mencantumkan Damanik pertama |
 | Aditia et al. (2023) | DOI 10.24014/rmsi.v9i2.23693 diganti alamat artikel `ejournal.uin-suska.ac.id/index.php/RMSI/article/view/23693` (28 Nov 2026) | doi.org: handle tidak ditemukan (responseCode 100); halaman jurnal masih mencantumkan DOI tersebut |
 | Klaim Iswanto & Mulyono, Damanik, Aditia | Kalimat disesuaikan dengan isi artikel | PDF |
+
+### Pembaruan sitasi ke terbitan 2022 ke atas, 22 Desember 2026 (permintaan Herrens)
+
+Sitasi sebelum 2022 diganti, kecuali standar yang dirujuk instrumen. Perubahan sudah masuk ke tab proposal dan tab DAFTAR PUSTAKA di Google Docs serta naskah repo; berkas Word/PDF belum dibangun ulang.
+
+| Lama | Baru | Bukti |
+|---|---|---|
+| Gamma et al. (1994), *Template Method* (2.3, DCD) | Ayeva & Kasampalis (2024), *Mastering Python design patterns* (3rd ed.), Packt | Halaman Packt dan O'Reilly: pola Template ada di bab *behavioral patterns* |
+| Brooke (1996), SUS 10 pernyataan, skala 1–5, skor 0–100 (2.4.3) | Wulansari, Faroqi & Suryanto (2023), J-TIT 10(2), 126–131, doi 10.25047/jtit.v10i2.328 | PDF: Tabel I (10 pernyataan), skala Likert 1–5, rumus × 2,5 |
+| Bangor et al. (2008), ambang SUS 70 (2.4.3) | Wulansari et al. (2023) | PDF: Tabel II *acceptability ranges* (> 70 *Acceptable*) dan simpulan "acceptable jika memiliki skor SUS di atas 70". Ambang 70 dari revisi pembimbing kedua tetap |
+| ISO/IEC 25010:2011 (pengantar Tabel 2.6) | ISO/IEC 25010:2023 (*Product quality model*) | Edisi 2023 menggantikan 2011; Tabel 2.6: Kegunaan → Kapabilitas interaksi, Portabilitas → Fleksibilitas |
+| Iswanto & Mulyono (2021), kegiatan praktikum tumpang tindih (1.1) | Ramadan, Subagio & Fahrudin (2024), JATI 8(6), 11143–11151, doi 10.36040/jati.v8i6.11236 | Abstrak: dokumen dan jadwal kegiatan yang dikelola manual menyulitkan pencarian dokumen dan berpotensi bentrok. Kalimat 1.1 disesuaikan |
+| BSN (2018), SNI ISO/IEC 17025:2017 | **Tetap** | Instrumen Monev dan klausul 6.4.4, 7.5.1, 8.6.2 mengacu ke edisi 2017; SNI ini terbit 2018. Edisi ISO/IEC 17025 yang lebih baru (dilaporkan 2025) belum diadopsi instrumen [VALIDASI] |
+
+## Audit fakta naskah proposal, 22 Desember 2026
+
+Setiap klaim di Abstrak, Bab 1, dan 2.1 dicocokkan dengan sumbernya: Lampiran 2 (jawaban KaLab U1–U10, P1–P19), `bedah-dokumen-praktikum.md` (A1–A25), `analisis-data-*.md`, tab Analysis/Sheet1 Instrumen xlsx, dan halaman artikel yang disitasi. Perubahan diterapkan di Google Docs tab proposal, naskah repo, dan Word/PDF di Finder (cadangan: `cadangan/sebelum-fakta-22des`).
+
+| Klaim lama | Masalah | Bukti | Diganti menjadi |
+|---|---|---|---|
+| "laporan tidak diperiksa (sebelum direkap)" di 1.2 butir 5, 2.1.2, Tabel 2.2 | Tidak ada sumber; D3 justru punya kolom Status TRUE/FALSE (18 FALSE) yang fungsinya belum diketahui | analisis-data-proses-18 A10 | Data laporan memuat laporan ganda dan durasi tidak valid; fungsi kolom Status belum diketahui |
+| "penyesuaian jadwal diserahkan kepada asisten tanpa formulir" | Formulir disebut di POB, hanya tidak dilampirkan | bedah-dokumen A7 | "dengan formulir yang disebut tetapi tidak dilampirkan" |
+| "rubriknya belum ada" (1.2 butir 6, Tabel 2.2) | Hanya tidak ditemukan di dokumen lab; rubrik bisa ada di dosen | 2.1.1 "Dokumen nyata tidak ditemukan untuk … rubrik" | "tidak ditemukan pada dokumen laboratorium" |
+| "hasilnya belum ditindaklanjuti" (1.2 butir 7); "tidak tersedia" (abstrak) | Tidak ditemukan ≠ tidak ada | bedah-dokumen A24 | "tidak ditemukan" |
+| "bahan tidak diperiksa sebelum sesi dan penggantiannya tidak tercatat" (1.2 butir 4) | Yang terbukti hanya ketiadaan rekaman | bedah-dokumen A14 | "tidak memiliki rekaman pemeriksaan … maupun rekaman penggantian" |
+| Khair: "sistem dibangun terpisah per unit menghasilkan data ganda" | Abstrak: subsistem belum terintegrasi → duplikasi dan data tidak sinkron | halaman artikel | Disesuaikan dengan abstrak |
+| Warsono: "baru menemukan bentrok pada rapat persiapan" | Abstrak: tanpa rujukan waktu nyata, banyak penyesuaian jadwal karena bentrok | halaman artikel | Disesuaikan |
+| Damanik: "administrasi manual mengurangi akurasi data" | Abstrak: administrasi manual diminimalkan sehingga akurasi meningkat | halaman artikel | Disesuaikan |
+| Cahyaningrum: "survei diperlukan untuk …" | Abstrak: mengukur kepuasan dan mengetahui atribut ketidakpuasan | halaman artikel | Disesuaikan |
+| Nurrohmah: alasan memilih Odoo | Abstrak: Odoo salah satu ERP open source yang dapat menampung rekomendasi; kustomisasi | halaman artikel | "ERP open source yang dapat dikustomisasi sesuai kebutuhan" |
+| Hidayati: "M-Room untuk pemesanan ruang" | Fokus artikel penjadwalan terpadu | halaman artikel | "sistem penjadwalan laboratorium terpadu M-Room" |
+| Wijaya: "berbasis SNI 17025" | Abstrak: "adheres to the principles" | halaman artikel | "mengikuti prinsip" |
+| Setyoko: definisi Water-Scrum-Fall tiga tahap | Abstrak hanya: waterfall untuk perencanaan, iterasi Scrum | abstrak Crossref | Definisi disesuaikan; tahapan penelitian ditulis sebagai pilihan penulis |
+
+Lanjutan (keputusan Herrens, 22 Des 2026: "ikutin aja sesuai bukti yang ada"):
+
+- **Jadwal:** "jadwal kelas dari fakultas", "tim jadwal (fakultas)", dan "sampaikan bentrok ke fakultas" tidak bersumber. Diganti mengikuti wawancara P2 ("Jadwal bersumber dari jadwal akademik/prodi … konflik diklarifikasi dengan prodi/dosen") dan POB langkah 6 (tabel jadwal kelas ada di luar lab): "jadwal kelas yang disusun di luar laboratorium", "bersumber dari jadwal akademik atau prodi", "laboran mengklarifikasinya dengan prodi atau dosen". Lajur Gambar 2.3 (A1) menjadi "Prodi/Akademik" dan tugas "Klarifikasi bentrok dengan prodi" (`tools/drawio/praktikum/activity_state.py`; catatan SSD dan use case ikut disesuaikan).
+- **LeADS/SIMPEL:** klaim kondisi saat ini kini mengikuti KaLab: nilai resmi di sistem akademik atau LMS (P14), LeADS termasuk sistem akademik yang dipakai (U7). "Presensi rinci di SIMPEL" dihapus karena tidak bersumber; field rancangan menjadi "tautan presensi". Penyebutan SIAKAD, LeADS, dan SIMPEL pada batasan integrasi tetap, karena ketiganya disebut KaLab (U7).
+- Gambar 2.3 di Word/PDF sudah diganti; di Google Docs harus diganti manual dengan `cadangan/bahan-sisipan/gambar-2.3-activity-persiapan-22des.png`.
+
+Masih bersumber dari keterangan Herrens (14 Nov 2026), belum disebut di 2.1.1: modul diunggah ulang asisten (A10) dan pertemuan 8/16 = UTS/UAS (A11a).
